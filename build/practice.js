@@ -3,8 +3,9 @@
   const KEY='__PFX___practice_v1',cards=[...document.querySelectorAll('article.q')].filter(c=>!c.closest('dialog'));
   const panel=document.getElementById('ppanel'),body=document.body,back=document.getElementById('backp');
   // 練習順序：考古題在前。只改顯示順序，不搬動頁面內容，手寫筆跡的定位才不會變
-  const groups=__ORDER__,host=__HOST__,past=new Set(groups.slice(0,2).flatMap(g=>g[1]));
-  const rest=cards.map(c=>c.id).filter(id=>!past.has(id)&&!groups[2][1].includes(id));groups[2][1].push(...rest);
+  const groups=__ORDER__.map(([t,k,ids])=>[t,ids,null,k]),host=__HOST__;
+  const kind=k=>new Set(groups.filter(g=>g[3]===k).flatMap(g=>g[1])),past=kind('past'),old=kind('out');
+  const used=groups.flatMap(g=>g[1]);groups.find(g=>!g[1].length)[1].push(...cards.map(c=>c.id).filter(id=>!used.includes(id)));
   let pos=1,num=0;
   groups.forEach(g=>{
     const h=document.createElement('h3');h.className='phead';h.textContent=g[0];h.style.order=pos++;host.append(h);g[2]=h;
@@ -19,7 +20,7 @@
       const v=res[c.id]||'';c.dataset.p=v;
       c.querySelectorAll('.pbar .rate').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
     });
-    out.textContent='寫得出來 '+cards.filter(c=>res[c.id]==='y').length+' / '+cards.length;
+    out.textContent='寫得出來 '+cards.filter(c=>res[c.id]==='y'&&!old.has(c.id)).length+' / '+(cards.length-old.size);
   }
   function apply(){
     cards.forEach(c=>c.classList.toggle('pskip',filter==='past'?!past.has(c.id):filter==='new'?!!res[c.id]:filter==='n'?res[c.id]!=='n':false));
@@ -42,7 +43,7 @@
   });
   panel.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;apply()});
   panel.querySelector('.prand').onclick=()=>{
-    const all=cards.filter(c=>!c.classList.contains('pskip')),pool=all.filter(c=>!res[c.id]),from=pool.length?pool:all;
+    const seen=cards.filter(c=>!c.classList.contains('pskip')),now=seen.filter(c=>!old.has(c.id)),all=now.length?now:seen,pool=all.filter(c=>!res[c.id]),from=pool.length?pool:all;
     if(from.length){const c=from[Math.floor(Math.random()*from.length)];open(c,false);top(c)}
   };
   panel.querySelector('.ptime').onclick=e=>{

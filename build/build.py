@@ -2,7 +2,7 @@
 # 來源（只讀）：../biomaterials-final-site/index.html、../organic-analysis-final/index.html
 # 輸出：index.html（首頁＋重疊地圖）、bio.html、organic.html、slides/
 import re, shutil, pathlib, json
-from s14 import section, Q
+from s14 import section, Q, OUT, STAR, card
 from overlap import OV, REL
 from lang import BQ, BA, OQ, FIG1
 B=pathlib.Path(__file__).parent; SITE=B.parent; ROOT=SITE.parent
@@ -22,14 +22,19 @@ def bar(cur):
         # 同頁切換只改 #，不重新載入
         out+=f'<a href="{("#practice" if p else "#top") if same else h}"{k}'+(' aria-current="page"' if f==cur and not p else '')+f'>{t}</a>'
     return '<div class="sitebar" id="top">'+out+'</div>'
+# 今年範圍。生醫：11/25、12/02、12/16 板書＋參考書 Ch12、13（使用者 12/18 說明）；有機：期末講義 CH5–CH7
+# 每組：標題、種類（past＝今年範圍內的考古題，out＝期中範圍的舊題）、題號；題號空白的那組收剩下的題
 PORDER={'bio':[
-  ['考古題：兩屆期末都考',['pq-te-chal','pq-cd','pq-pnipam','pq-ta','pq-nat','pq-metal','pq-tact','pq-plga']],
-  ['考古題：考過一次',['pq-part','pq-fig1','pq-mn','pq-cvd','pq-learn']],
-  ['板書題',['pq-std-add']]],
+  ['考古題：今年範圍內','past',['pq-te-chal','pq-cd','pq-pnipam','pq-part','pq-fig1','pq-learn']],
+  ['板書：老師特別標記','',['bd-class','sim-s8-atom','sim-s11-sum']],
+  ['板書：老師出的例題','',['ex-bcc','ex-cal','ex-ams-mass','ex-res']],
+  ['板書：推導與儀器','',[]],
+  ['期中已考過的舊期末題（Ch5、6、8、9），最後再看','out',OUT]],
  'org':[
-  ['考古題：兩份考卷都考',['q23','q21','q05','q26']],
-  ['考古題：考過一次',['q19','q20','q04','q11','q24','q22','q25']],
-  ['老師星號與筆記重點',[]]]}
+  ['考古題：今年範圍內（CH5–CH7）','past',['q05','q04','q11']],
+  ['老師星號與筆記重點','',[]],
+  ['期中講過的內容（吸收、螢光、定量法），最後再看','out',['q23','q21','q26','q19','q20','q24','q22','q25','q27']]]}
+NOUT={k:sum(len(g[2]) for g in v if g[1]=='out') for k,v in PORDER.items()}
 def practice(pfx,top,note):
     f=[('all','全部'),('past','考古題'),('new','還沒練'),('n','寫不出來的')]
     panel='<section id="ppanel" class="added"><h2>練習區</h2><p>'+note+'</p><div class="pctl">'+''.join(f'<button type="button" data-f="{k}" aria-pressed="false">{t}</button>' for k,t in f)+'<button type="button" class="prand">隨機一題</button><button type="button" class="ptime">開始計時</button><output class="pclock"></output><output class="pdone"></output></div><p class="pnone" hidden>這一類目前沒有題目。</p></section>'
@@ -75,21 +80,24 @@ bio=sub(bio,'<nav id="study"',bar('bio.html')+'\n<nav id="study"')
 bio=sub(bio,'<button id="quiz">自測</button>','<button id="cram" aria-pressed="false">背誦</button><button id="quiz">自測</button>')
 # 手寫筆跡用區塊序號定位：新增內容一律排在 anchors 最後
 bio=sub(bio,"filter(el=>!el.matches('.plain'))","filter(el=>!el.matches('.plain,.added'))")
-bio=sub(bio,"document.getElementById('pmt'));","document.getElementById('pmt'),...wrap.querySelectorAll(':scope > .added:not(#ppanel)'),document.getElementById('ppanel'));")
-bio=sub(bio,"'pq-te-chal':[2416,2464,'reactor',2485]","'pq-te-chal':[2416,2464,'reactor',2485],"+','.join(f"'{q[0]}':['hint-{q[0]}']" for q in Q))
+bio=sub(bio,"':scope > .plain:not(.miller,","':scope > .plain:not(#hint-bd-class,.miller,")
+bio=sub(bio,"document.getElementById('pmt'));","document.getElementById('pmt'),...wrap.querySelectorAll(':scope > .added:not(#ppanel,#bd-class)'),document.getElementById('ppanel'),document.getElementById('bd-class'));")
+bio=sub(bio,"'pq-te-chal':[2416,2464,'reactor',2485]","'pq-te-chal':[2416,2464,'reactor',2485],"+','.join(f"'{q[0]}':['hint-{q[0]}']" for q in Q+[STAR]))
 bio=sub(bio,'（物理課本常寫 B，意義完全相同）','（有機分析講義寫 B；生醫考卷照板書寫 H）')
-bio=sub(bio,'（共 17 張考題／模擬題卡','（共 25 張考題／模擬題卡')
+bio=sub(bio,'（共 17 張考題／模擬題卡','（共 26 張考題／模擬題卡')
 bio=sub(bio,'§1–§13 完整教學筆記','§1–§14 完整教學筆記')
 bio=sub(bio,'（§1–§13）</title>','（§1–§14）</title>')
 bio=sub(bio,'<!-- FINAL:END -->','<!-- FINAL:END -->\n'+section())
 short={'pq-nat':'天然材料','pq-ta':'鉭','pq-metal':'金屬','pq-tact':'立體規則性','pq-plga':'PLA／PGA','pq-mn':'Mn 計算','pq-cvd':'CVD／PVD','pq-learn':'課程心得'}
 bio=sub(bio,'<div class="qindex">','<ul class="toc added"><li><a href="#s14"><b>14</b>歷屆期末考卷與同學整理對照</a></li></ul>\n<div class="qindex">')
 i=bio.index('板書模擬題（7 題）'); i=bio.rindex('<div class="qi-row">',0,i)
-bio=bio[:i]+'<div class="qi-row"><span class="qi-lab">歷屆考古題（§14，8 題）</span>'+''.join(f'<a class="pq" href="#{k}">{v}</a>' for k,v in short.items())+'</div>\n  '+bio[i:]
+bio=bio[:i]+'<div class="qi-row"><span class="qi-lab">舊期末題（§14，多數期中已考）</span>'+''.join(f'<a class="pq" href="#{k}">{v}</a>' for k,v in short.items())+'</div>\n  '+bio[i:]
 for sec in dict.fromkeys(o[1] for o in OV):
     t=''.join(f'<span class="xlink added2"><b>有機分析 {o[3].upper().replace("Q0","Q")}</b> {o[0]}：{o[7]}。有機寫法：{o[5]}。<a href="organic.html#{o[3]}">看有機的題目</a></span>' for o in OV if o[1]==sec)
     m=re.search(rf'<h2 id="{sec}">.*?</h2>',bio); bio=bio[:m.end()]+f'\n<div class="added">{t}</div>'+bio[m.end():]
-pp,pj=practice('bio',12,'生醫可用中文作答。先拿紙寫，再看答案。')
+# 板書星號題放在 §1 結尾；手寫定位序號排在最後，舊筆跡不受影響
+bio=sub(bio,'<h2 id="s2">',card(STAR).replace('<article class="q"','<article class="q added"')+'\n<h2 id="s2">')
+pp,pj=practice('bio',12,'生醫可用中文作答。先拿紙寫，再看答案。<br>今年範圍：11/25、12/02、12/16 的板書，加上參考書 Ch12、Ch13。')
 bio=sub(bio,'<h1>',pp+'\n<h1>')
 # 題目中譯與中文作答放進 .ins；原本的中英夾雜答案收進 .oldwrap（上面有舊筆跡時才顯示）
 for k,zh in BQ.items():
@@ -102,10 +110,12 @@ for k,zh in BQ.items():
     ins='<div class="ins"><p class="qzh">'+zh+'</p>'+'<div class="ans"><span class="lab">考卷寫法（中文作答）</span>'+''.join(f'<p>{x}</p>' for x in BA[k])+'</div></div>'+fig
     c=c[:m.start()]+'\n  '+ins+'\n  <div class="oldwrap">'+old+'</div>\n'+c[m.end():]
     bio=bio[:a]+c+bio[e:]
-assert bio.count('class="qzh"')==25
+assert bio.count('class="qzh"')==26
 # 自測也要看得到題目中譯
 bio=sub(bio,"card.querySelector('.qen').cloneNode(true),reveal,answer","card.querySelector('.qen').cloneNode(true),card.querySelector('.qzh').cloneNode(true),reveal,answer")
 bio=sub(bio,"if(!child.matches('.qtag,.qen'))","if(!child.matches('.qtag,.qen,.qzh,.pfig,.pbar'))")
+# 自測只抽今年範圍內的題目
+bio=sub(bio,"  let index=0;\n  function question(i){","  {const gone="+json.dumps(OUT)+";cards.splice(0,cards.length,...cards.filter(c=>!gone.includes(c.id)))}\n  let index=0;\n  function question(i){")
 # 手寫筆跡：位置一律換算成舊版面的座標存放，插入新內容後舊筆跡仍落在原本的字上
 bio=sub(bio,"  const panes=Array.from(wrap.querySelectorAll('.tbl,.eqblock'));",'''  const panes=Array.from(wrap.querySelectorAll('.tbl,.eqblock'));
   function moved(el){
@@ -206,15 +216,16 @@ for q in cards:
     c=c[:m.start()]+new+c[m.end():]
     c,n=re.subn(r'(<p class="zh">[\s\S]*?</p>)(\s*)(<p class="en">[\s\S]*?</p>)',r'\3\2\1',c,count=1); assert n==1,q
     org=org[:a]+c+org[e:]
-op,oj=practice('org',12,'有機要用全英文作答。先拿紙寫，再看答案。')
+op,oj=practice('org',12,'有機要用全英文作答。先拿紙寫，再看答案。<br>今年期末講義是 CH5 Raman、CH6 熱分析、CH7 質譜。')
 org=sub(org,'<main><div class="wrap">','<main><div class="wrap">\n'+op)
 i=org.rindex('</body>'); org=org[:i]+oj+org[i:]
 # ---------- 首頁 ----------
-nb=len(re.findall(r'<article class="q"',bio)); no=len(re.findall(r'<article class="q"',org))
+nb=len(re.findall(r'<article class="q[ "]',bio)); no=len(re.findall(r'<article class="q"',org)); assert (nb,no)==(26,27)
+gone=[q for v in PORDER.values() for g in v if g[1]=='out' for q in g[2]]
 rows=''.join(f'''<article class="{o[6]}"><h3>{o[0]}<span>{REL[o[6]]}</span></h3><p class="say">{o[7]}</p>
 <div class="two"><p><a href="bio.html#{o[1]}">生醫 {o[2]}</a>{o[4]}</p><p><a href="organic.html#{o[3]}">有機 {o[3].upper().replace("Q0","Q")}</a>{o[5]}</p></div></article>''' for o in OV)
 home=(B/'home.html').read_text(encoding='utf-8')
-for k,v in {'{{BAR}}':bar('index.html'),'{{BARCSS}}':BAR,'{{ROWS}}':rows,'{{NB}}':str(nb),'{{NO}}':str(no),'{{N}}':str(len(OV))}.items(): home=home.replace(k,v)
+for k,v in {'{{BAR}}':bar('index.html'),'{{BARCSS}}':BAR,'{{ROWS}}':rows,'{{NB}}':str(nb-NOUT['bio']),'{{NO}}':str(no-NOUT['org']),'{{GONE}}':json.dumps(gone),'{{N}}':str(len(OV))}.items(): home=home.replace(k,v)
 assert '{{' not in home
 for n,s in (('index.html',home),('bio.html',bio),('organic.html',org)): (SITE/n).write_text(s,encoding='utf-8',newline='\n')
 shutil.copytree(ROOT/'organic-analysis-final/slides',SITE/'slides',dirs_exist_ok=True); (SITE/'.nojekyll').touch()

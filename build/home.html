@@ -35,20 +35,22 @@ ol{margin:0;padding-left:26px}ol li{padding:7px 0}ol li::marker{font-weight:700;
 <h1>期末複習</h1>
 <div class="exam">
 <section><h2>生醫材料</h2><p>12/23（三）10:00–12:00　可用中文作答</p><p id="pb">{{NB}} 題</p><a href="bio.html#practice">開始練習</a><a href="bio.html">看筆記</a></section>
-<section><h2>有機分析</h2><p>CH5–CH7 與考古題　全英文作答</p><p id="po">{{NO}} 題</p><a href="organic.html#practice">開始練習</a><a href="organic.html">看筆記</a></section>
+<section><h2>有機分析</h2><p>CH5–CH7　全英文作答</p><p id="po">{{NO}} 題</p><a href="organic.html#practice">開始練習</a><a href="organic.html">看筆記</a></section>
 </div>
 <h2>生醫考前順序</h2>
+<p>今年範圍：11/25、12/02、12/16 的板書，加上參考書 Ch12、Ch13。</p>
 <ol>
-<li><a href="bio.html#s14">看同學答案對照表</a>，先改掉會扣分的三題：<a href="bio.html#pq-ta">鉭</a>、<a href="bio.html#pq-part">微粒系統</a>、<a href="bio.html#pq-te-chal">組織工程挑戰</a>。</li>
-<li>練板書推導與計算：<a href="bio.html#ex-cal">校正曲線</a>、<a href="bio.html#pq-std-add">標準添加法</a>、<a href="bio.html#bragg-guide">Bragg</a>、<a href="bio.html#sim-s11-tof-mag">TOF 與磁扇</a>。</li>
-<li>背儀器流程：<a href="bio.html#sim-s8-atom">四種霧化</a>、<a href="bio.html#sim-s9">單／雙光束</a>、<a href="bio.html#sim-s10">ICP-MS</a>、<a href="bio.html#sim-s11-sum">四法比較</a>。</li>
+<li>老師在板書上標記的：<a href="bio.html#bd-class">材料分析的分類</a>、<a href="bio.html#sim-s8-atom">石墨爐的缺點是慢</a>、<a href="bio.html#sim-s11-sum">元素分析四法比較</a>。</li>
+<li>老師出的例題：<a href="bio.html#ex-bcc">BCC 鐵的 Bragg 繞射</a>、<a href="bio.html#ex-cal">校正曲線</a>、<a href="bio.html#ex-ams-mass">同位素質量</a>、<a href="bio.html#ex-res">解析度</a>。</li>
+<li>推導與儀器：<a href="bio.html#pq-std-add">標準添加法</a>、<a href="bio.html#sim-s11-tof-mag">TOF 與磁扇</a>、<a href="bio.html#sim-s9">單／雙光束</a>、<a href="bio.html#sim-s10">ICP-MS</a>。</li>
+<li>Ch12、Ch13 的考古題，先改同學會扣分的兩題：<a href="bio.html#pq-part">微粒系統</a>、<a href="bio.html#pq-te-chal">組織工程挑戰</a>。</li>
 <li>到<a href="bio.html#practice">生醫練習區</a>拿紙寫一輪，寫不出來的再練一次。</li>
 </ol>
 <h2>兩科重疊的 {{N}} 個主題</h2>
 <div class="ov">{{ROWS}}</div>
 </main>
 <script>
-{const n=(k)=>{try{return Object.values(JSON.parse(localStorage.getItem(k)||'{}')).filter(v=>v==='y').length}catch(e){return 0}};
+{const old={{GONE}};const n=(k)=>{try{return Object.entries(JSON.parse(localStorage.getItem(k)||'{}')).filter(([q,v])=>v==='y'&&!old.includes(q)).length}catch(e){return 0}};
 const s=(i,k,t)=>{const d=n(k);if(d)document.getElementById(i).textContent=`寫得出來 ${d} / ${t} 題`};
 s('pb','bio_practice_v1',{{NB}});s('po','org_practice_v1',{{NO}})}
 </script>

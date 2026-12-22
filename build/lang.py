@@ -25,6 +25,7 @@ BQ = {  # 生醫題目中譯
 'pq-mn':'把下列三種高分子樣品混合成 1 kg，整體的數均分子量 M<sub>n</sub> 是多少？（A：M<sub>n</sub> 2.3 × 10⁵，40 wt%；B：3.2 × 10⁵，35 wt%；C：5.1 × 10⁵，25 wt%）',
 'pq-cvd':'化學氣相沉積（CVD）和物理氣相沉積（PVD）有什麼不同？',
 'pq-learn':'你在這門課學到了什麼？',
+'bd-class':'材料分析的方法可以分成哪兩大類？每一類各舉出幾種技術。',
 }
 OQ = {  # 有機題目中譯
 'q01':'請畫出 Rayleigh、Stokes、Anti-Stokes 散射的能階圖，並解釋為什麼 Stokes 線比 Anti-Stokes 線強、溫度如何影響兩者的比值，以及什麼時候會用 Anti-Stokes 線。',

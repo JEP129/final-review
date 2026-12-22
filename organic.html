@@ -382,7 +382,7 @@ body.practice article.q:not(.open)>:not(.qhead,.pbar),body.practice :is(.done-to
 </aside>
 
 <main><div class="wrap">
-<section id="ppanel" class="added"><h2>練習區</h2><p>有機要用全英文作答。先拿紙寫，再看答案。</p><div class="pctl"><button type="button" data-f="all" aria-pressed="false">全部</button><button type="button" data-f="past" aria-pressed="false">考古題</button><button type="button" data-f="new" aria-pressed="false">還沒練</button><button type="button" data-f="n" aria-pressed="false">寫不出來的</button><button type="button" class="prand">隨機一題</button><button type="button" class="ptime">開始計時</button><output class="pclock"></output><output class="pdone"></output></div><p class="pnone" hidden>這一類目前沒有題目。</p></section>
+<section id="ppanel" class="added"><h2>練習區</h2><p>有機要用全英文作答。先拿紙寫，再看答案。<br>今年期末講義是 CH5 Raman、CH6 熱分析、CH7 質譜。</p><div class="pctl"><button type="button" data-f="all" aria-pressed="false">全部</button><button type="button" data-f="past" aria-pressed="false">考古題</button><button type="button" data-f="new" aria-pressed="false">還沒練</button><button type="button" data-f="n" aria-pressed="false">寫不出來的</button><button type="button" class="prand">隨機一題</button><button type="button" class="ptime">開始計時</button><output class="pclock"></output><output class="pdone"></output></div><p class="pnone" hidden>這一類目前沒有題目。</p></section>
 <h1>有機分析期末考 7 天衝刺讀書網站</h1>
 <p class="lede">針對「約剩 1 週＋同時準備另一科」設計：優先鎖定老師親點<b>打星號（☆ / ☆☆☆）</b>與<b>CH7 只考紅框</b>內容，再高效收割歷屆考古題。每張卡皆可直接點開你原始標記紅星的投影片與手寫筆記放大複習。</p>
 
@@ -4332,8 +4332,9 @@ document.querySelectorAll('.drawq[data-def]').forEach(b=>{try{const d=D[b.datase
   const KEY='org_practice_v1',cards=[...document.querySelectorAll('article.q')].filter(c=>!c.closest('dialog'));
   const panel=document.getElementById('ppanel'),body=document.body,back=document.getElementById('backp');
   // 練習順序：考古題在前。只改顯示順序，不搬動頁面內容，手寫筆跡的定位才不會變
-  const groups=[["考古題：兩份考卷都考", ["q23", "q21", "q05", "q26"]], ["考古題：考過一次", ["q19", "q20", "q04", "q11", "q24", "q22", "q25"]], ["老師星號與筆記重點", []]],host=document.querySelector('.wrap'),past=new Set(groups.slice(0,2).flatMap(g=>g[1]));
-  const rest=cards.map(c=>c.id).filter(id=>!past.has(id)&&!groups[2][1].includes(id));groups[2][1].push(...rest);
+  const groups=[["考古題：今年範圍內（CH5–CH7）", "past", ["q05", "q04", "q11"]], ["老師星號與筆記重點", "", []], ["期中講過的內容（吸收、螢光、定量法），最後再看", "out", ["q23", "q21", "q26", "q19", "q20", "q24", "q22", "q25", "q27"]]].map(([t,k,ids])=>[t,ids,null,k]),host=document.querySelector('.wrap');
+  const kind=k=>new Set(groups.filter(g=>g[3]===k).flatMap(g=>g[1])),past=kind('past'),old=kind('out');
+  const used=groups.flatMap(g=>g[1]);groups.find(g=>!g[1].length)[1].push(...cards.map(c=>c.id).filter(id=>!used.includes(id)));
   let pos=1,num=0;
   groups.forEach(g=>{
     const h=document.createElement('h3');h.className='phead';h.textContent=g[0];h.style.order=pos++;host.append(h);g[2]=h;
@@ -4348,7 +4349,7 @@ document.querySelectorAll('.drawq[data-def]').forEach(b=>{try{const d=D[b.datase
       const v=res[c.id]||'';c.dataset.p=v;
       c.querySelectorAll('.pbar .rate').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
     });
-    out.textContent='寫得出來 '+cards.filter(c=>res[c.id]==='y').length+' / '+cards.length;
+    out.textContent='寫得出來 '+cards.filter(c=>res[c.id]==='y'&&!old.has(c.id)).length+' / '+(cards.length-old.size);
   }
   function apply(){
     cards.forEach(c=>c.classList.toggle('pskip',filter==='past'?!past.has(c.id):filter==='new'?!!res[c.id]:filter==='n'?res[c.id]!=='n':false));
@@ -4371,7 +4372,7 @@ document.querySelectorAll('.drawq[data-def]').forEach(b=>{try{const d=D[b.datase
   });
   panel.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;apply()});
   panel.querySelector('.prand').onclick=()=>{
-    const all=cards.filter(c=>!c.classList.contains('pskip')),pool=all.filter(c=>!res[c.id]),from=pool.length?pool:all;
+    const seen=cards.filter(c=>!c.classList.contains('pskip')),now=seen.filter(c=>!old.has(c.id)),all=now.length?now:seen,pool=all.filter(c=>!res[c.id]),from=pool.length?pool:all;
     if(from.length){const c=from[Math.floor(Math.random()*from.length)];open(c,false);top(c)}
   };
   panel.querySelector('.ptime').onclick=e=>{
