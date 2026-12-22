@@ -93,7 +93,7 @@ STAR = ('bd-class','§1 材料分析的分類（11/25 板書④，老師打紅�
  '''<p>① <b>微結構分析（microstructure analysis）：</b>XRD（X 光繞射）、OM（光學顯微鏡）、SEM（掃描式電子顯微鏡）、TEM（穿透式電子顯微鏡）。</p><p>② <b>表面分析（surface analysis）：</b>ESCA（化學分析電子能譜）、SIMS（二次離子質譜）、AES（歐傑電子能譜）、IR（紅外光譜）、Raman（拉曼光譜）、AFM（原子力顯微鏡）。</p><p>③ <b>SEM 與 TEM 的差別（補充）：</b>SEM 用電子束掃描表面，看表面形貌；TEM 讓電子穿過很薄的樣品，看內部結構。</p>''','',
  '微結構分析有 XRD、OM、SEM、TEM；表面分析有 ESCA、SIMS、AES、IR、Raman、AFM。',
  'Microstructure analysis: XRD, OM, SEM, TEM. Surface analysis: ESCA, SIMS, AES, IR, Raman, AFM.',
- '出處：11/25 板書④（老師在④旁打紅星，並用紅筆把 SEM、TEM 括在一起）。題幹是照板書擬的，不是考古題。')
+ '出處：11/25 板書④（老師在④旁打紅星，並用紅筆把 SEM、TEM 括在一起；板書把 AES 寫成 microscopy，正式名稱是 Auger electron spectroscopy）。題幹是照板書擬的，不是考古題。')
 
 CMP = [
  ('鉭的優缺點','兩屆','優點對；缺點寫「密度高、成本高」','bad','缺點改寫「降伏強度與抗拉強度低」','pq-ta'),
@@ -115,10 +115,10 @@ MARK = {'ok':'可以照寫','part':'要補','bad':'要改'}
 def card(q):
     i,src,en,ht,hint,terms,ans,fig,zs,es,note = q
     dl = '<dl>'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in terms)+'</dl>' if terms else ''
-    f = f'<div class="fig smallfig">{fig}</div>' if fig else ''
+    f = f'<div class="fig {"bdfig" if i[:3]=="bd-" else "smallfig"}">{fig}</div>' if fig else ''
     return f'''<aside class="plain" id="hint-{i}"><strong>{ht}</strong><p>{hint}</p>{dl}</aside>
 <article class="q" id="{i}">
-<div class="qtag"><span class="pbadge">{'板書星號題' if i=='bd-class' else '歷屆期末考古題'}</span>{src}{'　今年期中已考' if i in OUT else ''}</div>
+<div class="qtag"><span class="pbadge">{'板書星號題' if i=='bd-class' else '板書題' if i[:3]=='bd-' else '歷屆期末考古題'}</span>{src}{'　今年期中已考' if i in OUT else ''}</div>
 <p class="qen">{en}</p>
 <p class="qzh">{BQ[i]}</p>
 <div class="ans"><span class="lab">考卷寫法</span>{ans}</div>{f}

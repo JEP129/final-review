@@ -8,3 +8,4 @@
 - 練習區：`build/practice.js`、`practice.css`，網址加 `#practice`。
 - 生醫原 17 題的舊答案收在 `.oldwrap`，上面有舊筆跡時才顯示；筆跡座標仍以舊版面存放，換算在 `build.py` 的 `moved()`。
 - 今年範圍：生醫＝11/25、12/02、12/16 板書＋參考書 Ch12、Ch13；有機＝期末講義 CH5–CH7。分組寫在 `build/build.py` 的 `PORDER`，種類 `out` 是期中範圍的舊題，排最後、不計入題數與自測。
+- 板書補充題（14 題）：`build/board.py` 與 `s14.py` 的 `STAR`；題幹照板書擬，圖從同一節筆記複製。
