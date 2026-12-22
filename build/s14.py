@@ -59,7 +59,7 @@ Q = [
  'PLA 多一個甲基，較疏水，水不容易碰到酯鍵，所以水解較慢；PGA 沒有甲基、較親水，水解較快。',
  'The extra methyl group makes PLA more hydrophobic, so PLA degrades more slowly than PGA.',
  'Agrawal §6.4.3 p.150–151。畫出兩個結構加「多一個甲基」就拿 10/10。'),
-('pq-mn','110-1 期末 (4)','Three polymer samples with the following properties are mixed together to get 1 Kg of polymer mixture. What is overall Mn? (A: Mn 2.3 × 10⁵, 40 wt%; B: 3.2 × 10⁵, 35 wt%; C: 5.1 × 10⁵, 25 wt%)',
+('pq-mn','110-1 期末 (4)','Three polymer samples with the following properties are mixed together to get 1 Kg of polymer mixture. What is overall Mn?',
  '總重量除以總條數','Mn 是平均每條鏈多重，所以要先把每種樣品的重量換成鏈的莫耳數，加起來，再拿總重量去除。',
  [('M<sub>n</sub>','數均分子量'),('w<sub>i</sub>','重量分率，40% 寫成 0.40')],
  '''<p>M<sub>n</sub> = 總質量／總莫耳數 = 1 / Σ(w<sub>i</sub>/M<sub>n,i</sub>)</p><p>= 1 / [0.40/(2.3×10⁵) + 0.35/(3.2×10⁵) + 0.25/(5.1×10⁵)] = 1 / (3.323×10⁻⁶ mol/g)</p><p><b>M<sub>n</sub> = 3.01×10⁵ g/mol</b></p>''','',
@@ -112,6 +112,8 @@ CMP = [
 ]
 MARK = {'ok':'可以照寫','part':'要補','bad':'要改'}
 
+# 考卷上的數據表
+MNT='<table class="qtable"><tr><th>Sample</th><th>M<sub>n</sub></th><th>Weight % in mixture</th></tr><tr><td>A</td><td>2.3 × 10⁵</td><td>40</td></tr><tr><td>B</td><td>3.2 × 10⁵</td><td>35</td></tr><tr><td>C</td><td>5.1 × 10⁵</td><td>25</td></tr></table>'
 def card(q):
     i,src,en,ht,hint,terms,ans,fig,zs,es,note = q
     dl = '<dl>'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in terms)+'</dl>' if terms else ''
@@ -119,7 +121,7 @@ def card(q):
     return f'''<aside class="plain" id="hint-{i}"><strong>{ht}</strong><p>{hint}</p>{dl}</aside>
 <article class="q" id="{i}">
 <div class="qtag"><span class="pbadge">{'板書星號題' if i=='bd-class' else '板書題' if i[:3]=='bd-' else '歷屆期末考古題'}</span>{src}{'　今年期中已考' if i in OUT else ''}</div>
-<p class="qen">{en}</p>
+<div class="qen">{en}{MNT if i=='pq-mn' else ''}</div>
 <p class="qzh">{BQ[i]}</p>
 <div class="ans"><span class="lab">考卷寫法</span>{ans}</div>{f}
 <div class="short"><span class="lab">簡答版</span><p class="zhm">{zs}</p><p class="ens">English: {es}</p></div>

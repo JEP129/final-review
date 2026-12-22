@@ -321,7 +321,9 @@ body.practice article.q .qtag::before{content:attr(data-n);color:var(--ink);font
 #reader .oldwrap,body.cram .oldwrap,body.practice .oldwrap,#content .ins .qzh{display:none!important}
 .added .tbl{margin:14px 0 26px}.cmp td:nth-child(1){min-width:112px}.cmp .mk{display:inline-block;margin-right:7px}
 .mk.ok{color:var(--teach)}.mk.part{color:var(--amber)}.mk.bad{color:var(--red)}
-.smallfig{max-width:420px}.bdfig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;align-items:center}.bdfig:has(svg:nth-child(3)){grid-template-columns:repeat(3,1fr)}.bdfig svg:only-child,.bdfig svg[data-wide]{grid-column:1/-1;max-width:620px;margin:auto}
+.smallfig{max-width:420px}.bdfig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;align-items:center}.afig{display:none}body.practice .open .afig,#content .afig{display:grid}#content .pfig{display:block;max-width:760px}
+.qtable{border-collapse:collapse;margin:10px 0 2px;font-size:15px}.qtable th,.qtable td{border-bottom:1px solid var(--rule);padding:6px 22px 6px 0;text-align:left}
+.bdfig:has(svg:nth-child(3):last-child):not(:has([data-wide])){grid-template-columns:repeat(3,1fr)}.bdfig svg:only-child,.bdfig svg[data-wide]{grid-column:1/-1;max-width:620px;margin:auto}
 .done{display:flex;width:max-content;margin:12px 0 0 auto;gap:6px;align-items:center;font:500 13px var(--body);color:var(--muted);cursor:pointer;min-height:32px}
 .done input{width:18px;height:18px;accent-color:var(--teach)}
 #reader .done{display:none}
@@ -511,7 +513,7 @@ body.cram h2.nocard{display:none}
 <aside class="plain" id="hint-bd-class"><strong>看裡面的結構，還是看最外面那一層？</strong><p>想知道材料內部長什麼樣子，用微結構分析。想知道表面有什麼元素或化學鍵，用表面分析。</p><dl><div><dt>microstructure</dt><dd>微結構</dd></div><div><dt>surface</dt><dd>表面</dd></div><div><dt>spectroscopy</dt><dd>光譜（能譜）法</dd></div></dl></aside>
 <article class="q added" id="bd-class">
 <div class="qtag"><span class="pbadge">板書星號題</span>§1 材料分析的分類（11/25 板書④，老師打紅星）</div>
-<p class="qen">Classify the techniques of material analysis into two groups and give examples of each group.</p>
+<div class="qen">Classify the techniques of material analysis into two groups and give examples of each group.</div>
 <p class="qzh">材料分析的方法可以分成哪兩大類？每一類各舉出幾種技術。</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>微結構分析（microstructure analysis）：</b>XRD（X 光繞射）、OM（光學顯微鏡）、SEM（掃描式電子顯微鏡）、TEM（穿透式電子顯微鏡）。</p><p>② <b>表面分析（surface analysis）：</b>ESCA（化學分析電子能譜）、SIMS（二次離子質譜）、AES（歐傑電子能譜）、IR（紅外光譜）、Raman（拉曼光譜）、AFM（原子力顯微鏡）。</p><p>③ <b>SEM 與 TEM 的差別（補充）：</b>SEM 用電子束掃描表面，看表面形貌；TEM 讓電子穿過很薄的樣品，看內部結構。</p></div>
 <div class="short"><span class="lab">簡答版</span><p class="zhm">微結構分析有 XRD、OM、SEM、TEM；表面分析有 ESCA、SIMS、AES、IR、Raman、AFM。</p><p class="ens">English: Microstructure analysis: XRD, OM, SEM, TEM. Surface analysis: ESCA, SIMS, AES, IR, Raman, AFM.</p></div>
@@ -519,7 +521,7 @@ body.cram h2.nocard{display:none}
 <aside class="plain" id="hint-bd-comp"><strong>給樣品一點能量，再聽它怎麼回應</strong><p>儀器先給能量，樣品做出反應，偵測器把反應變成訊號，處理器再變成你看得懂的數字。</p><dl><div><dt>analyte</dt><dd>待測物</dd></div><div><dt>response</dt><dd>響應，樣品的反應</dd></div></dl></aside>
 <article class="q added" id="bd-comp">
 <div class="qtag"><span class="pbadge">板書題</span>§1 儀器的五個基本組成（11/25 板書）</div>
-<p class="qen">What is the difference between classical and instrumental methods? Draw the basic components of an instrumental method.</p>
+<div class="qen">What is the difference between classical and instrumental methods? Draw the basic components of an instrumental method.</div>
 <p class="qzh">古典方法和儀器方法有什麼不同？請畫出儀器方法的基本組成。</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>古典方法：</b>看顏色、溶解度、氣味等簡單性質來判斷。</p><p>② <b>儀器方法：</b>用儀器測量待測物的物理或化學性質，再轉成訊號。</p><p>③ <b>五個組成：</b>能量來源 → 樣品中的待測物 → 可測量的響應 → 訊號偵測器 → 訊號處理器。</p><p>④ <b>響應有四種：</b>電磁輻射、電性、質量、熱。</p></div><div class="fig bdfig"><svg data-wide viewBox="0 0 700 165" role="img" aria-label="儀器方法流程：能量來源、樣品中的待測物、可測量的響應、訊號偵測器、訊號處理器，響應可以是電磁輻射、電性、質量或熱">
     <defs><marker id="bd-comp-0-ar1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>
@@ -546,7 +548,7 @@ body.cram h2.nocard{display:none}
 <aside class="plain" id="hint-bd-signal"><strong>記 6、4、5</strong><p>電磁輻射 6 種，電性 4 種，其他 5 種。課本的五大部分，前兩部分用光，第三部分用電。</p><dl><div><dt>electroanalytical</dt><dd>電分析的</dd></div><div><dt>separation</dt><dd>分離</dd></div></dl></aside>
 <article class="q added" id="bd-signal">
 <div class="qtag"><span class="pbadge">板書題</span>§1 訊號與光譜方法的分類（11/25 板書）</div>
-<p class="qen">Into which three groups are the signals used in instrumental methods classified? List the five parts of instrumental analysis in the textbook.</p>
+<div class="qen">Into which three groups are the signals used in instrumental methods classified? List the five parts of instrumental analysis in the textbook.</div>
 <p class="qzh">儀器方法使用的訊號分成哪三組？課本把儀器分析分成哪五大部分？</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>電磁輻射（6 種）：</b>發射、吸收、散射、折射、繞射、旋光。</p><p>② <b>電性（4 種）：</b>電位、電荷、電流、電阻。</p><p>③ <b>其他（5 種）：</b>質量、質荷比、反應速率、熱特性、放射性。</p><p>④ <b>課本五大部分：</b>原子光譜、分子光譜、電分析化學、分離方法、其他方法。</p></div>
 <div class="short"><span class="lab">簡答版</span><p class="zhm">訊號分電磁輻射 6 種、電性 4 種、其他 5 種；課本分原子光譜、分子光譜、電分析化學、分離方法、其他方法。</p><p class="ens">English: Signals: electromagnetic radiation (6), electrical properties (4), and others such as mass and thermal properties (5). Textbook parts: atomic spectroscopy, molecular spectroscopy, electroanalytical chemistry, separation methods, miscellaneous methods.</p></div>
@@ -693,7 +695,7 @@ detection limit：c<sub>m</sub> = (S<sub>m</sub> − S̄<sub>bl</sub>) / m      
 <aside class="plain" id="hint-bd-prec"><strong>射箭：射得集中，還是射得準？</strong><p>精密度看箭是不是都射在同一區。準確度看箭離靶心多遠。射得很集中，也可能整群都偏掉。</p><dl><div><dt>x̄</dt><dd>平均值</dd></div><div><dt>N</dt><dd>測量次數</dd></div></dl></aside>
 <article class="q added" id="bd-prec">
 <div class="qtag"><span class="pbadge">板書題</span>§2 精密度與準確度（11/25 板書⑤）</div>
-<p class="qen">What are precision and accuracy? Write the equations used to express them.</p>
+<div class="qen">What are precision and accuracy? Write the equations used to express them.</div>
 <p class="qzh">什麼是精密度與準確度？請寫出表示它們的公式。</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>精密度（precision）：</b>重複測量的結果彼此有多接近，反映隨機誤差。</p><p>② <b>標準差</b> s = √[Σ(x<sub>i</sub> − x̄)²/(N − 1)]；<b>相對標準差</b> RSD = s/x̄；<b>變異係數</b> CV = RSD × 100%；<b>變異數</b> = s²。</p><p>③ <b>準確度（accuracy）：</b>測量結果和真值有多接近，用誤差表示。</p><p>④ <b>絕對誤差</b>（測量值 − 真值，要保留正負號）E<sub>a</sub> = E<sub>r</sub> + E<sub>s</sub>，也就是隨機誤差加系統誤差。隨機誤差忽高忽低，系統誤差固定偏同一個方向。</p></div><div class="fig bdfig"><svg viewBox="0 0 160 190" role="img" aria-label="靶：落點聚在一起但偏離靶心，精密但不準確">
       <circle class="s-mut" cx="80" cy="80" r="70"/><circle class="s-mut" cx="80" cy="80" r="46"/><circle class="s-mut" cx="80" cy="80" r="22"/><circle class="s-ink" cx="80" cy="80" r="2"/>
@@ -713,7 +715,7 @@ detection limit：c<sub>m</sub> = (S<sub>m</sub> − S̄<sub>bl</sub>) / m      
 <aside class="plain" id="hint-bd-dl"><strong>訊號要比雜訊高多少，才敢說「有」？</strong><p>測不含待測物的空白溶液時，讀數也會小幅跳動。訊號要明顯高過這個跳動，才能說真的測到東西。</p><dl><div><dt>blank</dt><dd>空白，不含待測物的樣品</dd></div><div><dt>S<sub>m</sub></dt><dd>最小可辨訊號</dd></div></dl></aside>
 <article class="q added" id="bd-dl">
 <div class="qtag"><span class="pbadge">板書題</span>§2 偵測極限與動態範圍（11/25 板書）</div>
-<p class="qen">Define detection limit and dynamic range, and write the equation of the detection limit.</p>
+<div class="qen">Define detection limit and dynamic range, and write the equation of the detection limit.</div>
 <p class="qzh">請定義偵測極限與動態範圍，並寫出偵測極限的公式。</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>偵測極限：</b>能被偵測到的最低待測物濃度或質量。</p><p>② <b>最小可辨訊號：</b>S<sub>m</sub> = S̄<sub>bl</sub> + k·s<sub>bl</sub>。S̄<sub>bl</sub> 是空白訊號平均值，s<sub>bl</sub> 是空白的標準差，k 是常數（通常取 3，補充）。</p><p>③ <b>偵測極限濃度：</b>C<sub>m</sub> = (S<sub>m</sub> − S̄<sub>bl</sub>)/m = k·s<sub>bl</sub>/m，m 是校正曲線斜率。</p><p>④ <b>動態範圍：</b>分析方法可以使用的濃度範圍，從能定量的最低濃度（圖中 LOQ），到訊號開始偏離直線的最高濃度（圖中 LOL，補充）。</p></div><div class="fig bdfig"><svg data-wide viewBox="0 0 560 220" role="img" aria-label="空白訊號有噪訊；最小可辨訊號 Sm 等於空白平均 S̄bl 加 k 倍空白標準差 sbl">
     <defs><marker id="bd-dl-0-ar3" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--teach)"/></marker></defs>
@@ -815,7 +817,47 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
     </table></div>
     S = mC + S<sub>bl</sub>（m = slope）<span class="src">老師用這組數據說明校正曲線怎麼讀</span></div>
 
-  <div class="ins"><p class="qzh">這組數據是校正曲線（又叫工作曲線）：濃度 0（空白）、1、10、100、1000 ppm，訊號依序為 5、30、205、1910、2217。關係式為 S = mC + S<sub>bl</sub>，m 是斜率。請求出 m 與 S<sub>bl</sub>，並說明哪一點不能用。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p><b>m ≈ 19.0 /ppm，S<sub>bl</sub> = 5；1000 ppm 那一點不能用。</b></p><p>① 把訊號 S 對濃度 C 作圖，0、1、10、100 ppm 落在同一條直線：S = mC + S<sub>bl</sub>。</p><p>② 斜率 m = (1910 − 5)/100 = 19.05，最小平方法得 19.0 /ppm。空白訊號 S<sub>bl</sub> = 5。</p><p>③ 1000 ppm 照直線應為 19.0 × 1000 + 5 ≈ 1.9 × 10⁴，實測只有 2217，已偏離直線，超出線性動態範圍，不能用來校正。</p></div></div>
+  <div class="ins"><p class="qzh">這組數據是校正曲線（又叫工作曲線）：濃度 0（空白）、1、10、100、1000 ppm，訊號依序為 5、30、205、1910、2217。關係式為 S = mC + S<sub>bl</sub>，m 是斜率。請求出 m 與 S<sub>bl</sub>，並說明哪一點不能用。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p><b>m ≈ 19.0 /ppm，S<sub>bl</sub> = 5；1000 ppm 那一點不能用。</b></p><p>① 把訊號 S 對濃度 C 作圖，0、1、10、100 ppm 落在同一條直線：S = mC + S<sub>bl</sub>。</p><p>② 斜率 m = (1910 − 5)/100 = 19.05，最小平方法得 19.0 /ppm。空白訊號 S<sub>bl</sub> = 5。</p><p>③ 1000 ppm 照直線應為 19.0 × 1000 + 5 ≈ 1.9 × 10⁴，實測只有 2217，已偏離直線，超出線性動態範圍，不能用來校正。</p></div></div><div class="fig bdfig afig"><svg viewBox="0 0 310 216" role="img" aria-label="0 到 100 ppm 的四個點落在一條直線上，截距 Sbl，斜率 m 約 19.0">
+      <text x="8" y="16" class="b">0–100 ppm：直線</text>
+      <path class="s-mut" d="M50 170H290M50 170V20"/>
+      <path class="s-mut" d="M165 170V174M280 170V174M50 107.5H46M50 45H46"/>
+      <text x="50" y="188" class="sm m" text-anchor="middle">0</text>
+      <text x="165" y="188" class="sm m" text-anchor="middle">50</text>
+      <text x="280" y="188" class="sm m" text-anchor="middle">100</text>
+      <text x="44" y="111" class="sm m" text-anchor="end">1000</text>
+      <text x="44" y="49" class="sm m" text-anchor="end">2000</text>
+      <text x="170" y="212" class="m" text-anchor="middle">C（ppm）</text>
+      <text x="56" y="32" class="m">S</text>
+      <path class="s-ok" d="M50 169.4L280 50.6"/>
+      <circle class="atom" cx="50" cy="169.7" r="3.5"/><circle class="atom" cx="52.3" cy="168.1" r="3.5"/>
+      <circle class="atom" cx="73" cy="157.2" r="3.5"/><circle class="atom" cx="280" cy="50.6" r="3.5"/>
+      <text x="43" y="160" class="sm b" text-anchor="end">Sbl</text>
+      <text x="274" y="40" class="sm" text-anchor="end">(100, 1910)</text>
+      <text x="120" y="140" class="b">斜率 m ≈ 19.0 /ppm</text>
+    </svg><svg viewBox="0 0 310 216" role="img" aria-label="對數座標：1、10、100 ppm 落在直線上，1000 ppm 實測 2217，比直線延伸的預測低約 8.6 倍">
+      <text x="8" y="16" class="r">對數座標：1000 ppm 掉出直線</text>
+      <path class="s-mut" d="M56 180H290M56 180V22"/>
+      <path class="s-mut" d="M70 180V184M138 180V184M206 180V184M274 180V184M56 136H52M56 92H52M56 48H52"/>
+      <text x="70" y="196" class="sm m" text-anchor="middle">1</text>
+      <text x="138" y="196" class="sm m" text-anchor="middle">10</text>
+      <text x="206" y="196" class="sm m" text-anchor="middle">100</text>
+      <text x="274" y="196" class="sm m" text-anchor="middle">1000</text>
+      <text x="50" y="183" class="sm m" text-anchor="end">10</text>
+      <text x="50" y="139" class="sm m" text-anchor="end">10²</text>
+      <text x="50" y="95" class="sm m" text-anchor="end">10³</text>
+      <text x="50" y="51" class="sm m" text-anchor="end">10⁴</text>
+      <text x="172" y="212" class="m" text-anchor="middle">C（ppm）</text>
+      <text x="62" y="34" class="m">S</text>
+      <path class="s-ok" d="M70.0 163.3 L104.0 144.2 L138.0 123.2 L172.0 101.6 L206.0 79.7"/>
+      <path class="s-ok dash" d="M206.0 79.7 L240.0 57.7 L274.0 35.7"/>
+      <path class="s-red" d="M274.0 40.7V71.8"/>
+      <circle class="atom" cx="70.0" cy="159.0" r="3.5"/><circle class="atom" cx="138.0" cy="122.3" r="3.5"/><circle class="atom" cx="206.0" cy="79.6" r="3.5"/>
+      <circle cx="274.0" cy="35.7" r="4" style="fill:none;stroke:var(--red);stroke-width:1.5"/>
+      <circle cx="274.0" cy="76.8" r="4.5" style="fill:var(--red)"/>
+      <text x="266.0" y="39.7" class="sm r" text-anchor="end">直線預測 ≈1.9×10⁴</text>
+      <text x="266.0" y="92.8" class="sm r" text-anchor="end">實測 2217</text>
+      <text x="279" y="60.3" class="sm r">÷8.6</text>
+    </svg></div>
   <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：0–100 ppm 為直線，S = mC + S<sub>bl</sub>，m ≈ 19.0（response/ppm），S<sub>bl</sub> = 5；1000 ppm 偏離直線 → 超出 dynamic range，不能用來校正。</b></p>
     <p>① 畫 S 對 C：0、1、10、100 ppm 落在一條線上；最小平方法斜率 m = 19.0 /ppm（擬合截距 10.2，接近實測空白 5）；兩點檢查 (1910 − 5)/100 = 19.05</p>
@@ -961,7 +1003,39 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <div class="qtag"><span class="pbadge">儀分考古題配對</span>儀分考卷一（一）(a)(b) 20%<span class="lv">★★★ 需推導</span></div>
   <p class="qen">(a) Please carefully describe external standard method. (10%)<br>(b) Please carefully describe standard addition method. (10%)<span class="src">儀分考卷一原題，直接對應本節板書 09–11（校正曲線＋標準添加法推導）</span></p>
 
-  <div class="ins"><p class="qzh">(a) 請仔細描述外標準法。(10%)<br>(b) 請仔細描述標準添加法。(10%)</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>外標準法：</b>另外配製一系列已知濃度的標準液（含空白），在相同條件下量訊號，畫出校正曲線 S = mC + S<sub>bl</sub>，再把樣品訊號代入求 C = (S − S<sub>bl</sub>)/m。適合基質單純的樣品；基質不同時會有誤差。</p><p>② <b>標準添加法：</b>目的是降低基質效應。各瓶取相同體積 V<sub>x</sub> 的樣品，加入不同體積 V<sub>s</sub> 的標準液（濃度 C<sub>s</sub>），都定容到 V<sub>t</sub>，再量訊號。</p><p>③ S = k(V<sub>s</sub>C<sub>s</sub> + V<sub>x</sub>C<sub>x</sub>)/V<sub>t</sub> = mV<sub>s</sub> + b，其中 m = kC<sub>s</sub>/V<sub>t</sub>，b = kV<sub>x</sub>C<sub>x</sub>/V<sub>t</sub>。</p><p>④ 兩式相除得 <b>C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>)</b>；或把直線外插到 S = 0，由橫軸截距得 C<sub>x</sub> = −(V<sub>s</sub>)₀C<sub>s</sub>/V<sub>x</sub>。</p></div></div>
+  <div class="ins"><p class="qzh">(a) 請仔細描述外標準法。(10%)<br>(b) 請仔細描述標準添加法。(10%)</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>外標準法：</b>另外配製一系列已知濃度的標準液（含空白），在相同條件下量訊號，畫出校正曲線 S = mC + S<sub>bl</sub>，再把樣品訊號代入求 C = (S − S<sub>bl</sub>)/m。適合基質單純的樣品；基質不同時會有誤差。</p><p>② <b>標準添加法：</b>目的是降低基質效應。各瓶取相同體積 V<sub>x</sub> 的樣品，加入不同體積 V<sub>s</sub> 的標準液（濃度 C<sub>s</sub>），都定容到 V<sub>t</sub>，再量訊號。</p><p>③ S = k(V<sub>s</sub>C<sub>s</sub> + V<sub>x</sub>C<sub>x</sub>)/V<sub>t</sub> = mV<sub>s</sub> + b，其中 m = kC<sub>s</sub>/V<sub>t</sub>，b = kV<sub>x</sub>C<sub>x</sub>/V<sub>t</sub>。</p><p>④ 兩式相除得 <b>C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>)</b>；或把直線外插到 S = 0，由橫軸截距得 C<sub>x</sub> = −(V<sub>s</sub>)₀C<sub>s</sub>/V<sub>x</sub>。</p></div></div><div class="fig bdfig afig"><svg data-wide viewBox="0 0 650 120" role="img" aria-label="標準添加法流程：標準溶液加入樣品，量儀器訊號，畫校正曲線 S = m Vs + b">
+    <rect class="s-blue" x="5" y="25" width="130" height="62" rx="8"/>
+    <text x="70" y="52" text-anchor="middle">標準溶液</text><text x="70" y="72" text-anchor="middle" class="sm m">standard solution</text>
+    <rect class="s-blue" x="175" y="25" width="130" height="62" rx="8"/>
+    <text x="240" y="48" text-anchor="middle">samples</text><text x="240" y="68" text-anchor="middle" class="sm mono">with Vx and Cx</text>
+    <rect class="s-blue" x="345" y="25" width="130" height="62" rx="8"/>
+    <text x="410" y="48" text-anchor="middle">instrumental</text><text x="410" y="68" text-anchor="middle">response S</text>
+    <rect class="s-ok" x="515" y="25" width="130" height="62" rx="8"/>
+    <text x="580" y="48" text-anchor="middle">calibration curve</text><text x="580" y="68" text-anchor="middle" class="mono b">S = m·Vs + b</text>
+    <path class="s-ink" d="M135 56H175M305 56H345M475 56H515"/>
+    <path class="s-ink" d="M168 50L175 56L168 62M338 50L345 56L338 62M508 50L515 56L508 62"/>
+    <text x="155" y="20" text-anchor="middle" class="sm r">spiking</text>
+    <text x="410" y="110" text-anchor="middle" class="sm m">每瓶加不同體積 Vs，總體積相同（Vt）</text>
+  </svg><svg viewBox="0 0 400 230" style="max-width:460px" role="img" aria-label="甲乙丙三杯分別加 0、1、2 mL，訊號依序為 20、30、40 格。延長到訊號為零時，橫軸是 −2 mL。">
+    <path class="s-mut" d="M24 185H388M195 185V28"/>
+    <text x="195" y="18" class="m" text-anchor="middle">訊號 S（格）</text>
+    <text x="384" y="222" class="m" text-anchor="end">標準液體積 Vₛ（mL）</text>
+    <path class="s-mut dash" opacity=".55" d="M195 89H260V185M195 57H325V185"/>
+    <path class="s-ok" d="M195 121L325 57"/>
+    <path class="s-ok dash" d="M195 121L65 185"/>
+    <circle class="atom" cx="195" cy="121" r="4"/><circle class="atom" cx="260" cy="89" r="4"/><circle class="atom" cx="325" cy="57" r="4"/>
+    <circle cx="65" cy="185" r="4.5" style="fill:var(--red)"/>
+    <g text-anchor="middle">
+      <text x="195" y="202">0</text><text x="260" y="202">1</text><text x="325" y="202">2</text>
+      <text x="65" y="205" class="r">−2</text>
+      <text x="66" y="166" class="r">S = 0</text>
+    </g>
+    <g text-anchor="end"><text x="184" y="61">40</text><text x="184" y="93">30</text><text x="184" y="119" class="b">b = 20</text></g>
+    <text x="207" y="139" class="b">甲（沒加標準液）</text>
+    <text x="270" y="105" class="b">乙</text><text x="336" y="61" class="b">丙</text>
+    <text x="24" y="76" class="m">虛線是倒推</text>
+    <text x="24" y="96" class="m">實線連接三杯讀數</text>
+  </svg></div>
   <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：(a) 外部標準法＝用獨立標準品做校正曲線 S = mC + S<sub>bl</sub>；(b) 標準添加法＝把標準品直接加進樣品降低基質效應，求 C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>) = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub></b></p>
     <p>① <b>(a) External standard method（外部標準法／calibration curve）：</b>配製一系列已知濃度的標準溶液（含 blank），測其儀器響應 S，畫出 S vs C 校正曲線，在線性動態範圍（dynamic range）內滿足 <span class="eq">S = mC + S<sub>bl</sub></span>；量未知樣品的 S 後代入線性式反求濃度。缺點：若樣品基質（matrix）與標準品不同，會有基質效應誤差。</p>
@@ -1071,7 +1145,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <aside class="plain" id="hint-bd-em"><strong>波長越短，能量越高，動到的東西越深</strong><p>γ 射線能動到原子核，X 光動到內層電子，可見光動到鍵結電子，紅外光能量較低，只夠讓分子振動和轉動。</p><dl><div><dt>transition</dt><dd>躍遷，在能階之間跳動</dd></div><div><dt>spin</dt><dd>自旋</dd></div></dl></aside>
 <article class="q added" id="bd-em">
 <div class="qtag"><span class="pbadge">板書題</span>§4 電磁波譜與光譜方法（11/25 板書）</div>
-<p class="qen">Arrange the regions of the electromagnetic spectrum from short to long wavelength, and state the quantum transition used in each spectroscopic method.</p>
+<div class="qen">Arrange the regions of the electromagnetic spectrum from short to long wavelength, and state the quantum transition used in each spectroscopic method.</div>
 <p class="qzh">請把電磁波譜各區由短波長排到長波長，並寫出各種光譜方法對應的量子躍遷。</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>由短到長：</b>γ 射線 → X 光 → 紫外光 → 可見光 → 紅外光 → 微波 → 無線電波。</p><p>② E = hc/λ，波長越短，能量越高。</p><p>③ <b>對應的躍遷：</b><br>γ 射線（0.005–1.4 Å）：原子核<br>X 光（0.1–100 Å）：內層電子，得到原子資訊<br>真空紫外光（10–180 nm）、紫外－可見光（180–780 nm）：鍵結電子，得到分子資訊<br>紅外光吸收、拉曼散射（板書寫 0.78–300 μm）：分子的振動與轉動<br>微波（0.75–3.75 mm）：分子轉動</p><p>④ <b>自旋：</b>電子自旋共振 ESR（3 cm）是電子自旋；核磁共振 NMR（0.6–10 m）是磁場中的原子核自旋。</p></div><div class="fig bdfig"><svg data-wide viewBox="0 0 640 225" role="img" aria-label="對數波長軸，從 10 的負 13 次方公尺到 10 公尺，依序標出 γ 射線、X 射線、紫外線、可見光、紅外線、微波、無線電波">
     <path class="s-ink" d="M40 150H610M604 145L612 150L604 155"/>
@@ -1178,7 +1252,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <aside class="plain" id="hint-bd-wave"><strong>兩個人推鞦韆，同時推還是互相抵消？</strong><p>步調一致就越盪越高。步調剛好相反，就互相抵消。</p><dl><div><dt>phase</dt><dd>相位，波走到哪一步</dd></div><div><dt>interference</dt><dd>干涉，波相遇後疊加</dd></div></dl></aside>
 <article class="q added" id="bd-wave">
 <div class="qtag"><span class="pbadge">板書題</span>§5 波的方程式與干涉（11/25 板書）</div>
-<p class="qen">Write the equation of a sine wave and define each term. Compare constructive and destructive interference.</p>
+<div class="qen">Write the equation of a sine wave and define each term. Compare constructive and destructive interference.</div>
 <p class="qzh">請寫出正弦波的方程式並定義每一項，再比較建設性干涉與破壞性干涉。</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① y = A sin(ωt + φ)。y 是位移，A 是振幅，ω 是角速度，t 是時間，φ 是相位角。</p><p>② <b>建設性干涉：</b>兩道同頻率、出發時同相的波，路徑差 = nλ，兩波同相，振幅相加而增強。</p><p>③ <b>破壞性干涉：</b>路徑差 = (λ/2)·n（n 為奇數），到達時兩波反相，振幅相消；兩波振幅相同時完全抵消。</p></div><div class="fig bdfig"><svg data-wide viewBox="0 0 520 220" role="img" aria-label="兩條正弦曲線：藍色 φ 等於 0 從零點往上，紅色 φ 等於 π/2 從最大值開始，橫軸刻度 π/2、π、3π/2、2π">
     <path class="s-mut dash" d="M150 20V192M250 20V192M350 20V192M450 20V192" style="stroke-width:.8"/>
@@ -1474,7 +1548,28 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <div class="qtag">例題（板書 18）<span class="lv">★★ 晶面間距與繞射角</span></div>
   <p class="qen">Q: For BCC iron, compute (a) the interplanar spacing, (b) the diffraction angle for the (220) set of planes. (lattice spacing for iron = 0.2866 nm, wavelength for X-ray = 0.1790 nm, n = 1)<span class="src">老師在題目旁標註：(a) d<sub>hkl</sub> = ?　(b) 2θ ?</span></p>
 
-  <div class="ins"><p class="qzh">體心立方（BCC）的鐵，對 (220) 晶面計算：(a) 晶面間距；(b) 繞射角。（鐵的晶格常數 0.2866 nm，X 光波長 0.1790 nm，n = 1）</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① 立方晶：d = a/√(h² + k² + l²) = 0.2866/√(2² + 2² + 0²) = 0.2866/√8 = <b>0.1013 nm</b></p><p>② Bragg 定律 nλ = 2d sinθ，所以 sinθ = 0.1790/(2 × 0.10133) = 0.8833</p><p>③ θ = 62.04°，繞射角 <b>2θ = 124.1°</b></p></div></div>
+  <div class="ins"><p class="qzh">體心立方（BCC）的鐵，對 (220) 晶面計算：(a) 晶面間距；(b) 繞射角。（鐵的晶格常數 0.2866 nm，X 光波長 0.1790 nm，n = 1）</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① 立方晶：d = a/√(h² + k² + l²) = 0.2866/√(2² + 2² + 0²) = 0.2866/√8 = <b>0.1013 nm</b></p><p>② Bragg 定律 nλ = 2d sinθ，所以 sinθ = 0.1790/(2 × 0.10133) = 0.8833</p><p>③ θ = 62.04°，繞射角 <b>2θ = 124.1°</b></p></div></div><div class="fig bdfig afig"><svg viewBox="0 0 258 238" aria-label="(220) 俯視圖。連起兩軸的半格刻度，垂直間距 0.1013 nm。">
+<path d="M50 30H210V190H50Z" fill="var(--blue-soft)"/>
+<path d="M50 30H210V190M130 30V190M50 110H210" class="s-mut dash"/>
+<path d="M50 10V190H242M46 16L50 10L54 16M236 186L242 190L236 194" class="s-ink"/>
+<g text-anchor="middle"><text x="37" y="15">y</text><text x="248" y="183">x</text>
+<text x="37" y="207">O</text><text x="130" y="211">a/2</text><text x="210" y="211">a</text>
+<text x="29" y="115">a/2</text><text x="29" y="35">a</text></g>
+<path class="s-blue" style="stroke-width:3" d="M42 198L58 182 M50 110L130 190 M50 30L210 190 M130 30L210 110 M202 22L218 38"/>
+<path class="s-red" d="M50 190L90 150m-7 7l7 7l7 -7"/>
+<text class="r" x="91" y="177">d</text>
+<g fill="var(--red)"><circle cx="130" cy="190" r="3.6"/><circle cx="50" cy="110" r="3.6"/></g>
+</svg><svg viewBox="0 0 340 245" aria-label="入射光沿虛線方向直走，繞射光朝右上。兩方向各與晶面夾 θ，從虛線到繞射光的轉角是 2θ。">
+<path d="M119 125L144 78A53 53 0 0 1 144 172Z" fill="var(--teach-soft)"/>
+<path class="s-ink" d="M19 125H305"/>
+<path class="s-blue" d="M65 23L119 125L173 23M105 87L105 99L95 93M162 30L173 23L174 36"/>
+<path class="s-mut dash" d="M119 125L173 227"/>
+<path class="s-red" d="M144 78A53 53 0 0 1 144 172M94 125A25 25 0 0 1 107 103"/>
+<text class="b" x="9" y="26">入射光</text><text class="b" x="183" y="26">繞射光</text>
+<text class="m" x="182" y="226">直走，儀器 0°</text>
+<text class="r" x="81" y="108">θ</text><text x="144" y="112">θ</text><text x="144" y="148">θ</text>
+<text class="r" x="184" y="100">2θ ＝ 124.1°</text><text x="270" y="116">晶面</text>
+</svg></div>
   <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：(a) d₂₂₀ = 0.1013 nm　(b) 2θ = 124.1°</b></p>
     <p>① cubic → d = a/√(h²+k²+l²) = 0.2866/√(2²+2²+0²) = 0.2866/√8 = <b>0.1013 nm</b></p>
@@ -1532,7 +1627,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <aside class="plain" id="hint-bd-bragg"><strong>下層的光多走一小段路</strong><p>兩道 X 光打在上下兩層原子。下層那道要多走一段，多走的剛好是整數個波長，兩道光才會互相加強。</p><dl><div><dt>d<sub>hkl</sub></dt><dd>晶面間距</dd></div><div><dt>θ</dt><dd>入射光與晶面的夾角</dd></div></dl></aside>
 <article class="q added" id="bd-bragg">
 <div class="qtag"><span class="pbadge">板書題</span>§6 推導 Bragg 定律（11/25 板書）</div>
-<p class="qen">Derive Bragg's law with a diagram.</p>
+<div class="qen">Derive Bragg's law with a diagram.</div>
 <p class="qzh">請畫圖推導 Bragg 定律。</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>先畫兩層原子面，上層原子是 P，下層原子是 Q。從 P 向下層光的入射線和反射線各畫一條垂線，垂足是 S 和 T。</p><p>① 光 2 比光 1 多走的路徑 = SQ + QT。</p><p>② 直角三角形的斜邊 PQ = d<sub>hkl</sub>，所以 SQ = QT = d<sub>hkl</sub> sinθ，所以路徑差 = 2d<sub>hkl</sub> sinθ。</p><p>③ 路徑差等於整數個波長時是建設性干涉，因此 <b>nλ = 2d<sub>hkl</sub> sinθ</b>。</p><p>④ 立方晶（a = b = c）：d<sub>hkl</sub> = a/√(h² + k² + l²)。</p></div><div class="fig bdfig"><svg data-wide viewBox="0 -8 520 268" role="img" aria-label="兩層原子面反射 X 光，下層光多走 SQ 加 QT">
     <text x="20" y="20" class="b">X-ray</text>
@@ -1760,7 +1855,84 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§7 量子性質・吸收與放光<span class="lv">★★ 懂一個觀念</span></div>
   <p class="qen">(a) State the two key rules of the photoelectric effect.<br>(b) Why do atomic absorption spectra show sharp narrow lines while molecular absorption spectra show broad bands?<br>(c) List three excitation methods for emission of radiation and the resulting radiation type.<span class="src">依 12/02 板書 f1–f5 整理的高機率簡答題</span></p>
 
-  <div class="ins"><p class="qzh">(a) 寫出光電效應的兩條關鍵規則。<br>(b) 為什麼原子吸收光譜是尖銳窄線，分子吸收光譜卻是寬帶？<br>(c) 列出三種讓物質放光的激發方式，以及各自放出的輻射。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>(a) 光電效應：</b>光子能量 hν 必須大於功函數，電子才會逸出；逸出的電子數與光強度成正比，與頻率無關。</p><p>② <b>(b) 原子與分子：</b>原子只有電子能階，能階差固定，所以是尖銳窄線。分子能量 E = E<sub>電子</sub> + E<sub>振動</sub> + E<sub>轉動</sub>，每個電子能階還帶許多振動與轉動能階，很多條相近的譜線疊在一起，就成為寬帶。</p><p>③ <b>(c) 激發與放光：</b>粒子轟擊 → X 光；加熱 → 紫外光、可見光、紅外光；電磁輻射照射 → 螢光。</p></div></div>
+  <div class="ins"><p class="qzh">(a) 寫出光電效應的兩條關鍵規則。<br>(b) 為什麼原子吸收光譜是尖銳窄線，分子吸收光譜卻是寬帶？<br>(c) 列出三種讓物質放光的激發方式，以及各自放出的輻射。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>(a) 光電效應：</b>光子能量 hν 必須大於功函數，電子才會逸出；逸出的電子數與光強度成正比，與頻率無關。</p><p>② <b>(b) 原子與分子：</b>原子只有電子能階，能階差固定，所以是尖銳窄線。分子能量 E = E<sub>電子</sub> + E<sub>振動</sub> + E<sub>轉動</sub>，每個電子能階還帶許多振動與轉動能階，很多條相近的譜線疊在一起，就成為寬帶。</p><p>③ <b>(c) 激發與放光：</b>粒子轟擊 → X 光；加熱 → 紫外光、可見光、紅外光；電磁輻射照射 → 螢光。</p></div></div><div class="fig bdfig afig"><svg data-wide viewBox="0 0 560 190" role="img" aria-label="光電效應示意圖：能量為 hν 的光子打在負極表面，若 hν 大於功函數則打出電子飛向正極">
+    <defs>
+      <marker id="sim-s7-0-ar7b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--blue)"/></marker>
+      <marker id="sim-s7-0-ar7r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--red)"/></marker>
+    </defs>
+    <!-- Cathode (-) curved plate -->
+    <path class="s-ink" d="M65 95H125"/>
+    <path class="s-ink" d="M140 42Q112 95 140 148" style="stroke-width:2.4"/>
+    <circle class="s-ink" cx="85" cy="70" r="13"/>
+    <text x="85" y="75" text-anchor="middle" class="mono">−</text>
+    <text x="128" y="172" text-anchor="middle" class="sm m">負極 cathode</text>
+    <!-- Anode (+) straight plate -->
+    <path class="s-ink" d="M320 42V148" style="stroke-width:2.4"/>
+    <path class="s-ink" d="M320 95H385"/>
+    <circle class="s-ink" cx="355" cy="70" r="13"/>
+    <text x="355" y="75" text-anchor="middle" class="mono">+</text>
+    <text x="320" y="172" text-anchor="middle" class="sm m">正極 anode</text>
+    <!-- Incident photon hν -->
+    <path class="s-blue" d="M235 28Q218 44 202 52Q188 60 174 72Q160 82 144 90" marker-end="url(#sim-s7-0-ar7b)"/>
+    <text x="242" y="34" class="b">hν（入射光子）</text>
+    <!-- Emitted electron -->
+    <circle cx="176" cy="112" r="12" style="fill:var(--red-soft);stroke:var(--red);stroke-width:1.8"/>
+    <text x="176" y="116" text-anchor="middle" class="r sm">e⁻</text>
+    <path class="s-red" d="M192 112Q222 104 252 112Q278 118 310 112" marker-end="url(#sim-s7-0-ar7r)"/>
+    <text x="248" y="138" text-anchor="middle" class="r sm">e⁻ emission 飛向正極</text>
+    <!-- Rules box on right -->
+    <rect x="405" y="32" width="144" height="122" rx="8" class="s-mut" style="fill:var(--paper)"/>
+    <text x="417" y="56" class="b sm">(a) 能不能打出：</text>
+    <text x="417" y="74" class="sm">hν &gt; work function</text>
+    <text x="417" y="90" class="sm m">看「頻率 ν」</text>
+    <text x="417" y="116" class="r sm">(b) 打出幾顆：</text>
+    <text x="417" y="134" class="sm">e⁻ 數目 ∝ 光強度 I</text>
+    <text x="417" y="149" class="sm m">與頻率 ν 無關</text>
+  </svg><svg viewBox="0 0 280 230" role="img" aria-label="原子能階只有 E0、E1、E2，對應兩條尖銳窄線，能量較大的躍遷 II 落在較短波長">
+      <defs><marker id="sim-s7-1-ar7a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--blue)"/></marker></defs>
+      <text x="140" y="16" text-anchor="middle" class="b">Atomic 原子（窄線）</text>
+      <!-- Energy levels -->
+      <path class="s-ink" d="M55 36H170M55 72H170M55 104H170"/>
+      <text x="46" y="40" text-anchor="end" class="sm mono">E₂</text>
+      <text x="46" y="76" text-anchor="end" class="sm mono">E₁</text>
+      <text x="46" y="108" text-anchor="end" class="sm mono">E₀</text>
+      <path class="s-blue" d="M90 102V75" marker-end="url(#sim-s7-1-ar7a)"/>
+      <text x="72" y="92" class="b sm">(I)</text>
+      <path class="s-red" d="M135 102V39" marker-end="url(#sim-s7-1-ar7a)"/>
+      <text x="144" y="64" class="r sm">(II)</text>
+      <!-- Spectrum -->
+      <path class="s-ink" d="M40 205V130M40 205H250"/>
+      <text x="30" y="138" text-anchor="end" class="sm">I</text>
+      <text x="250" y="222" text-anchor="end" class="sm m">λ (nm) → longer</text>
+      <text x="42" y="222" class="sm m">short</text>
+      <!-- Two sharp peaks: (II) short λ, (I) longer λ -->
+      <path class="s-red" d="M60 205Q84 205 90 142Q96 205 120 205"/>
+      <text x="90" y="134" text-anchor="middle" class="r sm">(II)</text>
+      <path class="s-blue" d="M145 205Q169 205 175 152Q181 205 205 205"/>
+      <text x="175" y="144" text-anchor="middle" class="b sm">(I)</text>
+    </svg><svg viewBox="0 0 280 230" role="img" aria-label="分子每個電子能階都帶有許多振動與轉動副能階，大量細線疊加成寬帶吸收峰">
+      <defs><marker id="sim-s7-2-ar7m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--blue)"/></marker></defs>
+      <text x="140" y="16" text-anchor="middle" class="b">Molecular 分子（寬帶）</text>
+      <!-- Electronic + vibrational bands -->
+      <path class="s-ink" d="M55 32H195M55 38H195M55 44H195"/>
+      <path class="s-ink" d="M55 68H195M55 74H195M55 80H195"/>
+      <path class="s-ink" d="M55 98H195M55 104H195M55 110H195"/>
+      <path class="s-blue" d="M80 108V78" marker-end="url(#sim-s7-2-ar7m)"/>
+      <path class="s-blue" d="M98 104V72" marker-end="url(#sim-s7-2-ar7m)"/>
+      <path class="s-blue" d="M116 98V68" marker-end="url(#sim-s7-2-ar7m)"/>
+      <path class="s-blue" d="M148 108V42" marker-end="url(#sim-s7-2-ar7m)"/>
+      <path class="s-blue" d="M168 102V34" marker-end="url(#sim-s7-2-ar7m)"/>
+      <text x="202" y="76" class="sm m">振動</text>
+      <text x="202" y="90" class="sm m">副能階</text>
+      <!-- Broad band spectrum -->
+      <path class="s-ink" d="M40 205V130M40 205H250"/>
+      <text x="30" y="138" text-anchor="end" class="sm">I</text>
+      <text x="250" y="222" text-anchor="end" class="sm m">λ (nm)</text>
+      <!-- Red fine lines inside broad envelope -->
+      <path class="s-red" style="stroke-width:1.1" d="M82 205V178M94 205V162M106 205V155M118 205V166M132 205V172M148 205V160M162 205V148M176 205V142M190 205V156M204 205V180"/>
+      <path class="s-blue" d="M62 205C82 204 92 152 108 153C124 154 128 173 142 170C156 167 166 140 180 140C196 140 208 202 226 205"/>
+      <text x="145" y="135" text-anchor="middle" class="r sm">大量細線疊成寬峰</text>
+    </svg></div>
   <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：(a) 門檻看頻率 hν &gt; work function、數量看光強度；(b) 原子只有電子能階→窄線，分子多了振動與轉動副能階→寬帶；(c) 粒子轟擊→X-ray、加熱→UV/vis/IR、電磁輻射→fluorescence</b></p>
     <p>① <b>(a) Photoelectric effect：</b>(1) <b>hν &gt; work function ⇒ e⁻ emission</b>（光子能量須大於功函數才會打出電子）；(2) <b>no. of electrons ∝ intensity of radiation (independent of frequency)</b>（電子數正比於光強度，與頻率無關）。</p>
@@ -1787,7 +1959,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <aside class="plain" id="hint-bd-nmr"><strong>能階像樓梯，能量要剛好才跳得上去</strong><p>光子的能量要剛好等於兩個能階的高度差，粒子才會吸收它。每種物質的高度差不同，所以能用來認人。</p><dl><div><dt>ground state</dt><dd>基態，最低能階</dd></div><div><dt>excited state</dt><dd>激發態</dd></div></dl></aside>
 <article class="q added" id="bd-nmr">
 <div class="qtag"><span class="pbadge">板書題</span>§7 吸收、放光與 NMR（12/02 板書）</div>
-<p class="qen">Explain the absorption and emission of radiation with an energy-level diagram. Why can absorption identify an analyte? How does NMR work?</p>
+<div class="qen">Explain the absorption and emission of radiation with an energy-level diagram. Why can absorption identify an analyte? How does NMR work?</div>
 <p class="qzh">請用能階圖說明輻射的吸收與放光。為什麼吸收可以辨認待測物？NMR 的原理是什麼？</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>吸收：</b>光子能量剛好等於能階差，ΔE = ε₂ − ε₁ = hν，粒子就從基態跳到激發態。</p><p>② <b>放光：</b>激發態的粒子回到低能階，把多餘的能量以光子 hν 放出。</p><p>③ <b>辨認待測物：</b>每種物質的能階差固定，所以吸收的頻率也固定。</p><p>④ <b>NMR：</b>某些元素的原子核有自旋，放進磁場後能階會分裂；無線電波的光子能量 hν 等於分裂的 ΔE 時就被吸收，稱為核磁共振。</p></div><div class="fig bdfig"><svg data-wide viewBox="0 0 580 210" role="img" aria-label="基態 ε1 與激發態 ε2 能階圖：吸收光子從 ε1 跳到 ε2，放光則是從 ε2 掉回 ε1 放出 hν">
     <defs>
@@ -2169,7 +2341,48 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§8-1 火焰構造與 Mg / Ag / Cr 剖面<span class="lv">★★ 懂一個觀念</span></div>
   <p class="qen">Describe the three zones of a flame in AAS, and explain why the absorbance–height profiles of Mg, Ag, and Cr have completely different shapes.<span class="src">依板書 f7–f8 整理的高機率畫圖／解釋題</span></p>
 
-  <div class="ins"><p class="qzh">描述 AAS 火焰的三個區域，並解釋為什麼 Mg、Ag、Cr 的吸光度隨高度變化的曲線形狀完全不同。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>火焰三區（由下往上）：</b>初級燃燒區，很少使用；區間帶（interzonal region），自由原子最多，最常用；次級燃燒區，分子氧化物多。</p><p>② <b>Mg 先升後降：</b>往上走時逐漸變成自由原子，在區間帶最多；再往上被氧化，吸光度下降。</p><p>③ <b>Ag 一路上升：</b>不易氧化，越高處累積的自由原子越多。</p><p>④ <b>Cr 一路下降：</b>很容易氧化成 CrOₓ，自由原子隨高度減少。</p></div></div>
+  <div class="ins"><p class="qzh">描述 AAS 火焰的三個區域，並解釋為什麼 Mg、Ag、Cr 的吸光度隨高度變化的曲線形狀完全不同。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>火焰三區（由下往上）：</b>初級燃燒區，很少使用；區間帶（interzonal region），自由原子最多，最常用；次級燃燒區，分子氧化物多。</p><p>② <b>Mg 先升後降：</b>往上走時逐漸變成自由原子，在區間帶最多；再往上被氧化，吸光度下降。</p><p>③ <b>Ag 一路上升：</b>不易氧化，越高處累積的自由原子越多。</p><p>④ <b>Cr 一路下降：</b>很容易氧化成 CrOₓ，自由原子隨高度減少。</p></div></div><div class="fig bdfig afig"><svg viewBox="0 0 250 230" role="img" aria-label="火焰三區構造：底部為初級燃燒區少用、中層區間帶富含自由原子最常用、外層次級燃燒區富含分子氧化物">
+      <!-- Burner base -->
+      <path class="s-ink" d="M68 182H132M76 182V208M124 182V208"/>
+      <path class="s-blue" d="M100 220V182"/>
+      <text x="100" y="226" text-anchor="middle" class="sm b">fuel + oxidant</text>
+      <!-- Outer flame ③ -->
+      <path class="s-red" d="M100 182C56 155 58 62 100 18C142 62 144 155 100 182Z"/>
+      <!-- Middle flame ② -->
+      <path class="s-ok" d="M100 180C72 156 74 92 100 60C126 92 128 156 100 180Z"/>
+      <!-- Inner cone ① -->
+      <path class="s-blue" d="M100 180C86 164 88 134 100 116C112 134 114 164 100 180Z"/>
+      <!-- Labels -->
+      <text x="100" y="158" text-anchor="middle" class="b sm">①</text>
+      <text x="100" y="96" text-anchor="middle" style="fill:var(--teach);font-weight:700" class="sm">②</text>
+      <text x="100" y="42" text-anchor="middle" class="r sm">③</text>
+      <text x="148" y="42" class="r sm">③ 次級燃燒區</text>
+      <text x="148" y="56" class="sm m">分子氧化物多</text>
+      <text x="148" y="96" style="fill:var(--teach);font-weight:600" class="sm">② 區間帶（最常用）</text>
+      <text x="148" y="110" class="sm m">自由原子最多</text>
+      <text x="148" y="158" class="b sm">① 初級燃燒區</text>
+      <text x="148" y="172" class="sm m">少用</text>
+    </svg><svg viewBox="0 0 300 230" role="img" aria-label="Mg、Ag、Cr 吸光度隨火焰高度變化：Mg 在約 2.5 cm 有峰、Ag 一路上升、Cr 一路下降">
+      <!-- Axes -->
+      <path class="s-ink" d="M46 192V22M46 192H278"/>
+      <text x="36" y="34" text-anchor="end" class="b">A</text>
+      <text x="36" y="50" text-anchor="end" class="r sm">吸收</text>
+      <text x="46" y="210" text-anchor="middle" class="sm">0</text>
+      <text x="142" y="210" text-anchor="middle" class="sm">2.5</text>
+      <text x="238" y="210" text-anchor="middle" class="sm">5 cm</text>
+      <text x="278" y="224" text-anchor="end" class="sm m">離燃燒頭高度</text>
+      <!-- Mg bell curve -->
+      <path class="s-blue" d="M56 186C94 182 114 42 142 42C170 42 192 162 242 184"/>
+      <text x="142" y="34" text-anchor="middle" class="b">Mg</text>
+      <!-- Ag rising dashed red -->
+      <path class="s-red dash" d="M62 186C116 176 172 138 228 48"/>
+      <text x="234" y="46" class="r">Ag</text>
+      <text x="234" y="60" class="r sm">不易氧化</text>
+      <!-- Cr falling dashed green -->
+      <path class="s-ok dash" d="M56 46C106 112 166 158 242 182"/>
+      <text x="64" y="42" style="fill:var(--teach);font-weight:600">Cr</text>
+      <text x="200" y="142" style="fill:var(--teach)" class="sm">易氧化成 CrOₓ</text>
+    </svg></div>
   <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：① 火焰三區（最常用中層 interzonal region）；② Mg 中間有峰（約 2.5 cm）、Ag 一路上升（不易氧化）、Cr 一路下降（極易氧化成 CrOₓ）</b></p>
     <p>① <b>火焰三區：</b>(1) <b>primary combustion zone（初級燃燒區）</b>：溫度不均，seldom used（少用）；(2) <b>interzonal region（區間帶）</b>：rich in <b>free atoms</b>，<b>most used</b>（最常用）；(3) <b>secondary combustion zone（次級燃燒區）</b>：遇外界空氣，rich in <b>molecular oxides</b>（分子氧化物）。</p>
@@ -2197,7 +2410,130 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§8-2～8-4 四種 AAS 霧化技術比較<span class="lv">★★ 懂一個觀念</span></div>
   <p class="qen">Compare the four sample atomization techniques in AAS: (1) flame, (2) electrothermal (graphite furnace), (3) hydride, and (4) cold-vapor atomization.<span class="src">依板書 f9–f12 整理的高機率比較題</span></p>
 
-  <div class="ins"><p class="qzh">比較 AAS 的四種樣品原子化技術：(1) 火焰、(2) 電熱（石墨爐）、(3) 氫化物、(4) 冷蒸氣。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>火焰：</b>再現性好；但樣品利用率低，原子停留只有約 10⁻⁴ 秒，靈敏度差。</p><p>② <b>電熱（石墨爐）：</b>液體、漿液、固體都可測；停留約 1 秒，靈敏度高，偵測極限 10⁻¹⁰–10⁻¹³ g；缺點是分析速度慢。</p><p>③ <b>氫化物：</b>樣品加 NaBH₄ 產生揮發性氫化物，由惰性氣體帶入加熱管，受熱分解成自由原子。</p><p>④ <b>冷蒸氣：</b>只用於汞。有機汞先用 HNO₃ 氧化成 Hg²⁺，再用 SnCl₂ 還原成 Hg⁰；汞在室溫就會揮發，不必加熱。</p></div></div>
+  <div class="ins"><p class="qzh">比較 AAS 的四種樣品原子化技術：(1) 火焰、(2) 電熱（石墨爐）、(3) 氫化物、(4) 冷蒸氣。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>火焰：</b>再現性好；但樣品利用率低，原子停留只有約 10⁻⁴ 秒，靈敏度差。</p><p>② <b>電熱（石墨爐）：</b>液體、漿液、固體都可測；停留約 1 秒，靈敏度高，偵測極限 10⁻¹⁰–10⁻¹³ g；缺點是分析速度慢。</p><p>③ <b>氫化物：</b>樣品加 NaBH₄ 產生揮發性氫化物，由惰性氣體帶入加熱管，受熱分解成自由原子。</p><p>④ <b>冷蒸氣：</b>只用於汞。有機汞先用 HNO₃ 氧化成 Hg²⁺，再用 SnCl₂ 還原成 Hg⁰；汞在室溫就會揮發，不必加熱。</p></div></div><div class="fig bdfig afig"><svg class="burner" data-view="all" viewBox="0 0 360 409" aria-label="火焰原子吸收儀剖面。左下吸取樣品，霧化室分開大小液滴，細霧上升到燃燒頭，大滴向下排出。上方燈光橫穿火焰。">
+<g stroke="var(--muted)" stroke-width="1.5" fill="var(--paper)">
+<path d="M107 222Q107 202 127 202H187V147H212V202H290Q316 202 316 227V273Q316 293 293 297L210 314V338H194V314L129 298Q107 294 107 274Z"/>
+<path d="M119 125H270V147H119Z" fill="#8799ad"/>
+<rect x="126" y="120" width="137" height="6" rx="3" fill="#354760"/>
+<path d="M194 326H210V340L231 359V389H173V359L194 340Z"/>
+<path d="M17 307V380Q17 386 23 386H80Q86 386 86 380V307L92 301H13Z"/>
+<path d="M20 341H83V381H20Z" stroke="none" fill="#68bee9" opacity=".5"/>
+<path d="M46 368V247Q46 239 54 239H111" stroke-width="9" fill="none"/>
+<path d="M46 368V247Q46 239 54 239H111" stroke="var(--sheet)" stroke-width="6" fill="none"/>
+<path d="M84 209H120L140 233V245L120 256H84Z"/>
+<path d="M112 239L132 239M100 211V187H53" fill="none" stroke-width="5"/>
+<path d="M340 184H281V202" fill="none" stroke-width="6"/>
+<path d="M185 219V269" stroke-width="7" stroke-linecap="round"/>
+</g>
+<path fill="#fcae42" opacity=".34" d="M128 120Q114 88 143 46Q143 68 159 76Q153 52 188 19Q181 45 209 62Q227 52 230 34Q265 81 261 120Z"/>
+<path fill="#369cd9" opacity=".45" d="M129 119Q143 96 150 80Q166 96 173 106Q179 78 193 61Q207 82 217 103Q233 94 240 75Q255 95 258 119Z"/>
+<g fill="var(--blue)"><circle cx="145" cy="93" r="2.8"/><circle cx="164" cy="84" r="2.8"/><circle cx="175" cy="68" r="2.8"/><circle cx="189" cy="81" r="2.8"/><circle cx="198" cy="55" r="2.8"/><circle cx="212" cy="93" r="2.8"/><circle cx="225" cy="76" r="2.8"/><circle cx="240" cy="91" r="2.8"/><circle cx="156" cy="103" r="2.8"/><circle cx="208" cy="105" r="2.8"/></g>
+<path class="s-mut" d="M159 19L189 73M268 136H276M189 264L221 276"/>
+<text x="72" y="16" class="b">自由鎂原子</text>
+<text x="279" y="142">燃燒頭</text><text x="224" y="283">擋板</text>
+<path class="s-ink" d="M100 211V223l-4 -7m4 7l4 -7M281 202V218l-4 -7m4 7l4 -7"/>
+<text x="20" y="177">助燃氣</text><text x="280" y="172">燃料</text>
+<text x="51" y="277">噴嘴</text><path class="s-mut" d="M87 269L127 251"/>
+<text x="220" y="248">霧化室</text>
+<text x="12" y="403" class="b">含鎂水樣</text><text x="242" y="383">廢液瓶</text>
+<g class="feed">
+<path class="stream" d="M46 368V247Q46 239 54 239H140" stroke-width="3"/>
+<path d="M40 292L46 280L52 292Z" fill="var(--blue)"/>
+<circle cx="147" cy="231" r="2"/><circle cx="155" cy="239" r="2.4"/><circle cx="148" cy="249" r="3.2"/>
+</g>
+<g class="mist">
+<path class="stream" d="M143 239Q161 207 186 211Q200 211 200 196V108" stroke-width="4"/>
+<path d="M194 168L200 156L206 168Z" fill="var(--blue)"/>
+<text x="131" y="186" class="b">細霧</text>
+</g>
+<g class="drain">
+<path class="stream" d="M146 240L180 245V268Q173 292 202 306V363" stroke-width="5"/>
+<circle cx="164" cy="243" r="5"/><path d="M196 324L202 335L208 324Z"/>
+<path d="M176 365Q189 358 201 365T228 365V386H176Z" opacity=".55"/>
+<text x="111" y="320" class="r">大液滴</text>
+</g>
+<g class="beam">
+<rect x="8" y="60" width="53" height="38" rx="9" fill="var(--teach-soft)" stroke="var(--teach)"/>
+<rect x="60" y="69" width="9" height="20" rx="3" fill="var(--teach)"/>
+<text x="35" y="84" text-anchor="middle">燈</text>
+<rect x="285" y="55" width="69" height="48" rx="6" fill="var(--teach-soft)" stroke="var(--teach)"/>
+<text x="320" y="75" text-anchor="middle">選波長</text><text x="320" y="94" text-anchor="middle">量光強</text>
+<path d="M69 79H192" stroke="var(--teach)" stroke-width="6"/>
+<path d="M192 79H283" stroke="var(--teach)" stroke-width="2.5"/>
+<path d="M115 79L104 72V86ZM284 79L274 74V84Z" fill="var(--teach)"/>
+<path d="M70 79H277" stroke="var(--sheet)" stroke-width="1.6" class="stream"/>
+<text x="77" y="62">I₀</text><text x="264" y="63">I</text>
+</g></svg><svg viewBox="0 0 320 190" role="img" aria-label="電熱霧化器石墨管：樣品放在管內，光束穿過管子進分光光度計，有內部氣流與外部保護氣流">
+      <defs>
+        <marker id="sim-s8-atom-1-ar8e" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--blue)"/></marker>
+        <marker id="sim-s8-atom-1-ar8g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--teach)"/></marker>
+        <marker id="sim-s8-atom-1-ar8er" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--red)"/></marker>
+      </defs>
+      <!-- Graphite tube -->
+      <rect x="96" y="54" width="128" height="72" rx="4" class="s-ink" style="fill:var(--paper)"/>
+      <rect x="134" y="106" width="52" height="10" rx="2" class="s-blue"/>
+      <text x="160" y="100" text-anchor="middle" class="b sm">sample</text>
+      <!-- Light path right to left (matching board) -->
+      <path class="s-blue" d="M292 86H230" marker-end="url(#sim-s8-atom-1-ar8e)"/>
+      <text x="268" y="76" text-anchor="middle" class="b sm">light</text>
+      <path class="s-blue" d="M90 86H22" marker-end="url(#sim-s8-atom-1-ar8e)"/>
+      <text x="52" y="70" text-anchor="middle" class="sm">spectro-</text>
+      <text x="52" y="106" text-anchor="middle" class="sm">photometer</text>
+      <!-- Internal gas flow (green, exits top center) -->
+      <path class="s-ok" d="M112 62Q152 64 154 24" marker-end="url(#sim-s8-atom-1-ar8g)"/>
+      <path class="s-ok" d="M208 62Q168 64 166 24" marker-end="url(#sim-s8-atom-1-ar8g)"/>
+      <text x="160" y="16" text-anchor="middle" style="fill:var(--teach)" class="sm">internal gas flow（綠）</text>
+      <!-- External gas flow (red, around outside) -->
+      <path class="s-red" d="M114 146Q150 132 154 156" marker-end="url(#sim-s8-atom-1-ar8er)"/>
+      <path class="s-red" d="M206 146Q170 132 166 156" marker-end="url(#sim-s8-atom-1-ar8er)"/>
+      <text x="160" y="178" text-anchor="middle" class="r sm">external gas flow（紅，保護管壁）</text>
+    </svg><svg viewBox="0 0 310 185" role="img" aria-label="氫化物霧化：惰性氣體與樣品加 NaBH4 在錐形瓶反應產生揮發性氫化物，送進燃燒頭加熱的吸收管測吸光">
+      <defs><marker id="sim-s8-atom-2-ar8h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--red)"/></marker></defs>
+      <text x="155" y="16" text-anchor="middle" class="b">③ Hydride atomization 氫化物法</text>
+      <!-- Flask -->
+      <path class="s-ink" d="M56 54V90L28 158H110L82 90V54"/>
+      <path class="s-ink" d="M36 138H102"/>
+      <!-- Inert gas & reagent -->
+      <path class="s-blue" d="M62 42V146"/>
+      <text x="10" y="66" class="b sm">inert</text><text x="10" y="80" class="b sm">gas</text>
+      <path class="s-red" d="M76 42V112" marker-end="url(#sim-s8-atom-2-ar8h)"/>
+      <text x="86" y="42" class="r sm">sample + NaBH₄</text>
+      <!-- Tube to heated cell -->
+      <path class="s-ink" d="M82 100H148V82H248V116H148V108H82"/>
+      <!-- Burner head below cell -->
+      <circle cx="168" cy="128" r="9" class="s-red"/><circle cx="188" cy="128" r="9" class="s-red"/><circle cx="208" cy="128" r="9" class="s-red"/><circle cx="228" cy="128" r="9" class="s-red"/>
+      <text x="198" y="156" text-anchor="middle" class="r sm">Burner head 加熱</text>
+      <!-- Light hν -->
+      <path class="s-red" d="M114 96H142" marker-end="url(#sim-s8-atom-2-ar8h)"/>
+      <text x="128" y="88" text-anchor="middle" class="r sm">hν</text>
+      <path class="s-red" d="M252 98H294" marker-end="url(#sim-s8-atom-2-ar8h)"/>
+      <text x="300" y="72" text-anchor="end" class="r sm">spectro-</text>
+      <text x="300" y="132" text-anchor="end" class="r sm">photometer</text>
+    </svg><svg viewBox="0 0 300 185" role="img" aria-label="冷蒸氣霧化只用於汞 Hg：有機汞先以 HNO3 氧化成 Hg2+，再用 SnCl2 還原成室溫氣態 Hg0，由惰性氣體帶入吸收管">
+      <defs><marker id="sim-s8-atom-3-ar8c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--blue)"/></marker></defs>
+      <text x="150" y="16" text-anchor="middle" class="b">④ Cold-vapor（only for Hg）</text>
+      <!-- Reaction flow on left -->
+      <rect x="14" y="34" width="112" height="30" rx="6" class="atom"/>
+      <text x="70" y="53" text-anchor="middle" class="sm">organic Hg</text>
+      <path class="s-blue" d="M70 64V88" marker-end="url(#sim-s8-atom-3-ar8c)"/>
+      <text x="80" y="80" class="r sm">HNO₃</text>
+      <rect x="34" y="92" width="72" height="26" rx="6" class="atom"/>
+      <text x="70" y="109" text-anchor="middle" class="b sm">Hg²⁺</text>
+      <path class="s-blue" d="M70 118V142" marker-end="url(#sim-s8-atom-3-ar8c)"/>
+      <text x="80" y="135" class="r sm">SnCl₂</text>
+      <rect x="34" y="146" width="72" height="26" rx="6" class="atom" style="stroke:var(--teach)"/>
+      <text x="70" y="163" text-anchor="middle" style="fill:var(--teach);font-weight:700" class="sm">Hg⁰（氣態）</text>
+      <!-- Optical cell on right -->
+      <text x="154" y="102" text-anchor="end" class="b sm">HCL</text>
+      <path class="s-blue" d="M158 98H176" marker-end="url(#sim-s8-atom-3-ar8c)"/>
+      <rect x="180" y="82" width="72" height="32" rx="4" class="s-ink" style="fill:var(--paper)"/>
+      <text x="216" y="102" text-anchor="middle" class="sm m">吸收管</text>
+      <path class="s-blue" d="M216 54V78" marker-end="url(#sim-s8-atom-3-ar8c)"/>
+      <text x="216" y="46" text-anchor="middle" class="sm">inert gas + Hg⁰</text>
+      <path class="s-blue" d="M254 98H276" marker-end="url(#sim-s8-atom-3-ar8c)"/>
+      <text x="260" y="128" text-anchor="middle" class="sm">→ transducer</text>
+      <text x="216" y="156" text-anchor="middle" class="r sm">免加熱！室溫即蒸氣</text>
+    </svg></div>
   <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：火焰最穩但靈敏度差（10⁻⁴ s）；電熱最靈敏（1 s, 10⁻¹⁰–10⁻¹³ g）但速度慢；氫化物用 NaBH₄；冷蒸氣專測 Hg 免加熱</b></p>
     <p>① <b>Flame atomization（火焰）：</b>優點＝<b>reproducible behavior</b>（再現性佳）；缺點＝大液滴流掉導致 <b>sample efficiency poor</b>、停留時間僅 <b>10⁻⁴ s</b> 故 <b>sensitivity poor</b>（靠拉長燃燒頭光徑 b 依 A = εbc 增敏）。</p>
@@ -2225,7 +2561,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <aside class="plain" id="hint-bd-flame"><strong>把樣品噴成霧，再送進火裡</strong><p>大水滴太重會掉下去流走，只有細霧進得了火焰。所以大部分樣品都浪費了。</p><dl><div><dt>burner head</dt><dd>燃燒頭</dd></div><div><dt>light path b</dt><dd>光程，光穿過火焰的距離</dd></div></dl></aside>
 <article class="q added" id="bd-flame">
 <div class="qtag"><span class="pbadge">板書題</span>§8 火焰原子化器（12/02 板書）</div>
-<p class="qen">Draw a flame atomizer and describe its performance. Why is the burner head long and narrow?</p>
+<div class="qen">Draw a flame atomizer and describe its performance. Why is the burner head long and narrow?</div>
 <p class="qzh">請畫出火焰原子化器並說明它的性能。為什麼燃燒頭要做得又長又窄？</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>流程：</b>樣品、燃料、助燃氣進入霧化室 → 大顆粒掉落排出 → 細霧進入燃燒頭的火焰，經乾燥、氣化、解離成自由原子 → 中空陰極燈（HCL）的光穿過火焰 → 單光器。</p><p>② <b>火焰溫度：</b>乙炔加空氣 1700–1900 °C；乙炔加 O₂ 或 N₂O 是 2500–3100 °C。</p><p>③ <b>性能：</b>再現性好；樣品利用率差；靈敏度差，原子只停留約 10⁻⁴ 秒。</p><p>④ <b>燃燒頭又長又窄：</b>依 A = εbc，光程 b 越長，吸光度 A 越大。</p></div><div class="fig bdfig"><svg class="burner" data-view="all" viewBox="0 0 360 409" aria-label="火焰原子吸收儀剖面。左下吸取樣品，霧化室分開大小液滴，細霧上升到燃燒頭，大滴向下排出。上方燈光橫穿火焰。">
 <g stroke="var(--muted)" stroke-width="1.5" fill="var(--paper)">
@@ -2295,7 +2631,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <aside class="plain" id="hint-bd-furnace"><strong>把樣品關在管子裡加熱，原子留得比較久</strong><p>每加熱一次，偵測器就看到一個尖峰。峰越高，濃度越高。</p><dl><div><dt>peak height H</dt><dd>峰高</dd></div><div><dt>fluorescence</dt><dd>螢光，吸光後再放出的光</dd></div></dl></aside>
 <article class="q added" id="bd-furnace">
 <div class="qtag"><span class="pbadge">板書題</span>§8 石墨爐的構造與定量；AAS 與 AFS（12/02 板書）</div>
-<p class="qen">Draw an electrothermal atomizer and explain how the sample concentration is obtained from the signal. What is the difference between AAS and AFS?</p>
+<div class="qen">Draw an electrothermal atomizer and explain how the sample concentration is obtained from the signal. What is the difference between AAS and AFS?</div>
 <p class="qzh">請畫出電熱原子化器，並說明如何由訊號求出樣品濃度。AAS 和 AFS 有什麼不同？</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>構造：</b>樣品（液體、漿液、固體）放在石墨管內加熱，光穿過管子，進入分光光度計。</p><p>② <b>氣流：</b>內部氣流帶走管內的煙霧，外部氣流保護石墨管不被空氣氧化（補充）。</p><p>③ <b>定量：</b>每次加熱得到一個尖峰。先測標準品，用峰高 H 對濃度作校正曲線，再由樣品的峰高求濃度。</p><p>④ <b>AAS 與 AFS：</b>AAS 測原子吸收了多少光；AFS 測原子吸光後放出的螢光。</p></div><div class="fig bdfig"><svg viewBox="0 0 320 190" role="img" aria-label="電熱霧化器石墨管：樣品放在管內，光束穿過管子進分光光度計，有內部氣流與外部保護氣流">
       <defs>
@@ -2468,7 +2804,88 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§9 AAS 光源與單／雙光束儀器<span class="lv">★★ 懂一個觀念</span></div>
   <p class="qen">List the two radiation sources used in AAS, and compare single-beam vs double-beam AA instruments. What is the function of synchronizing the chopper with the lock-in amplifier?<span class="src">依板書 f13–f15 整理的高機率構造／原理題</span></p>
 
-  <div class="ins"><p class="qzh">列出 AAS 使用的兩種光源，並比較單光束與雙光束儀器。切光器（chopper）和鎖相放大器（lock-in amplifier）同步的作用是什麼？</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>光源：</b>中空陰極燈（HCL）與無極放電燈（EDL），都發出很窄的譜線。</p><p>② <b>單光束：</b>燈 → 原子化器 → 單光器 → 快門 → 光電倍增管（PMT）→ 讀出。構造簡單，但 I₀ 和 I 要分開量，容易受燈源漂移影響。</p><p>③ <b>雙光束：</b>旋轉切光器讓光輪流走參考光路（不經火焰）和樣品光路（經過火焰），再合併進入同一個單光器與 PMT。比較兩路光可以抵銷燈源漂移。</p><p>④ <b>同步的作用：</b>鎖相放大器只放大和切光器同頻率的訊號，所以能濾掉火焰本身持續發出的背景光。</p></div></div>
+  <div class="ins"><p class="qzh">列出 AAS 使用的兩種光源，並比較單光束與雙光束儀器。切光器（chopper）和鎖相放大器（lock-in amplifier）同步的作用是什麼？</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>光源：</b>中空陰極燈（HCL）與無極放電燈（EDL），都發出很窄的譜線。</p><p>② <b>單光束：</b>燈 → 原子化器 → 單光器 → 快門 → 光電倍增管（PMT）→ 讀出。構造簡單，但 I₀ 和 I 要分開量，容易受燈源漂移影響。</p><p>③ <b>雙光束：</b>旋轉切光器讓光輪流走參考光路（不經火焰）和樣品光路（經過火焰），再合併進入同一個單光器與 PMT。比較兩路光可以抵銷燈源漂移。</p><p>④ <b>同步的作用：</b>鎖相放大器只放大和切光器同頻率的訊號，所以能濾掉火焰本身持續發出的背景光。</p></div></div><div class="fig bdfig afig"><svg data-wide viewBox="0 0 650 155" role="img" aria-label="單光束原子吸收光譜儀流程：燈源發出 I0 經過霧化器成為 I，進入含光柵的單光器、快門、光電倍增管 PMT 到讀出裝置">
+    <defs><marker id="sim-s9-0-ar9" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>
+    <rect x="12" y="48" width="70" height="44" rx="6" class="atom"/>
+    <text x="47" y="74" text-anchor="middle" class="b sm">lamp</text>
+    <path class="s-ink" d="M82 70H122" marker-end="url(#sim-s9-0-ar9)"/>
+    <text x="102" y="60" text-anchor="middle" class="b sm">I₀</text>
+    <rect x="126" y="48" width="84" height="44" rx="6" class="atom"/>
+    <text x="168" y="74" text-anchor="middle" class="b sm">atomizer</text>
+    <path class="s-ink" d="M210 70H248" marker-end="url(#sim-s9-0-ar9)"/>
+    <text x="229" y="60" text-anchor="middle" class="r sm">I</text>
+    <!-- Monochromator with grating -->
+    <rect x="252" y="22" width="122" height="96" rx="8" class="s-red" style="fill:var(--paper)"/>
+    <text x="313" y="16" text-anchor="middle" class="r sm">monochromator 單光器</text>
+    <!-- Mirror + sawtooth grating inside -->
+    <path class="s-ink" d="M352 38V102" style="stroke-width:2.2"/>
+    <path class="s-blue" d="M286 52L294 58L286 64L294 70L286 76L294 82L286 88"/>
+    <text x="288" y="106" text-anchor="middle" class="sm m">光柵</text>
+    <path class="s-mut" d="M254 70L350 48L294 70L350 92L374 70"/>
+    <path class="s-ink" d="M374 70H412" marker-end="url(#sim-s9-0-ar9)"/>
+    <!-- Shutter -->
+    <rect x="416" y="48" width="54" height="44" rx="6" class="atom"/>
+    <text x="443" y="74" text-anchor="middle" class="sm">shutter</text>
+    <text x="443" y="110" text-anchor="middle" class="sm m">快門</text>
+    <path class="s-ink" d="M470 70H504" marker-end="url(#sim-s9-0-ar9)"/>
+    <!-- PMT -->
+    <rect x="508" y="48" width="56" height="44" rx="6" class="atom"/>
+    <text x="536" y="74" text-anchor="middle" class="b sm">PMT</text>
+    <path class="s-ink" d="M564 70H592" marker-end="url(#sim-s9-0-ar9)"/>
+    <!-- Readout -->
+    <rect x="596" y="48" width="46" height="44" rx="6" class="atom" style="stroke:var(--teach)"/>
+    <text x="619" y="74" text-anchor="middle" style="fill:var(--teach)" class="sm">讀出</text>
+    <text x="325" y="144" text-anchor="middle" class="sm m">只有一條光路：必須先測空白（I₀），再換測樣品（I）</text>
+  </svg><svg data-wide viewBox="0 0 650 245" role="img" aria-label="雙光束原子吸收光譜儀：光源經旋轉切光器 chopper 交替分為上方參考光與下方樣品光，合光後進單光器與 PMT，再送到與 chopper 同步的鎖相放大器">
+    <defs>
+      <marker id="sim-s9-1-ar9b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--blue)"/></marker>
+      <marker id="sim-s9-1-ar9r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--red)"/></marker>
+    </defs>
+    <!-- Lamp -->
+    <rect x="14" y="92" width="60" height="36" rx="6" class="atom"/>
+    <text x="44" y="114" text-anchor="middle" class="b sm">lamp</text>
+    <path class="s-blue" d="M74 110H132"/>
+    <!-- Rotating chopper (angled mirror) -->
+    <path class="s-ink" d="M122 126L156 94" style="stroke-width:3"/>
+    <!-- Chopper circle diagram below -->
+    <circle cx="138" cy="182" r="22" class="s-ink" style="fill:var(--sheet)"/>
+    <path class="s-ink" d="M138 160V204M116 182H160"/>
+    <path d="M138 182L138 160A22 22 0 0 1 160 182Z" fill="var(--blue-soft)"/>
+    <path d="M138 182L138 204A22 22 0 0 1 116 182Z" fill="var(--blue-soft)"/>
+    <text x="138" y="220" text-anchor="middle" class="b sm">chopper 切光器</text>
+    <!-- Upper Reference beam -->
+    <path class="s-blue dash" d="M138 110V40H292V110"/>
+    <path class="s-ink" d="M126 50L150 30" style="stroke-width:2.2"/>
+    <path class="s-ink" d="M280 30L304 50" style="stroke-width:2.2"/>
+    <text x="215" y="30" text-anchor="middle" class="b sm">參考光（不經火焰）</text>
+    <!-- Lower Sample beam through flame -->
+    <path class="s-blue" d="M144 110H292"/>
+    <!-- Flame burner -->
+    <rect x="200" y="128" width="32" height="22" rx="2" class="s-ink" style="fill:var(--paper)"/>
+    <path class="s-red" d="M206 128C204 100 216 100 216 128M216 128C216 98 228 98 226 128"/>
+    <text x="216" y="166" text-anchor="middle" class="r sm">樣品光（經火焰）</text>
+    <!-- Beam combiner (half-silvered mirror) -->
+    <path class="s-ink" d="M280 96L304 124" style="stroke-width:2.4"/>
+    <path class="s-blue" d="M294 110H364"/>
+    <!-- Monochromator (red box as on board) -->
+    <rect x="366" y="24" width="178" height="114" rx="10" class="s-red" style="fill:var(--paper)"/>
+    <text x="455" y="16" text-anchor="middle" class="r sm">monochromator（光柵）</text>
+    <!-- Concave mirrors + grating inside -->
+    <path class="s-ink" d="M388 38Q378 58 388 78M522 38Q532 58 522 78" style="stroke-width:2"/>
+    <path class="s-blue" d="M432 82L440 88L448 82L456 88L464 82L472 88L480 82"/>
+    <rect x="430" y="88" width="52" height="14" class="s-ink" style="fill:var(--sheet)"/>
+    <path class="s-mut" d="M366 110L384 94L384 58L456 84L526 58V148" marker-end="url(#sim-s9-1-ar9b)"/>
+    <!-- PMT -->
+    <rect x="492" y="152" width="68" height="30" rx="6" class="atom"/>
+    <text x="526" y="172" text-anchor="middle" class="b sm">PMT</text>
+    <path class="s-ink" d="M526 182V202" marker-end="url(#sim-s9-1-ar9b)"/>
+    <!-- Lock-in amplifier -->
+    <rect x="458" y="206" width="136" height="32" rx="6" class="atom" style="stroke:var(--teach)"/>
+    <text x="526" y="226" text-anchor="middle" style="fill:var(--teach);font-weight:600" class="sm">lock-in amplifier</text>
+    <!-- Synchronized link -->
+    <path class="s-red dash" d="M162 182L452 222" marker-end="url(#sim-s9-1-ar9r)"/>
+    <text x="315" y="218" text-anchor="middle" class="r sm">synchronized（同步鎖相）</text>
+  </svg></div>
   <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：① 光源＝HCL 與 EDL；② 單光束（lamp → atomizer → monochromator → shutter → PMT → readout）；③ 雙光束加 chopper 與 lock-in amplifier 同步→消除燈源漂移與火焰自身發光背景</b></p>
     <p>① <b>Radiation sources：</b><b>hollow cathode lamp (HCL)</b> 與 <b>electrodeless discharge lamp (EDL)</b>（發出極窄線光譜以配合原子吸收窄線）。</p>
@@ -2665,7 +3082,74 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§10 AMS 優缺點、步驟與 ICP-MS 構造<span class="lv">★★ 懂一個觀念</span></div>
   <p class="qen">(a) Compare atomic mass spectrometry (AMS) with atomic optical methods (advantages and disadvantages).<br>(b) List the four general steps of AMS and the main structural components of ICP-MS.<span class="src">依 12/16 板書 IMG_6473–6484 整理的高機率簡答／構造題</span></p>
 
-  <div class="ins"><p class="qzh">(a) 比較原子質譜（AMS）與原子光譜法的優缺點。<br>(b) 列出 AMS 的四個步驟，以及 ICP-MS 的主要構造。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>(a) 優點：</b>偵測極限比原子光譜低三個數量級（ppm → ppb）；圖譜簡單、容易判讀；可以測同位素比。</p><p>② <b>(a) 缺點：</b>儀器貴 2–3 倍；儀器漂移大；雖然沒有光譜干擾，但有化學干擾。</p><p>③ <b>(b) 四個步驟：</b>原子化 → 離子化（在 ICP 中）→ 依 m/z 分離（質量分析器）→ 計數離子或量電流（轉換器）。</p><p>④ <b>(b) ICP-MS 構造：</b>氬氣與樣品 → RF 電漿火炬 → 取樣錐（進入真空）→ 離子透鏡 → 四極柱 → 電子倍增管。</p></div></div>
+  <div class="ins"><p class="qzh">(a) 比較原子質譜（AMS）與原子光譜法的優缺點。<br>(b) 列出 AMS 的四個步驟，以及 ICP-MS 的主要構造。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>(a) 優點：</b>偵測極限比原子光譜低三個數量級（ppm → ppb）；圖譜簡單、容易判讀；可以測同位素比。</p><p>② <b>(a) 缺點：</b>儀器貴 2–3 倍；儀器漂移大；雖然沒有光譜干擾，但有化學干擾。</p><p>③ <b>(b) 四個步驟：</b>原子化 → 離子化（在 ICP 中）→ 依 m/z 分離（質量分析器）→ 計數離子或量電流（轉換器）。</p><p>④ <b>(b) ICP-MS 構造：</b>氬氣與樣品 → RF 電漿火炬 → 取樣錐（進入真空）→ 離子透鏡 → 四極柱 → 電子倍增管。</p></div></div><div class="fig bdfig afig"><svg data-wide viewBox="0 0 650 150" role="img" aria-label="原子質譜四步驟：樣品在 ICP 霧化器內完成霧化與離子化，再由質量分析器依質荷比 m/z 分離，最後由轉換器計數離子或電流">
+    <defs><marker id="sim-s10-0-ar10" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>
+    <!-- Red box grouping atomization + ionization -->
+    <rect x="12" y="14" width="240" height="106" rx="10" class="s-red dash" style="fill:var(--red-soft)"/>
+    <text x="132" y="138" text-anchor="middle" class="r sm">sample → in atomizer (ICP)</text>
+    <rect x="24" y="34" width="96" height="58" rx="8" class="atom"/>
+    <text x="72" y="59" text-anchor="middle" class="b sm">atomization</text>
+    <text x="72" y="78" text-anchor="middle" class="sm m">霧化（變原子）</text>
+    <path class="s-ink" d="M120 63H140" marker-end="url(#sim-s10-0-ar10)"/>
+    <rect x="144" y="34" width="96" height="58" rx="8" class="atom"/>
+    <text x="192" y="59" text-anchor="middle" class="b sm">ionization</text>
+    <text x="192" y="78" text-anchor="middle" class="sm m">離子化（變離子）</text>
+    <path class="s-ink" d="M240 63H272" marker-end="url(#sim-s10-0-ar10)"/>
+    <!-- Mass analyzer -->
+    <rect x="276" y="28" width="166" height="70" rx="8" class="atom" style="stroke:var(--blue)"/>
+    <text x="359" y="51" text-anchor="middle" class="b sm">separate ions by m/z</text>
+    <text x="359" y="68" text-anchor="middle" class="sm">依質荷比分離</text>
+    <text x="359" y="86" text-anchor="middle" class="r sm">(in mass analyzer)</text>
+    <path class="s-ink" d="M442 63H472" marker-end="url(#sim-s10-0-ar10)"/>
+    <!-- Transducer -->
+    <rect x="476" y="28" width="162" height="70" rx="8" class="atom" style="stroke:var(--teach)"/>
+    <text x="557" y="51" text-anchor="middle" style="fill:var(--teach);font-weight:600" class="sm">count ions / current</text>
+    <text x="557" y="68" text-anchor="middle" class="sm">各 m/z 計數或量電流</text>
+    <text x="557" y="86" text-anchor="middle" class="r sm">(in transducer)</text>
+  </svg><svg data-wide viewBox="0 0 650 200" role="img" aria-label="ICP-MS 構造圖：Ar 與樣品進入 RF 線圈圍繞的電漿火炬形成 ICP，經取樣錐進入真空腔的離子透鏡、四極柱質量分析器，最後由電子倍增管偵測">
+    <defs><marker id="sim-s10-1-ar10i" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--red)"/></marker></defs>
+    <!-- Torch & ICP -->
+    <rect x="46" y="64" width="110" height="54" rx="2" class="s-ink" style="fill:var(--paper)"/>
+    <path class="s-blue" d="M52 91Q68 82 84 91T116 91T148 91"/>
+    <text x="12" y="84" class="b sm">Ar +</text><text x="12" y="100" class="b sm">sample</text>
+    <path class="s-ink" d="M74 148V118"/>
+    <text x="74" y="164" text-anchor="middle" class="sm">Ar</text>
+    <!-- RF coils (3 circles top & bottom) -->
+    <circle cx="122" cy="56" r="4" class="s-ink"/><circle cx="132" cy="56" r="4" class="s-ink"/><circle cx="142" cy="56" r="4" class="s-ink"/>
+    <circle cx="122" cy="126" r="4" class="s-ink"/><circle cx="132" cy="126" r="4" class="s-ink"/><circle cx="142" cy="126" r="4" class="s-ink"/>
+    <text x="132" y="42" text-anchor="middle" class="b sm">RF</text>
+    <text x="166" y="42" class="r sm">torch</text>
+    <text x="132" y="148" text-anchor="middle" class="b">ICP</text>
+    <!-- Sample cone & Skimmer cone -->
+    <path class="s-ink" d="M180 91L218 54V128L180 91Z" style="fill:var(--sheet)"/>
+    <path class="s-ink" d="M204 91L234 62V120L204 91Z" style="fill:var(--paper)"/>
+    <path class="s-red" d="M184 108V154" marker-end="url(#sim-s10-1-ar10i)"/>
+    <text x="184" y="172" text-anchor="middle" class="r sm">sample cone</text>
+    <!-- Vacuum chamber -->
+    <rect x="234" y="42" width="222" height="98" rx="4" class="s-ink" style="fill:var(--sheet)"/>
+    <!-- Ion lenses -->
+    <path class="s-ink" d="M262 54V82M262 100V128M286 54V82M286 100V128" style="stroke-width:2.2"/>
+    <path class="s-red" d="M274 44V26" marker-end="url(#sim-s10-1-ar10i)"/>
+    <text x="274" y="18" text-anchor="middle" class="r sm">ion lenses 離子透鏡</text>
+    <!-- Vacuum pumping -->
+    <path class="s-red" d="M312 140V164" marker-end="url(#sim-s10-1-ar10i)"/>
+    <text x="312" y="182" text-anchor="middle" class="r sm">vacuum 抽真空</text>
+    <!-- Quadrupole rods -->
+    <rect x="318" y="58" width="114" height="22" rx="4" class="atom"/>
+    <rect x="318" y="102" width="114" height="22" rx="4" class="atom"/>
+    <text x="375" y="73" text-anchor="middle" class="sm m">電極桿</text>
+    <text x="375" y="117" text-anchor="middle" class="sm m">電極桿</text>
+    <path class="s-red" d="M375 56V26" marker-end="url(#sim-s10-1-ar10i)"/>
+    <text x="410" y="18" text-anchor="middle" class="r sm">quadrupole 四極柱</text>
+    <!-- Ion beam path dashed -->
+    <path class="s-blue dash" d="M156 91H496"/>
+    <!-- Electron multiplier -->
+    <rect x="456" y="54" width="104" height="74" rx="4" class="s-ink" style="fill:var(--paper)"/>
+    <path class="s-ink" d="M496 91L536 70V116L496 91Z" style="fill:var(--blue-soft)"/>
+    <path class="s-red" d="M518 128V154" marker-end="url(#sim-s10-1-ar10i)"/>
+    <text x="536" y="172" text-anchor="middle" class="r sm">electron multiplier</text>
+    <text x="536" y="188" text-anchor="middle" class="sm m">電子倍增管</text>
+  </svg></div>
   <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：(a) 優點＝偵測極限低 3 個數量級、譜線簡單、可測同位素比；缺點＝貴 2–3 倍、飄移高、有化學干擾；(b) 四步驟＋ICP-MS 六組件</b></p>
     <p>① <b>(a) Advantages（AMS 優點）：</b>(1) <b>Detection limit: 3 orders lower (ppm → ppb)</b>；(2) <b>Spectra: simple and easy to interpret</b>；(3) <b>Atomic isotopic ratio: measurable</b>。</p>
@@ -2693,7 +3177,7 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
 <aside class="plain" id="hint-bd-amu"><strong>像算加權平均成績</strong><p>每種同位素的質量乘上它佔的比例，再全部加起來。佔 99% 的 ¹²C 影響最大，所以答案很接近 12。</p><dl><div><dt>isotope</dt><dd>同位素</dd></div><div><dt>fraction abundance</dt><dd>豐度，佔的比例</dd></div></dl></aside>
 <article class="q added" id="bd-amu">
 <div class="qtag"><span class="pbadge">板書題</span>§10 原子質量單位與平均原子量（12/16 板書）</div>
-<p class="qen">Define the atomic mass unit (Da). Calculate the average atomic weight of carbon if ¹²C = 99%, ¹³C = 0.8% and ¹⁴C = 0.2%. (Use mass numbers as the isotopic masses.)</p>
+<div class="qen">Define the atomic mass unit (Da). Calculate the average atomic weight of carbon if ¹²C = 99%, ¹³C = 0.8% and ¹⁴C = 0.2%. (Use mass numbers as the isotopic masses.)</div>
 <p class="qzh">請定義原子質量單位（Da）。若 ¹²C = 99%、¹³C = 0.8%、¹⁴C = 0.2%，計算碳的平均原子量。（用質量數當同位素質量）</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>定義：</b>1 amu = 1 Da = 一顆中性 ¹²C 原子質量的 1/12。</p><p>② 1 Da = (1/12) × 12 g ÷ (6.02214 × 10²³) = 1.66054 × 10⁻²⁴ g = <b>1.66054 × 10⁻²⁷ kg</b></p><p>③ <b>平均原子量：</b>A = ΣA<sub>i</sub>P<sub>i</sub>，A<sub>i</sub> 是同位素質量，P<sub>i</sub> 是豐度。</p><p>④ A = 12 × 0.99 + 13 × 0.008 + 14 × 0.002 = 11.88 + 0.104 + 0.028 = <b>12.012</b></p></div>
 <div class="short"><span class="lab">簡答版</span><p class="zhm">1 Da 是一顆 ¹²C 原子質量的 1/12，等於 1.66054 × 10⁻²⁷ kg；平均原子量 = Σ（同位素質量 × 豐度）= 12.012。</p><p class="ens">English: 1 Da = 1/12 of the mass of one neutral ¹²C atom = 1.66054 × 10⁻²⁷ kg. Average atomic weight A = ΣA<sub>i</sub>P<sub>i</sub> = 12 × 0.99 + 13 × 0.008 + 14 × 0.002 = 12.012.</p></div>
@@ -2966,7 +3450,69 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§11-3～11-4 TOF 與磁扇公式推導<span class="lv">★★★ 需推導</span></div>
   <p class="qen">(a) Derive the transit time equation for a time-of-flight (TOF) mass analyzer. Which ions reach the detector first?<br>(b) Derive the m/z equation for a magnetic-sector mass analyzer and explain how different m/z ions are scanned.<span class="src">12/16 板書紅字推導重點（並與儀分 Ch7 q15、q17 完全相通）</span></p>
 
-  <div class="ins"><p class="qzh">(a) 推導飛行時間（TOF）質量分析器的飛行時間公式。哪種離子先到偵測器？<br>(b) 推導磁扇質量分析器的 m/z 公式，並說明如何掃描不同 m/z 的離子。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>共同起點：</b>離子被電壓 V 加速，動能 zV = ½mv²，所以 v = √(2zV/m)。</p><p>② <b>(a) TOF：</b>離子飛過長度 L 的漂移管，t = L/v = L/√(2V/(m/z)) = <b>L√[(m/z)/(2V)]</b>。m/z 越小越快，先到偵測器。</p><p>③ <b>(b) 磁扇：</b>磁力提供向心力，mv²/r = Hzv，所以 v = Hzr/m。</p><p>④ 代回 ½mv² = zV 消去 v，得 <b>m/z = H²r²/(2V)</b>。半徑 r 固定，掃描磁場 H 或電壓 V，不同 m/z 的離子就會依序到達偵測器。</p></div></div>
+  <div class="ins"><p class="qzh">(a) 推導飛行時間（TOF）質量分析器的飛行時間公式。哪種離子先到偵測器？<br>(b) 推導磁扇質量分析器的 m/z 公式，並說明如何掃描不同 m/z 的離子。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>共同起點：</b>離子被電壓 V 加速，動能 zV = ½mv²，所以 v = √(2zV/m)。</p><p>② <b>(a) TOF：</b>離子飛過長度 L 的漂移管，t = L/v = L/√(2V/(m/z)) = <b>L√[(m/z)/(2V)]</b>。m/z 越小越快，先到偵測器。</p><p>③ <b>(b) 磁扇：</b>磁力提供向心力，mv²/r = Hzv，所以 v = Hzr/m。</p><p>④ 代回 ½mv² = zV 消去 v，得 <b>m/z = H²r²/(2V)</b>。半徑 r 固定，掃描磁場 H 或電壓 V，不同 m/z 的離子就會依序到達偵測器。</p></div></div><div class="fig bdfig afig"><svg viewBox="0 0 310 175" role="img" aria-label="線性飛行時間式 TOF：雷射脈衝打出樣品離子，經加速電壓 Vapplied 進入長度 L 的漂移管，輕離子先抵達偵測器">
+      <defs><marker id="sim-s11-tof-mag-0-ar11t" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--blue)"/></marker></defs>
+      <text x="155" y="16" text-anchor="middle" class="b">(a) 線性 TOF（laser pulse）</text>
+      <rect x="44" y="42" width="218" height="72" rx="4" class="s-ink" style="fill:var(--paper)"/>
+      <!-- Sample plate -->
+      <rect x="48" y="54" width="10" height="48" class="s-blue"/>
+      <text x="24" y="82" text-anchor="middle" class="sm">sample</text>
+      <!-- Laser pulse -->
+      <path class="s-red" d="M28 134L50 100" marker-end="url(#sim-s11-tof-mag-0-ar11t)"/>
+      <text x="46" y="148" text-anchor="middle" class="r sm">laser pulse</text>
+      <!-- Acceleration grid Vapplied -->
+      <path class="s-red dash" d="M106 42V114"/>
+      <text x="106" y="34" text-anchor="middle" class="r sm">V<tspan dy="2" font-size="9">applied</tspan></text>
+      <!-- Ions flying (light ions ahead!) -->
+      <circle cx="80" cy="66" r="7" class="atom"/><text x="80" y="70" text-anchor="middle" class="sm">+</text>
+      <circle cx="80" cy="92" r="7" class="atom"/><text x="80" y="96" text-anchor="middle" class="sm">+</text>
+      <circle cx="144" cy="78" r="8" class="atom"/><text x="144" y="82" text-anchor="middle" class="sm">+</text>
+      <circle cx="182" cy="78" r="6" class="atom" style="stroke:var(--red)"/><text x="182" y="82" text-anchor="middle" class="r sm">+</text>
+      <circle cx="218" cy="78" r="5" class="atom" style="stroke:var(--teach)"/><text x="218" y="81" text-anchor="middle" style="fill:var(--teach)" class="sm">+</text>
+      <!-- Drift length L -->
+      <path class="s-red" d="M108 128H248M108 122V134M248 122V134"/>
+      <text x="178" y="146" text-anchor="middle" class="r sm">drift tube 長度 L</text>
+      <text x="178" y="164" text-anchor="middle" class="sm m">m/z 越小 → 飛越快 → 先到</text>
+      <!-- Detector -->
+      <rect x="250" y="48" width="8" height="60" style="fill:var(--teach)"/>
+      <text x="252" y="34" text-anchor="middle" class="sm">ion-transducer</text>
+    </svg><svg data-wide viewBox="0 0 600 220" role="img" aria-label="磁扇質量分析器：離子源經離子光學加速進入扇形磁場，向心力等於離心力的離子沿半徑 r 彎曲抵達 EMT，推得 m/z = H²r²/2V">
+    <defs><marker id="sim-s11-tof-mag-1-ar11m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--red)"/></marker></defs>
+    <!-- Ion source & ion optics -->
+    <rect x="24" y="44" width="136" height="58" rx="4" class="s-ink" style="fill:var(--paper)"/>
+    <circle cx="52" cy="73" r="14" class="atom"/>
+    <text x="52" y="124" text-anchor="middle" class="sm">ion source</text>
+    <!-- Acceleration plates -->
+    <path class="s-ink" d="M92 44V64M92 82V102M116 44V64M116 82V102M140 44V64M140 82V102" style="stroke-width:2"/>
+    <circle cx="104" cy="73" r="6" class="atom"/><text x="104" y="77" text-anchor="middle" class="sm">+</text>
+    <text x="128" y="124" text-anchor="middle" class="b sm">ion optics</text>
+    <text x="128" y="140" text-anchor="middle" class="sm m">抽取並加速離子</text>
+    <text x="128" y="155" text-anchor="middle" class="sm m">至固定動能</text>
+    <!-- Magnet sector outline (red) -->
+    <path class="s-red" d="M210 26L266 18L346 140L272 158L228 118Z" style="fill:var(--red-soft)"/>
+    <text x="278" y="16" text-anchor="middle" class="r">magnet 磁場 H</text>
+    <!-- Curved flight tube -->
+    <path class="s-ink" d="M160 60Q276 58 294 174"/>
+    <path class="s-ink" d="M160 86Q244 86 262 174"/>
+    <!-- Trajectory B (correct m/z, reaches EMT) -->
+    <path class="s-blue" d="M160 73Q260 72 278 174" marker-end="url(#sim-s11-tof-mag-1-ar11m)"/>
+    <text x="270" y="126" class="b sm">B（抵達）</text>
+    <!-- Trajectory A (too light, curves too sharply) -->
+    <path class="s-red dash" d="M160 73Q218 74 234 118"/>
+    <text x="206" y="102" class="r sm">A</text>
+    <!-- EMT at bottom -->
+    <rect x="256" y="176" width="44" height="22" rx="4" class="atom" style="stroke:var(--teach)"/>
+    <text x="278" y="191" text-anchor="middle" style="fill:var(--teach);font-weight:700" class="sm">EMT</text>
+    <!-- Formula summary box on right -->
+    <rect x="378" y="28" width="210" height="172" rx="10" class="s-mut" style="fill:var(--sheet)"/>
+    <text x="392" y="54" class="r">力平衡（沿半徑 r 通過）：</text>
+    <text x="392" y="78" class="mono">mv² / r = H z v</text>
+    <text x="392" y="96" class="sm m">（離心力 = 磁場向心力）</text>
+    <text x="392" y="122" class="b sm">結合 ½mv² = zV 消去 v：</text>
+    <text x="392" y="146" class="mono">r = (1/H) √(2Vm / z)</text>
+    <rect x="390" y="160" width="184" height="30" rx="6" style="fill:var(--red-soft);stroke:var(--red)"/>
+    <text x="482" y="180" text-anchor="middle" class="r mono" style="font-weight:700">m / z = H² r² / 2V</text>
+  </svg></div>
   <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：(a) TOF：<span class="eq">t = L / √(2V/(m/z)) = L√((m/z)/2V)</span>，m/z 越小越先到；(b) 磁扇：<span class="eq">m/z = H²r²/(2V)</span>，固定 r 掃描磁場 H 或電壓 V</b></p>
     <p>① <b>共同起點（電場加速）：</b>所有離子經加速電壓 V 獲得動能 <span class="eq">K.E. = z·V = ½mv²</span> ⇒ <span class="eq">v = √(2zV/m)</span>。</p>
@@ -3022,7 +3568,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 <aside class="plain" id="hint-bd-type"><strong>先帶電，再分類，最後數一數</strong><p>樣品變成離子才推得動。質量分析器把不同 m/z 分開，轉換器再數每一種有多少。</p><dl><div><dt>inlet</dt><dd>進樣</dd></div><div><dt>transducer</dt><dd>轉換器，把離子變成電訊號</dd></div></dl></aside>
 <article class="q added" id="bd-type">
 <div class="qtag"><span class="pbadge">板書題</span>§10–11 質譜儀的組成與原子質譜類型（12/16 板書）</div>
-<p class="qen">Draw the components of a mass spectrometer. List two types of atomic mass spectrometry and their ion sources and mass analyzers.</p>
+<div class="qen">Draw the components of a mass spectrometer. List two types of atomic mass spectrometry and their ion sources and mass analyzers.</div>
 <p class="qzh">請畫出質譜儀的組成，並列出兩種原子質譜及其離子源與質量分析器。</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>組成：</b>進樣系統 → 離子化 → 質量分析器 → 離子轉換器 → 訊號處理器。板書把中間三部分畫在真空框裡（ICP 電漿例外，它在大氣壓下，補充）。</p><p>② 結果是質譜圖，橫軸 m/z，縱軸強度 I。</p><p>③ <b>電漿質譜（ICP-MS）：</b>離子源是氬氣電漿。</p><p>④ <b>二次離子質譜（SIMS）：</b>用加速離子轟擊樣品表面，產生離子。</p><p>⑤ <b>質量分析器：</b>板書列出三種，兩者都可以搭配：四極柱、雙聚焦、飛行時間（TOF）。</p></div><div class="fig bdfig"><svg data-wide viewBox="0 0 650 155" role="img" aria-label="質譜儀基本組成：進樣系統進入真空腔內的離子化、質量分析器與離子轉換器，輸出至訊號處理器繪出 I 對 m/z 質譜圖">
     <defs><marker id="bd-type-0-ar11" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>
@@ -3064,7 +3610,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 <aside class="plain" id="hint-bd-emt"><strong>一顆打出好幾顆，像骨牌越倒越多</strong><p>一顆離子撞出幾顆電子，每顆電子再撞出更多電子。撞很多次後，小訊號就變大了。</p><dl><div><dt>dynode</dt><dd>倍增極，被撞後會放出電子的電極</dd></div><div><dt>cathode</dt><dd>陰極</dd></div></dl></aside>
 <article class="q added" id="bd-emt">
 <div class="qtag"><span class="pbadge">板書題</span>§11 電子倍增管 EMT（12/16 板書）</div>
-<p class="qen">Explain how an electron multiplier tube (EMT) works, and compare the discrete-dynode and continuous-dynode types.</p>
+<div class="qen">Explain how an electron multiplier tube (EMT) works, and compare the discrete-dynode and continuous-dynode types.</div>
 <p class="qzh">請說明電子倍增管（EMT）的原理，並比較分立式與連續式兩種。</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>原理：</b>離子撞擊陰極打出電子，電子被電場加速後撞擊倍增極，每次都打出更多電子，最後把放大的電流送到放大器。</p><p>② <b>第一型，分立式（discrete dynode）：</b>由多個分開的倍增極組成，電子在各極之間逐級放大。</p><p>③ <b>第二型，連續式（continuous dynode）：</b>是一根彎曲的喇叭形管，內壁是半導體，電子沿著內壁反覆撞擊而放大。</p></div><div class="fig bdfig"><svg viewBox="0 0 300 180" role="img" aria-label="第一型離散打拿極電子倍增管：離子束撞擊陰極放出電子，依序在多片分離的打拿極間反彈倍增，最後送到放大器">
       <defs><marker id="bd-emt-0-ar11e" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--teach)"/></marker></defs>
@@ -3159,7 +3705,45 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (7) · 111-1 期末 (7)<span class="lv">★ 記結論</span></div>
   <p class="qen">What are controlled drug delivery systems? Why is it so important?<span class="src">兩份期末考都考（課本 Ch12 Problem 1 原題）</span></p>
 
-  <div class="ins"><p class="qzh">什麼是控制式藥物傳遞系統？為什麼它這麼重要？</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>定義：</b>以恆定速率釋放藥物，讓血漿中的藥物濃度長時間維持在治療窗內，也就是高於最低有效濃度、低於毒性濃度。</p><p>② <b>為什麼重要：</b>傳統單次給藥有效時間短，加大劑量又可能中毒；多次給藥時濃度忽高忽低，病人也容易忘記吃藥。控制釋放能維持藥效、減少副作用與給藥次數。</p></div></div>
+  <div class="ins"><p class="qzh">什麼是控制式藥物傳遞系統？為什麼它這麼重要？</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>定義：</b>以恆定速率釋放藥物，讓血漿中的藥物濃度長時間維持在治療窗內，也就是高於最低有效濃度、低於毒性濃度。</p><p>② <b>為什麼重要：</b>傳統單次給藥有效時間短，加大劑量又可能中毒；多次給藥時濃度忽高忽低，病人也容易忘記吃藥。控制釋放能維持藥效、減少副作用與給藥次數。</p></div></div><div class="fig bdfig afig"><svg data-wide viewBox="0 0 645 295" role="img" aria-label="課本圖 12.1 四種血漿藥物濃度對時間曲線：單劑量、定期多劑量、控制釋放、持續釋放，標示毒性濃度與最低有效濃度">
+    <!-- (a) Single dose -->
+    <g transform="translate(10,8)">
+      <text x="8" y="14" class="b">(a) Single dose 單劑量</text>
+      <path class="s-ink" d="M36 116V24M36 116H278"/>
+      <path class="s-red dash" d="M36 46H268"/><text x="272" y="49" class="r sm">Toxic</text>
+      <path class="s-ok dash" d="M36 86H268"/><text x="272" y="89" style="fill:var(--teach)" class="sm">Min. eff.</text>
+      <path class="s-blue" d="M36 116C52 38 72 22 92 26C116 32 138 76 168 116"/>
+      <text x="156" y="132" text-anchor="middle" class="sm m">Time（易過毒、有效時間短）</text>
+    </g>
+    <!-- (b) Multiple doses -->
+    <g transform="translate(316,8)">
+      <text x="8" y="14" class="b">(b) Multiple doses 定期多劑量</text>
+      <path class="s-ink" d="M36 116V24M36 116H278"/>
+      <path class="s-red dash" d="M36 46H268"/><text x="272" y="49" class="r sm">Toxic</text>
+      <path class="s-ok dash" d="M36 86H268"/><text x="272" y="89" style="fill:var(--teach)" class="sm">Min. eff.</text>
+      <path class="s-blue" d="M36 116C48 48 64 42 74 52C86 64 96 92 106 96C116 54 128 36 140 44C152 54 162 84 172 90C182 42 194 26 206 36C218 48 232 88 248 116"/>
+      <text x="156" y="132" text-anchor="middle" class="sm m">Time（峰谷震盪大、順從性差）</text>
+    </g>
+    <!-- (c) Controlled release -->
+    <g transform="translate(10,154)">
+      <text x="8" y="14" style="fill:var(--teach);font-weight:700">(c) Controlled release 控制釋放（理想）</text>
+      <path class="s-ink" d="M36 116V24M36 116H278"/>
+      <path class="s-red dash" d="M36 46H268"/><text x="272" y="49" class="r sm">Toxic</text>
+      <path class="s-ok dash" d="M36 86H268"/><text x="272" y="89" style="fill:var(--teach)" class="sm">Min. eff.</text>
+      <path class="s-ok" d="M36 116C48 76 62 66 84 66H258"/>
+      <text x="166" y="60" text-anchor="middle" style="fill:var(--teach)" class="sm">平穩維持在治療窗內</text>
+      <text x="156" y="132" text-anchor="middle" class="sm m">Time（zero-order release）</text>
+    </g>
+    <!-- (d) Sustained release -->
+    <g transform="translate(316,154)">
+      <text x="8" y="14" class="b">(d) Sustained release 持續／緩釋</text>
+      <path class="s-ink" d="M36 116V24M36 116H278"/>
+      <path class="s-red dash" d="M36 46H268"/><text x="272" y="49" class="r sm">Toxic</text>
+      <path class="s-ok dash" d="M36 86H268"/><text x="272" y="89" style="fill:var(--teach)" class="sm">Min. eff.</text>
+      <path class="s-blue" d="M36 116C50 74 68 62 96 62C136 62 152 64 176 74C200 84 226 102 252 116"/>
+      <text x="156" y="132" text-anchor="middle" class="sm m">Time（延長有效時間後緩降）</text>
+    </g>
+  </svg></div>
   <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：① 定義：長時間把血中藥物濃度平穩維持在「治療窗」內（零級恆定釋放）　② 重要性：克服單劑量與定期多劑量給藥的缺點</b></p>
     <p>① <b>What：</b>Drug level in blood plasma is maintained within the <b>therapeutic window</b> (above minimum effective level and below toxic level) for a long period of time, delivering drugs at a <b>constant rate (zero-order release</b>, where absorption rate = elimination rate).</p>
@@ -3192,7 +3776,45 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <div class="qtag"><span class="pbadge">歷屆期末考古題</span>111-1 期末 (10)<span class="lv">★ 記結論</span></div>
   <p class="qen">Please describe the schematics of drug release profiles in Figure 1.<span class="src">考卷直接印課本 Figure 12.1 的 (a)(b)(c)(d) 四張圖要你命名與說明</span></p>
 
-  <div class="ins"><p class="qzh">請描述圖 1 中的藥物釋放曲線示意圖。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>(a) 傳統單次給藥：</b>濃度快速升高，可能超過毒性濃度，之後很快下降，有效時間短。</p><p>② <b>(b) 傳統定期多次給藥：</b>濃度忽高忽低成鋸齒狀，會超過毒性濃度，也會掉到最低有效濃度以下。</p><p>③ <b>(c) 控制釋放：</b>以恆定速率釋放，濃度平穩維持在毒性濃度與最低有效濃度之間。</p><p>④ <b>(d) 持續釋放：</b>有效時間比單次給藥長，但最後濃度仍會慢慢降到有效濃度以下。</p></div></div><div class="pfig"><svg viewBox="0 0 650 290" role="img" aria-label="考卷圖 1：四種藥物釋放曲線"><g transform="translate(10,4)"><text x="8" y="12">(a)</text><path class="s-ink" d="M36 116V20M36 116H278"/><path class="s-mut dash" d="M36 46H268M36 86H268"/><text x="272" y="49" class="sm m">Toxic</text><text x="272" y="89" class="sm m">Min. eff.</text><path class="s-blue" d="M36 116C52 38 72 22 92 26C116 32 138 76 168 116"/><text x="156" y="132" text-anchor="middle" class="sm">Conventional single dose</text></g><g transform="translate(316,4)"><text x="8" y="12">(b)</text><path class="s-ink" d="M36 116V20M36 116H278"/><path class="s-mut dash" d="M36 46H268M36 86H268"/><text x="272" y="49" class="sm m">Toxic</text><text x="272" y="89" class="sm m">Min. eff.</text><path class="s-blue" d="M36 116C48 48 64 42 74 52C86 64 96 92 106 96C116 54 128 36 140 44C152 54 162 84 172 90C182 42 194 26 206 36C218 48 232 88 248 116"/><text x="156" y="132" text-anchor="middle" class="sm">Conventional multiple doses</text></g><g transform="translate(10,150)"><text x="8" y="12">(c)</text><path class="s-ink" d="M36 116V20M36 116H278"/><path class="s-mut dash" d="M36 46H268M36 86H268"/><text x="272" y="49" class="sm m">Toxic</text><text x="272" y="89" class="sm m">Min. eff.</text><path class="s-blue" d="M36 116C48 76 62 66 84 66H258"/><text x="156" y="132" text-anchor="middle" class="sm">Controlled release</text></g><g transform="translate(316,150)"><text x="8" y="12">(d)</text><path class="s-ink" d="M36 116V20M36 116H278"/><path class="s-mut dash" d="M36 46H268M36 86H268"/><text x="272" y="49" class="sm m">Toxic</text><text x="272" y="89" class="sm m">Min. eff.</text><path class="s-blue" d="M36 116C50 74 68 62 96 62C136 62 152 64 176 74C200 84 226 102 252 116"/><text x="156" y="132" text-anchor="middle" class="sm">Sustained release</text></g></svg></div>
+  <div class="ins"><p class="qzh">請描述圖 1 中的藥物釋放曲線示意圖。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>(a) 傳統單次給藥：</b>濃度快速升高，可能超過毒性濃度，之後很快下降，有效時間短。</p><p>② <b>(b) 傳統定期多次給藥：</b>濃度忽高忽低成鋸齒狀，會超過毒性濃度，也會掉到最低有效濃度以下。</p><p>③ <b>(c) 控制釋放：</b>以恆定速率釋放，濃度平穩維持在毒性濃度與最低有效濃度之間。</p><p>④ <b>(d) 持續釋放：</b>有效時間比單次給藥長，但最後濃度仍會慢慢降到有效濃度以下。</p></div></div><div class="pfig"><svg viewBox="0 0 650 290" role="img" aria-label="考卷圖 1：四種藥物釋放曲線"><g transform="translate(10,4)"><text x="8" y="12">(a)</text><path class="s-ink" d="M36 116V20M36 116H278"/><path class="s-mut dash" d="M36 46H268M36 86H268"/><text x="272" y="49" class="sm m">Toxic</text><text x="272" y="89" class="sm m">Min. eff.</text><path class="s-blue" d="M36 116C52 38 72 22 92 26C116 32 138 76 168 116"/></g><g transform="translate(316,4)"><text x="8" y="12">(b)</text><path class="s-ink" d="M36 116V20M36 116H278"/><path class="s-mut dash" d="M36 46H268M36 86H268"/><text x="272" y="49" class="sm m">Toxic</text><text x="272" y="89" class="sm m">Min. eff.</text><path class="s-blue" d="M36 116C48 48 64 42 74 52C86 64 96 92 106 96C116 54 128 36 140 44C152 54 162 84 172 90C182 42 194 26 206 36C218 48 232 88 248 116"/></g><g transform="translate(10,150)"><text x="8" y="12">(c)</text><path class="s-ink" d="M36 116V20M36 116H278"/><path class="s-mut dash" d="M36 46H268M36 86H268"/><text x="272" y="49" class="sm m">Toxic</text><text x="272" y="89" class="sm m">Min. eff.</text><path class="s-blue" d="M36 116C48 76 62 66 84 66H258"/></g><g transform="translate(316,150)"><text x="8" y="12">(d)</text><path class="s-ink" d="M36 116V20M36 116H278"/><path class="s-mut dash" d="M36 46H268M36 86H268"/><text x="272" y="49" class="sm m">Toxic</text><text x="272" y="89" class="sm m">Min. eff.</text><path class="s-blue" d="M36 116C50 74 68 62 96 62C136 62 152 64 176 74C200 84 226 102 252 116"/></g></svg></div><div class="fig bdfig afig"><svg data-wide viewBox="0 0 645 295" role="img" aria-label="課本圖 12.1 四種血漿藥物濃度對時間曲線：單劑量、定期多劑量、控制釋放、持續釋放，標示毒性濃度與最低有效濃度">
+    <!-- (a) Single dose -->
+    <g transform="translate(10,8)">
+      <text x="8" y="14" class="b">(a) Single dose 單劑量</text>
+      <path class="s-ink" d="M36 116V24M36 116H278"/>
+      <path class="s-red dash" d="M36 46H268"/><text x="272" y="49" class="r sm">Toxic</text>
+      <path class="s-ok dash" d="M36 86H268"/><text x="272" y="89" style="fill:var(--teach)" class="sm">Min. eff.</text>
+      <path class="s-blue" d="M36 116C52 38 72 22 92 26C116 32 138 76 168 116"/>
+      <text x="156" y="132" text-anchor="middle" class="sm m">Time（易過毒、有效時間短）</text>
+    </g>
+    <!-- (b) Multiple doses -->
+    <g transform="translate(316,8)">
+      <text x="8" y="14" class="b">(b) Multiple doses 定期多劑量</text>
+      <path class="s-ink" d="M36 116V24M36 116H278"/>
+      <path class="s-red dash" d="M36 46H268"/><text x="272" y="49" class="r sm">Toxic</text>
+      <path class="s-ok dash" d="M36 86H268"/><text x="272" y="89" style="fill:var(--teach)" class="sm">Min. eff.</text>
+      <path class="s-blue" d="M36 116C48 48 64 42 74 52C86 64 96 92 106 96C116 54 128 36 140 44C152 54 162 84 172 90C182 42 194 26 206 36C218 48 232 88 248 116"/>
+      <text x="156" y="132" text-anchor="middle" class="sm m">Time（峰谷震盪大、順從性差）</text>
+    </g>
+    <!-- (c) Controlled release -->
+    <g transform="translate(10,154)">
+      <text x="8" y="14" style="fill:var(--teach);font-weight:700">(c) Controlled release 控制釋放（理想）</text>
+      <path class="s-ink" d="M36 116V24M36 116H278"/>
+      <path class="s-red dash" d="M36 46H268"/><text x="272" y="49" class="r sm">Toxic</text>
+      <path class="s-ok dash" d="M36 86H268"/><text x="272" y="89" style="fill:var(--teach)" class="sm">Min. eff.</text>
+      <path class="s-ok" d="M36 116C48 76 62 66 84 66H258"/>
+      <text x="166" y="60" text-anchor="middle" style="fill:var(--teach)" class="sm">平穩維持在治療窗內</text>
+      <text x="156" y="132" text-anchor="middle" class="sm m">Time（zero-order release）</text>
+    </g>
+    <!-- (d) Sustained release -->
+    <g transform="translate(316,154)">
+      <text x="8" y="14" class="b">(d) Sustained release 持續／緩釋</text>
+      <path class="s-ink" d="M36 116V24M36 116H278"/>
+      <path class="s-red dash" d="M36 46H268"/><text x="272" y="49" class="r sm">Toxic</text>
+      <path class="s-ok dash" d="M36 86H268"/><text x="272" y="89" style="fill:var(--teach)" class="sm">Min. eff.</text>
+      <path class="s-blue" d="M36 116C50 74 68 62 96 62C136 62 152 64 176 74C200 84 226 102 252 116"/>
+      <text x="156" y="132" text-anchor="middle" class="sm m">Time（延長有效時間後緩降）</text>
+    </g>
+  </svg></div>
   <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：對應上方 Figure 12.1 的四條曲線 (a)–(d)</b></p>
     <p>① <b>(a) Conventionally administered single dose（常規單劑量給藥）：</b>血中濃度快速衝高（常超過 toxic level）後呈指數下降，有效時間短。</p>
@@ -3270,7 +3892,28 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (8) · 111-1 期末 (8)<span class="lv">★★ 懂一個觀念</span></div>
   <p class="qen">What is the role of poly(N-isopropyl acrylamide) (PNIPAM) in controlled drug delivery system?<span class="src">兩份期末考都考（課本 Ch12 Problem 7 原題）</span></p>
 
-  <div class="ins"><p class="qzh">聚（N-異丙基丙烯醯胺）（PNIPAM）在控制式藥物傳遞系統中扮演什麼角色？</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>角色：</b>PNIPAM 是溫度敏感型高分子，下臨界溶解溫度（LCST）約 32 °C，用溫度控制藥物釋放。</p><p>② <b>低於 32 °C：</b>與水形成氫鍵，親水、吸水膨潤，可以載入藥物。</p><p>③ <b>高於 32 °C：</b>疏水作用變強，脫水收縮成緻密球狀，把藥物釋放出來。體溫 37 °C 高於 LCST，所以進入體內會收縮。</p></div></div>
+  <div class="ins"><p class="qzh">聚（N-異丙基丙烯醯胺）（PNIPAM）在控制式藥物傳遞系統中扮演什麼角色？</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>角色：</b>PNIPAM 是溫度敏感型高分子，下臨界溶解溫度（LCST）約 32 °C，用溫度控制藥物釋放。</p><p>② <b>低於 32 °C：</b>與水形成氫鍵，親水、吸水膨潤，可以載入藥物。</p><p>③ <b>高於 32 °C：</b>疏水作用變強，脫水收縮成緻密球狀，把藥物釋放出來。體溫 37 °C 高於 LCST，所以進入體內會收縮。</p></div></div><div class="fig bdfig afig"><svg data-wide viewBox="0 0 600 155" role="img" aria-label="PNIPAM 溫度響應機制：低於 LCST 32°C 時呈親水膨潤線團可載藥，高於 32°C 時疏水作用主導脫水塌縮成密實球狀釋出藥物">
+    <defs><marker id="pq-pnipam-0-ar12" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--red)"/></marker></defs>
+    <!-- Below LCST -->
+    <rect x="16" y="20" width="218" height="118" rx="10" class="s-blue" style="fill:var(--blue-soft)"/>
+    <text x="125" y="42" text-anchor="middle" class="b">T &lt; LCST（32 °C）</text>
+    <!-- Swollen random coil + drug dots -->
+    <path class="s-blue" d="M62 84Q78 58 98 78T134 76T170 84T188 96Q166 114 134 102T78 106Z"/>
+    <circle cx="96" cy="88" r="4" fill="var(--red)"/><circle cx="126" cy="92" r="4" fill="var(--red)"/><circle cx="154" cy="86" r="4" fill="var(--red)"/>
+    <text x="125" y="128" text-anchor="middle" class="sm">可溶・親水膨潤線團（載藥）</text>
+    <!-- Arrow -->
+    <path class="s-red" d="M242 78H348" marker-end="url(#pq-pnipam-0-ar12)"/>
+    <text x="295" y="66" text-anchor="middle" class="r sm">升溫超過 32 °C</text>
+    <text x="295" y="96" text-anchor="middle" class="sm m">（如體溫 37 °C）</text>
+    <!-- Above LCST -->
+    <rect x="356" y="20" width="228" height="118" rx="10" class="s-red" style="fill:var(--red-soft)"/>
+    <text x="470" y="42" text-anchor="middle" class="r">T &gt; LCST（32 °C）</text>
+    <!-- Collapsed dense globule + released drugs -->
+    <circle cx="470" cy="84" r="22" class="s-red" style="fill:var(--sheet)"/>
+    <path class="s-red" d="M456 80Q470 68 482 82Q468 96 458 88Z"/>
+    <circle cx="422" cy="72" r="4" fill="var(--blue)"/><circle cx="518" cy="70" r="4" fill="var(--blue)"/><circle cx="524" cy="98" r="4" fill="var(--blue)"/>
+    <text x="470" y="128" text-anchor="middle" class="sm">不溶・疏水脫水塌縮成球（釋藥）</text>
+  </svg></div>
   <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：PNIPAM 是最常用的溫度敏感型高分子（temperature-sensitive polymer），LCST = 32 °C，靠溫度切換膨潤／收縮來載藥與釋藥</b></p>
     <p>① <b>角色：</b>Commonly used <b>temperature-sensitive (temperature-responsive) polymer</b> with <b>LCST = 32 °C</b>.</p>
@@ -3337,7 +3980,39 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <div class="qtag"><span class="pbadge">歷屆期末考古題</span>111-1 期末 (4)<span class="lv">★★ 懂一個觀念</span></div>
   <p class="qen">What could particulate systems be grouped into three categories? Please describe them.<span class="src">111-1 期末考原題（課本 Ch12 §12.5）</span></p>
 
-  <div class="ins"><p class="qzh">微粒系統可以分成哪三類？請分別描述。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>高分子微粒（microparticles，1–1000 µm）：</b>分兩種。微膠囊是藥物在中心、外面包高分子膜；微球是藥物均勻分散在高分子基質中。兩者都靠擴散釋藥。</p><p>② <b>高分子微胞（micelles，10–100 nm）：</b>由兩親性嵌段共聚物在水中自組裝；疏水核心裝疏水藥物，親水外殼提供保護。</p><p>③ <b>微脂體（liposomes）：</b>磷脂質雙層形成的中空球；水相核心裝親水藥物，脂質雙層裝親脂藥物。</p><p>④ 微胞與微脂體都能利用 EPR 效應累積在腫瘤。</p></div></div>
+  <div class="ins"><p class="qzh">微粒系統可以分成哪三類？請分別描述。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>高分子微粒（microparticles，1–1000 µm）：</b>分兩種。微膠囊是藥物在中心、外面包高分子膜；微球是藥物均勻分散在高分子基質中。兩者都靠擴散釋藥。</p><p>② <b>高分子微胞（micelles，10–100 nm）：</b>由兩親性嵌段共聚物在水中自組裝；疏水核心裝疏水藥物，親水外殼提供保護。</p><p>③ <b>微脂體（liposomes）：</b>磷脂質雙層形成的中空球；水相核心裝親水藥物，脂質雙層裝親脂藥物。</p><p>④ 微胞與微脂體都能利用 EPR 效應累積在腫瘤。</p></div></div><div class="fig bdfig afig"><svg data-wide viewBox="0 0 640 185" role="img" aria-label="三大微粒藥物載體結構：微膠囊與微球、高分子微胞（疏水核親水殼）、微脂體（水相核與磷脂雙層膜）">
+    <!-- 1. Microparticles -->
+    <text x="108" y="18" text-anchor="middle" class="b">① Polymeric microparticles</text>
+    <text x="108" y="34" text-anchor="middle" class="sm m">1–1000 µm</text>
+    <!-- Microcapsule -->
+    <circle cx="60" cy="96" r="34" class="s-ink" style="fill:var(--paper);stroke-width:3"/>
+    <circle cx="60" cy="96" r="22" class="s-blue" style="fill:var(--blue-soft)"/>
+    <text x="60" y="100" text-anchor="middle" class="b sm">藥核</text>
+    <text x="60" y="148" text-anchor="middle" class="sm">Microcapsule</text>
+    <text x="60" y="164" text-anchor="middle" class="sm m">外膜包藥核</text>
+    <!-- Microsphere -->
+    <circle cx="156" cy="96" r="34" class="s-ink" style="fill:var(--paper)"/>
+    <circle cx="144" cy="84" r="3.5" fill="var(--blue)"/><circle cx="164" cy="82" r="3.5" fill="var(--blue)"/><circle cx="152" cy="98" r="3.5" fill="var(--blue)"/>
+    <circle cx="170" cy="102" r="3.5" fill="var(--blue)"/><circle cx="142" cy="108" r="3.5" fill="var(--blue)"/><circle cx="158" cy="114" r="3.5" fill="var(--blue)"/>
+    <text x="156" y="148" text-anchor="middle" class="sm">Microsphere</text>
+    <text x="156" y="164" text-anchor="middle" class="sm m">藥均勻分散</text>
+    <!-- 2. Polymeric micelles -->
+    <text x="332" y="18" text-anchor="middle" class="b">② Polymeric micelles</text>
+    <text x="332" y="34" text-anchor="middle" class="sm m">10–100 nm（&gt; CMC，EPR）</text>
+    <circle cx="332" cy="96" r="40" class="s-blue dash" style="fill:var(--blue-soft)"/>
+    <circle cx="332" cy="96" r="20" class="s-red" style="fill:var(--red-soft)"/>
+    <text x="332" y="100" text-anchor="middle" class="r sm">疏水核</text>
+    <text x="332" y="150" text-anchor="middle" class="b sm">外殼：親水段（PEG）</text>
+    <text x="332" y="166" text-anchor="middle" class="sm m">核心：疏水段＋疏水藥</text>
+    <!-- 3. Liposomes -->
+    <text x="536" y="18" text-anchor="middle" class="b">③ Liposomes 微脂體</text>
+    <text x="536" y="34" text-anchor="middle" class="sm m">SUV 25–100 nm / LMV</text>
+    <circle cx="536" cy="96" r="42" class="s-ok" style="fill:var(--teach-soft);stroke-width:2.4"/>
+    <circle cx="536" cy="96" r="28" class="s-ok" style="fill:var(--sheet);stroke-width:2"/>
+    <text x="536" y="100" text-anchor="middle" class="b sm">水相核</text>
+    <text x="536" y="150" text-anchor="middle" style="fill:var(--teach)" class="sm">雙層膜：可載親脂藥</text>
+    <text x="536" y="166" text-anchor="middle" class="sm m">內部水核：可載水溶藥</text>
+  </svg></div>
   <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：三大類為 ① Polymeric microparticles、② Polymeric micelles、③ Liposomes</b></p>
     <p>① <b>Polymeric microparticles（高分子微粒，1–1000 µm）：</b>含 <b>microcapsules</b>（藥在核心、外包高分子膜，可近零級釋放但膜破易突釋 burst release）與 <b>microspheres</b>（無外膜、藥均勻分散在高分子基質，較便宜且不易突釋）；皆靠擴散釋藥。</p>
@@ -3484,28 +4159,28 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 <aside class="plain" id="hint-pq-nat"><strong>前三項都是「不要傷身體」</strong><p>無毒、不發炎、不過敏是一組。後三項是「要有用」：夠強、細胞肯貼上去、買得起。</p><dl><div><dt>non-allergenic</dt><dd>不引發過敏</dd></div><div><dt>cell attachment</dt><dd>細胞附著在材料上</dd></div><div><dt>differentiation</dt><dd>細胞變成有特定功能的種類</dd></div></dl></aside>
 <article class="q" id="pq-nat">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (9) · 111-1 期末 (9)　今年期中已考</div>
-<p class="qen">List the different criteria that natural materials need to satisfy in order for it to be used in biomedical applications. (6 factors)</p>
+<div class="qen">List the different criteria that natural materials need to satisfy in order for it to be used in biomedical applications. (6 factors)</div>
 <p class="qzh">列出天然材料要用在生醫領域時，必須滿足的各項條件。（6 項）</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>無毒</b>（non-toxic）</p><p>② <b>不引發發炎</b>（non-inflammatory）</p><p>③ <b>不引發過敏</b>（non-allergenic）</p><p>④ <b>機械性質合乎需求</b>（satisfactory mechanical properties）</p><p>⑤ <b>需要時能誘導細胞貼附與分化</b>（cell attachment and differentiation）</p><p>⑥ <b>成本低</b>（low cost）</p></div>
 <div class="short"><span class="lab">簡答版</span><p class="zhm">天然材料要無毒、不致炎、不致敏，機械性質足夠，需要時能讓細胞貼附與分化，而且成本低。</p><p class="ens">English: Non-toxic, non-inflammatory, non-allergenic, satisfactory mechanical properties, able to induce cell attachment and differentiation if needed, and low cost.</p></div>
 <p class="note">Agrawal Ch8 開頭 p.198。111-1 有人寫「防止細胞活動、可加工性」等六項，只拿 5/10。</p></article><aside class="plain" id="hint-pq-ta"><strong>表面有氧化層保護，但本身不夠強</strong><p>鉭的表面有穩定氧化層，像自帶一層防護漆，所以耐腐蝕、身體也能接受。缺點是拉一拉比較容易變形或斷掉。</p><dl><div><dt>Ta</dt><dd>鉭</dd></div><div><dt>yield strength</dt><dd>降伏強度，開始永久變形的應力</dd></div><div><dt>tensile strength</dt><dd>抗拉強度，能承受的最大拉應力</dd></div></dl></aside>
 <article class="q" id="pq-ta">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (2) · 111-1 期末 (2)　今年期中已考</div>
-<p class="qen">What is the main advantage and disadvantage of tantalum?</p>
+<div class="qen">What is the main advantage and disadvantage of tantalum?</div>
 <p class="qzh">鉭（tantalum）的主要優點和缺點是什麼？</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>優點：</b>耐腐蝕性與生物相容性好，因為表面有穩定的氧化層。</p><p>② <b>缺點：</b>降伏強度與抗拉強度低（low yield and tensile strength）。</p></div>
 <div class="short"><span class="lab">簡答版</span><p class="zhm">鉭耐腐蝕、生物相容性好，因為表面有穩定氧化層；缺點是降伏強度與抗拉強度低。</p><p class="ens">English: Advantage: corrosion resistance and biocompatibility. Disadvantage: low yield and tensile strength.</p></div>
 <p class="note">Agrawal §5.5 p.128。兩屆拿 10 分的答案，缺點都寫抗拉強度低。</p></article><aside class="plain" id="hint-pq-metal"><strong>放進身體後會遇到什麼？</strong><p>體液會腐蝕它，免疫系統會檢查它，關節會磨它，體重會壓它。四個遭遇對應四個條件。</p><dl><div><dt>corrosion</dt><dd>腐蝕</dd></div><div><dt>wear</dt><dd>磨耗</dd></div></dl></aside>
 <article class="q" id="pq-metal">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (1) · 111-1 期末 (1)　今年期中已考</div>
-<p class="qen">What properties are metals used for biomedical applications should exhibit? (4 factors)</p>
+<div class="qen">What properties are metals used for biomedical applications should exhibit? (4 factors)</div>
 <p class="qzh">用於生醫的金屬應具備哪些性質？（4 項）</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>高耐腐蝕性</b>（corrosion resistance）</p><p>② <b>生物相容性</b>（biocompatibility）</p><p>③ <b>高耐磨耗性</b>（wear resistance）</p><p>④ <b>優異的機械性質</b>（mechanical properties）</p></div>
 <div class="short"><span class="lab">簡答版</span><p class="zhm">生醫金屬要耐腐蝕、生物相容、耐磨耗，並有優異的機械性質。</p><p class="ens">English: High corrosion resistance, biocompatibility, high wear resistance, and excellent mechanical properties.</p></div>
 <p class="note">Agrawal Ch5 開頭 p.113。只列這四項就拿 10/10，漏掉 wear resistance 的只拿 5/10。</p></article><aside class="plain" id="hint-pq-tact"><strong>把側基想成排隊時舉的手</strong><p>全部舉同一邊，或左右輪流舉，隊伍都能靠緊。亂舉就會互相卡住，排不緊也就不容易結晶。</p><dl><div><dt>side group</dt><dd>側基，接在主鏈旁的基團</dd></div><div><dt>backbone</dt><dd>主鏈</dd></div><div><dt>crystalline</dt><dd>結晶的，鏈排列整齊</dd></div></dl></aside>
 <article class="q" id="pq-tact">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (3) · 111-1 期末 (3)　今年期中已考</div>
-<p class="qen">What is the difference between isotactic, syndiotactic and atactic forms of polymers? Which are more likely to be crystalline in nature?</p>
+<div class="qen">What is the difference between isotactic, syndiotactic and atactic forms of polymers? Which are more likely to be crystalline in nature?</div>
 <p class="qzh">高分子的等規、對規、雜規三種形式有什麼差別？哪些比較容易結晶？</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>等規（isotactic）：</b>側基全部在主鏈同一側。</p><p>② <b>對規（syndiotactic）：</b>側基規則地左右交替。</p><p>③ <b>雜規（atactic）：</b>側基隨機排列。</p><p>④ <b>等規與對規較容易結晶</b>，因為排列規則，分子鏈可以緊密堆疊。</p></div><div class="fig smallfig"><svg viewBox="0 0 300 240" role="img" aria-label="三種立體規則性：等規側基同側、對規左右交替、雜規亂排">
 <text x="12" y="13" class="sm">① Isotactic: same side</text>
@@ -3522,7 +4197,7 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 <p class="note">Agrawal §6.1、§6.3.2 p.138–139、145。三張小圖加最後一句結論拿 10/10；沒寫誰較易結晶的只拿 3 分。</p></article><aside class="plain" id="hint-pq-plga"><strong>甲基像替酯鍵撐了一把傘</strong><p>水要碰到酯鍵才能切斷鏈。PLA 多一個怕水的甲基擋在旁邊，水較難靠近，所以降解慢。</p><dl><div><dt>PLA</dt><dd>聚乳酸</dd></div><div><dt>PGA</dt><dd>聚乙醇酸</dd></div><div><dt>–CH₃</dt><dd>甲基</dd></div><div><dt>hydrophobic</dt><dd>疏水</dd></div><div><dt>ester bond</dt><dd>酯鍵，水解時斷開的鍵</dd></div></dl></aside>
 <article class="q" id="pq-plga">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (5) · 111-1 期末 (5)　今年期中已考</div>
-<p class="qen">Use the chemical structures of PLA and PGA to explain the differences in their rates of hydrolytic degradation.</p>
+<div class="qen">Use the chemical structures of PLA and PGA to explain the differences in their rates of hydrolytic degradation.</div>
 <p class="qzh">請用 PLA 和 PGA 的化學結構，解釋兩者水解降解速率的差異。</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>先畫出兩個結構。</p><p>① <b>PLA 多一個甲基（–CH₃）側基</b>，較疏水，也擋住水接近酯鍵，所以<b>水解較慢</b>。</p><p>② <b>PGA 沒有甲基</b>，較親水，水容易接觸酯鍵，所以<b>水解較快</b>。</p></div><div class="fig smallfig"><svg viewBox="0 0 300 172" role="img" aria-label="PGA 與 PLA 重複單元並排，PLA 多一個甲基">
 <text x="12" y="18" class="sm">PGA: faster</text><text x="162" y="18" class="sm">PLA: slower</text>
@@ -3537,21 +4212,21 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 <p class="note">Agrawal §6.4.3 p.150–151。畫出兩個結構加「多一個甲基」就拿 10/10。</p></article><aside class="plain" id="hint-pq-mn"><strong>總重量除以總條數</strong><p>Mn 是平均每條鏈多重，所以要先把每種樣品的重量換成鏈的莫耳數，加起來，再拿總重量去除。</p><dl><div><dt>M<sub>n</sub></dt><dd>數均分子量</dd></div><div><dt>w<sub>i</sub></dt><dd>重量分率，40% 寫成 0.40</dd></div></dl></aside>
 <article class="q" id="pq-mn">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (4)　今年期中已考</div>
-<p class="qen">Three polymer samples with the following properties are mixed together to get 1 Kg of polymer mixture. What is overall Mn? (A: Mn 2.3 × 10⁵, 40 wt%; B: 3.2 × 10⁵, 35 wt%; C: 5.1 × 10⁵, 25 wt%)</p>
+<div class="qen">Three polymer samples with the following properties are mixed together to get 1 Kg of polymer mixture. What is overall Mn?<table class="qtable"><tr><th>Sample</th><th>M<sub>n</sub></th><th>Weight % in mixture</th></tr><tr><td>A</td><td>2.3 × 10⁵</td><td>40</td></tr><tr><td>B</td><td>3.2 × 10⁵</td><td>35</td></tr><tr><td>C</td><td>5.1 × 10⁵</td><td>25</td></tr></table></div>
 <p class="qzh">把下列三種高分子樣品混合成 1 kg，整體的數均分子量 M<sub>n</sub> 是多少？（A：M<sub>n</sub> 2.3 × 10⁵，40 wt%；B：3.2 × 10⁵，35 wt%；C：5.1 × 10⁵，25 wt%）</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>M<sub>n</sub> = 總質量／總莫耳數 = 1 / Σ(w<sub>i</sub>/M<sub>n,i</sub>)</p><p>= 1 / [0.40/(2.3×10⁵) + 0.35/(3.2×10⁵) + 0.25/(5.1×10⁵)] = 1 / (3.323×10⁻⁶ mol/g)</p><p><b>M<sub>n</sub> = 3.01×10⁵ g/mol</b></p></div>
 <div class="short"><span class="lab">簡答版</span><p class="zhm">數均分子量是總重量除以總莫耳數，算出來是 3.01×10⁵ g/mol。</p><p class="ens">English: Mn = 1/Σ(wi/Mn,i) = 3.01×10⁵ g/mol.</p></div>
 <p class="note">Agrawal §6.1.1 式 6.1 p.139–140。110-1 有人用重量加權平均寫 3.315×10⁵ 也拿 10/10，但照定義應為 3.01×10⁵。</p></article><aside class="plain" id="hint-pq-cvd"><strong>搬磚頭，還是現場長出來？</strong><p>PVD 把材料的原子搬過去貼上，原子走直線，背面貼不到。CVD 讓氣體在熱表面反應，當場長出一層，彎彎角角也長得到。</p><dl><div><dt>evaporation</dt><dd>蒸鍍</dd></div><div><dt>sputtering</dt><dd>濺鍍</dd></div><div><dt>precursor</dt><dd>前驅物，反應用的氣體原料</dd></div></dl></aside>
 <article class="q" id="pq-cvd">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (10)　今年期中已考</div>
-<p class="qen">How is chemical vapor deposition different from physical vapor deposition?</p>
+<div class="qen">How is chemical vapor deposition different from physical vapor deposition?</div>
 <p class="qzh">化學氣相沉積（CVD）和物理氣相沉積（PVD）有什麼不同？</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① <b>PVD：</b>在真空中用蒸鍍或濺鍍等<b>物理方式</b>，把材料的原子搬到表面。原子走直線，背面和死角鍍不到。</p><p>② <b>CVD：</b>氣態前驅物在熱的表面起<b>化學反應</b>，長成薄膜。複雜形狀也鍍得均勻，但需要較高溫度。</p></div>
 <div class="short"><span class="lab">簡答版</span><p class="zhm">PVD 用蒸鍍或濺鍍等物理方式把原子搬到表面；CVD 靠氣體在熱表面起化學反應長出薄膜，複雜形狀也鍍得均勻，但溫度較高。</p><p class="ens">English: PVD moves atoms physically (evaporation, sputtering); CVD forms the film by a chemical reaction of gases on a hot surface.</p></div>
 <p class="note">Agrawal Ch9。只寫膜厚薄、沒寫物理與化學差別的答案，只拿 5/10。</p></article><aside class="plain" id="hint-pq-learn"><strong>挑三件事，各寫一句</strong><p>這題沒有標準答案。照課程順序寫，內容具體就好，可以換成你自己印象最深的部分。</p></aside>
 <article class="q" id="pq-learn">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (11)</div>
-<p class="qen">What did you learn in this class?</p>
+<div class="qen">What did you learn in this class?</div>
 <p class="qzh">你在這門課學到了什麼？</p>
 <div class="ans"><span class="lab">考卷寫法</span><p>① 我學到儀器如何把物理或化學響應變成訊號，以及如何用精密度、偵測極限和動態範圍來選擇分析方法。</p><p>② 我學到 AAS 與 ICP-MS 如何測量元素，並了解兩者在靈敏度、成本和干擾上的差別。</p><p>③ 我也學到藥物傳遞如何把濃度維持在治療窗內，以及組織工程如何結合細胞、支架與生長因子。</p></div>
 <div class="short"><span class="lab">簡答版</span><p class="zhm">寫三件事：儀器怎麼把響應變成訊號、AAS 與 ICP-MS 怎麼測元素、藥物傳輸與組織工程的目的。</p><p class="ens">English: I learned how instruments work, how AAS and ICP-MS measure elements, and how drug delivery and tissue engineering help patients.</p></div>
@@ -3878,7 +4553,7 @@ window.initInstrumentGuide=init;
     extra.append(...hints(card));
     extra.open=card.id==="ex-bcc";
     answer.prepend(extra);
-    content.replaceChildren(tag,card.querySelector('.qen').cloneNode(true),card.querySelector('.qzh').cloneNode(true),reveal,answer);
+    content.replaceChildren(tag,card.querySelector('.qen').cloneNode(true),card.querySelector('.qzh').cloneNode(true),...[...card.querySelectorAll('.pfig')].map(x=>x.cloneNode(true)),reveal,answer);
     show('自測 '+(index+1)+' / '+cards.length,false);
   }
   get('quiz').textContent='自測 '+cards.length+' 題';

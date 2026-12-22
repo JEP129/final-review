@@ -4,8 +4,8 @@
 import re, shutil, pathlib, json
 from s14 import section, Q, OUT, STAR, card
 from overlap import OV, REL
-from board import B as BD, as_card
-from lang import BQ, BA, OQ, FIG1
+from board import B as BD, as_card, figs
+from lang import BQ, BA, OQ, FIG1, AFIG
 B=pathlib.Path(__file__).parent; SITE=B.parent; ROOT=SITE.parent
 bio=(ROOT/'biomaterials-final-site/index.html').read_text(encoding='utf-8')
 org=(ROOT/'organic-analysis-final/index.html').read_text(encoding='utf-8')
@@ -65,7 +65,9 @@ body.practice article.q .qtag::before{content:attr(data-n);color:var(--ink);font
 #reader .oldwrap,body.cram .oldwrap,body.practice .oldwrap,#content .ins .qzh{display:none!important}
 .added .tbl{margin:14px 0 26px}.cmp td:nth-child(1){min-width:112px}.cmp .mk{display:inline-block;margin-right:7px}
 .mk.ok{color:var(--teach)}.mk.part{color:var(--amber)}.mk.bad{color:var(--red)}
-.smallfig{max-width:420px}.bdfig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;align-items:center}.bdfig:has(svg:nth-child(3)){grid-template-columns:repeat(3,1fr)}.bdfig svg:only-child,.bdfig svg[data-wide]{grid-column:1/-1;max-width:620px;margin:auto}
+.smallfig{max-width:420px}.bdfig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;align-items:center}.afig{display:none}body.practice .open .afig,#content .afig{display:grid}#content .pfig{display:block;max-width:760px}
+.qtable{border-collapse:collapse;margin:10px 0 2px;font-size:15px}.qtable th,.qtable td{border-bottom:1px solid var(--rule);padding:6px 22px 6px 0;text-align:left}
+.bdfig:has(svg:nth-child(3):last-child):not(:has([data-wide])){grid-template-columns:repeat(3,1fr)}.bdfig svg:only-child,.bdfig svg[data-wide]{grid-column:1/-1;max-width:620px;margin:auto}
 .done{display:flex;width:max-content;margin:12px 0 0 auto;gap:6px;align-items:center;font:500 13px var(--body);color:var(--muted);cursor:pointer;min-height:32px}
 .done input{width:18px;height:18px;accent-color:var(--teach)}
 #reader .done{display:none}
@@ -114,11 +116,12 @@ for k,zh in BQ.items():
     old=old.replace('<div class="ans">','<div class="ans oldans">').replace('考卷寫法','中英對照',1)
     fig=f'<div class="pfig">{FIG1}</div>' if k=='pq-fig1' else ''
     ins='<div class="ins"><p class="qzh">'+zh+'</p>'+'<div class="ans"><span class="lab">考卷寫法（中文作答）</span>'+''.join(f'<p>{x}</p>' for x in BA[k])+'</div></div>'+fig
+    if k in AFIG: ins+='<div class="fig bdfig afig">'+figs(src0,(k,'',AFIG[k]))+'</div>'
     c=c[:m.start()]+'\n  '+ins+'\n  <div class="oldwrap">'+old+'</div>\n'+c[m.end():]
     bio=bio[:a]+c+bio[e:]
 assert bio.count('class="qzh"')==39
 # 自測也要看得到題目中譯
-bio=sub(bio,"card.querySelector('.qen').cloneNode(true),reveal,answer","card.querySelector('.qen').cloneNode(true),card.querySelector('.qzh').cloneNode(true),reveal,answer")
+bio=sub(bio,"card.querySelector('.qen').cloneNode(true),reveal,answer","card.querySelector('.qen').cloneNode(true),card.querySelector('.qzh').cloneNode(true),...[...card.querySelectorAll('.pfig')].map(x=>x.cloneNode(true)),reveal,answer")
 bio=sub(bio,"if(!child.matches('.qtag,.qen'))","if(!child.matches('.qtag,.qen,.qzh,.pfig,.pbar'))")
 # 自測只抽今年範圍內的題目
 bio=sub(bio,"  let index=0;\n  function question(i){","  {const gone="+json.dumps(OUT)+";cards.splice(0,cards.length,...cards.filter(c=>!gone.includes(c.id)))}\n  let index=0;\n  function question(i){")

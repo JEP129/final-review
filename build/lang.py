@@ -75,6 +75,23 @@ BA = {  # 生醫中文作答（原有 17 題）
 'pq-part':['① <b>高分子微粒（microparticles，1–1000 µm）：</b>分兩種。微膠囊是藥物在中心、外面包高分子膜；微球是藥物均勻分散在高分子基質中。兩者都靠擴散釋藥。','② <b>高分子微胞（micelles，10–100 nm）：</b>由兩親性嵌段共聚物在水中自組裝；疏水核心裝疏水藥物，親水外殼提供保護。','③ <b>微脂體（liposomes）：</b>磷脂質雙層形成的中空球；水相核心裝親水藥物，脂質雙層裝親脂藥物。','④ 微胞與微脂體都能利用 EPR 效應累積在腫瘤。'],
 'pq-te-chal':['① <b>再生組織的血管化：</b>組織需要血管供應氧氣和養分、帶走廢物，所以要同時長出組織和血管。','② <b>支架放大：</b>支架做到臨床需要的大小時，養分擴散距離變長，內部細胞拿不到足夠養分。','③ <b>適時適量供應生長因子：</b>自然癒合由多種訊號依序啟動，支架很難在對的時間放出對的劑量。'],
 }
+# 題目用的圖不印名稱：考的就是認出 (a)–(d)（111-1 有人只寫四個名稱就拿滿分）
 FIG1 = '''<svg viewBox="0 0 650 290" role="img" aria-label="考卷圖 1：四種藥物釋放曲線">'''+''.join(
- f'''<g transform="translate({x},{y})"><text x="8" y="12">({l})</text><path class="s-ink" d="M36 116V20M36 116H278"/><path class="s-mut dash" d="M36 46H268M36 86H268"/><text x="272" y="49" class="sm m">Toxic</text><text x="272" y="89" class="sm m">Min. eff.</text><path class="s-blue" d="{d}"/><text x="156" y="132" text-anchor="middle" class="sm">{t}</text></g>'''
+ f'''<g transform="translate({x},{y})"><text x="8" y="12">({l})</text><path class="s-ink" d="M36 116V20M36 116H278"/><path class="s-mut dash" d="M36 46H268M36 86H268"/><text x="272" y="49" class="sm m">Toxic</text><text x="272" y="89" class="sm m">Min. eff.</text><path class="s-blue" d="{d}"/></g>'''
  for x,y,l,d,t in [(10,4,'a','M36 116C52 38 72 22 92 26C116 32 138 76 168 116','Conventional single dose'),(316,4,'b','M36 116C48 48 64 42 74 52C86 64 96 92 106 96C116 54 128 36 140 44C152 54 162 84 172 90C182 42 194 26 206 36C218 48 232 88 248 116','Conventional multiple doses'),(10,150,'c','M36 116C48 76 62 66 84 66H258','Controlled release'),(316,150,'d','M36 116C50 74 68 62 96 62C136 62 152 64 176 74C200 84 226 102 252 116','Sustained release')])+'</svg>'
+# 原有題卡的答案圖：練習區與自測展開答案時顯示（取自同節筆記的 SVG，用 aria-label 開頭指定）
+AFIG = {
+'ex-cal':['0 到 100 ppm 的四個點','對數座標'],
+'pq-std-add':['標準添加法流程','甲乙丙三杯'],
+'ex-bcc':['(220) 俯視圖','入射光沿虛線方向'],
+'sim-s7':['光電效應示意圖','原子能階只有','分子每個電子能階'],
+'sim-s8-flame':['火焰三區構造','Mg、Ag、Cr 吸光度'],
+'sim-s8-atom':['火焰原子吸收儀剖面','電熱霧化器石墨管','氫化物霧化','冷蒸氣霧化'],
+'sim-s9':['單光束原子','雙光束原子'],
+'sim-s10':['原子質譜四步驟','ICP-MS 構造圖'],
+'sim-s11-tof-mag':['線性飛行時間','磁扇質量分析器'],
+'pq-cd':['課本圖 12.1'],
+'pq-fig1':['課本圖 12.1'],
+'pq-pnipam':['PNIPAM 溫度響應'],
+'pq-part':['三大微粒'],
+}
