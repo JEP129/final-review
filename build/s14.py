@@ -20,62 +20,63 @@ PLGA = '''<svg viewBox="0 0 300 172" role="img" aria-label="PGA 與 PLA 重複�
 <path d="M214 80 V50" class="s-red"/><text x="214" y="43" class="r" text-anchor="middle">CH₃</text>
 <text x="12" y="156" class="sm">More hydrophilic</text><text x="162" y="156" class="sm">More hydrophobic</text></svg>'''
 
+from lang import BQ
 # id, 考卷, 題目, 白話標題, 白話, 名詞, 考卷寫法(中英), 圖, 簡答中, 簡答英, 出處
 Q = [
 ('pq-nat','110-1 期末 (9) · 111-1 期末 (9)',
  'List the different criteria that natural materials need to satisfy in order for it to be used in biomedical applications. (6 factors)',
  '前三項都是「不要傷身體」','無毒、不發炎、不過敏是一組。後三項是「要有用」：夠強、細胞肯貼上去、買得起。',
  [('non-allergenic','不引發過敏'),('cell attachment','細胞附著在材料上'),('differentiation','細胞變成有特定功能的種類')],
- '''<p>① <b>Non-toxic</b> 無毒</p><p>② <b>Non-inflammatory</b> 不引發發炎</p><p>③ <b>Non-allergenic</b> 不引發過敏</p><p>④ <b>Satisfactory mechanical properties</b> 機械性質合乎需求</p><p>⑤ <b>Capable of inducing cell attachment and differentiation if needed</b> 需要時能誘導細胞貼附與分化</p><p>⑥ <b>Low cost</b> 成本低</p>''','',
+ '''<p>① <b>無毒</b>（non-toxic）</p><p>② <b>不引發發炎</b>（non-inflammatory）</p><p>③ <b>不引發過敏</b>（non-allergenic）</p><p>④ <b>機械性質合乎需求</b>（satisfactory mechanical properties）</p><p>⑤ <b>需要時能誘導細胞貼附與分化</b>（cell attachment and differentiation）</p><p>⑥ <b>成本低</b>（low cost）</p>''','',
  '天然材料要無毒、不致炎、不致敏，機械性質足夠，需要時能讓細胞貼附與分化，而且成本低。',
  'Non-toxic, non-inflammatory, non-allergenic, satisfactory mechanical properties, able to induce cell attachment and differentiation if needed, and low cost.',
  'Agrawal Ch8 開頭 p.198。111-1 有人寫「防止細胞活動、可加工性」等六項，只拿 5/10。'),
 ('pq-ta','110-1 期末 (2) · 111-1 期末 (2)','What is the main advantage and disadvantage of tantalum?',
  '表面有氧化層保護，但本身不夠強','鉭的表面有穩定氧化層，像自帶一層防護漆，所以耐腐蝕、身體也能接受。缺點是拉一拉比較容易變形或斷掉。',
  [('Ta','鉭'),('yield strength','降伏強度，開始永久變形的應力'),('tensile strength','抗拉強度，能承受的最大拉應力')],
- '''<p><b>Advantage:</b> excellent corrosion resistance and biocompatibility (stable surface oxide layer).<br>優點：耐腐蝕、生物相容性好。</p><p><b>Disadvantage:</b> low yield and tensile strength.<br>缺點：降伏強度與抗拉強度低。</p>''','',
+ '''<p>① <b>優點：</b>耐腐蝕性與生物相容性好，因為表面有穩定的氧化層。</p><p>② <b>缺點：</b>降伏強度與抗拉強度低（low yield and tensile strength）。</p>''','',
  '鉭耐腐蝕、生物相容性好，因為表面有穩定氧化層；缺點是降伏強度與抗拉強度低。',
  'Advantage: corrosion resistance and biocompatibility. Disadvantage: low yield and tensile strength.',
  'Agrawal §5.5 p.128。兩屆拿 10 分的答案，缺點都寫抗拉強度低。'),
 ('pq-metal','110-1 期末 (1) · 111-1 期末 (1)','What properties are metals used for biomedical applications should exhibit? (4 factors)',
  '放進身體後會遇到什麼？','體液會腐蝕它，免疫系統會檢查它，關節會磨它，體重會壓它。四個遭遇對應四個條件。',
  [('corrosion','腐蝕'),('wear','磨耗')],
- '''<p>① <b>High corrosion resistance</b> 高耐腐蝕性</p><p>② <b>Biocompatibility</b> 生物相容性</p><p>③ <b>High wear resistance</b> 高耐磨耗性</p><p>④ <b>Excellent mechanical properties</b> 優異的機械性質</p>''','',
+ '''<p>① <b>高耐腐蝕性</b>（corrosion resistance）</p><p>② <b>生物相容性</b>（biocompatibility）</p><p>③ <b>高耐磨耗性</b>（wear resistance）</p><p>④ <b>優異的機械性質</b>（mechanical properties）</p>''','',
  '生醫金屬要耐腐蝕、生物相容、耐磨耗，並有優異的機械性質。',
  'High corrosion resistance, biocompatibility, high wear resistance, and excellent mechanical properties.',
  'Agrawal Ch5 開頭 p.113。只列這四項就拿 10/10，漏掉 wear resistance 的只拿 5/10。'),
 ('pq-tact','110-1 期末 (3) · 111-1 期末 (3)','What is the difference between isotactic, syndiotactic and atactic forms of polymers? Which are more likely to be crystalline in nature?',
  '把側基想成排隊時舉的手','全部舉同一邊，或左右輪流舉，隊伍都能靠緊。亂舉就會互相卡住，排不緊也就不容易結晶。',
  [('side group','側基，接在主鏈旁的基團'),('backbone','主鏈'),('crystalline','結晶的，鏈排列整齊')],
- '''<p>① <b>Isotactic:</b> all side groups on the same side. 等規：全部同一側</p><p>② <b>Syndiotactic:</b> side groups alternate sides. 對規：左右交替</p><p>③ <b>Atactic:</b> side groups are random. 雜規：亂排</p><p>④ <b>Isotactic and syndiotactic are more likely to be crystalline</b>, because regular chains pack well. 等規與對規排列規則，較易結晶</p>''',TACT,
+ '''<p>① <b>等規（isotactic）：</b>側基全部在主鏈同一側。</p><p>② <b>對規（syndiotactic）：</b>側基規則地左右交替。</p><p>③ <b>雜規（atactic）：</b>側基隨機排列。</p><p>④ <b>等規與對規較容易結晶</b>，因為排列規則，分子鏈可以緊密堆疊。</p>''',TACT,
  '等規的側基在同一側，對規左右交替，雜規亂排。前兩種排列規則、鏈能排緊，所以較容易結晶。',
  'Isotactic: same side. Syndiotactic: alternating. Atactic: random. Isotactic and syndiotactic are more likely to be crystalline.',
  'Agrawal §6.1、§6.3.2 p.138–139、145。三張小圖加最後一句結論拿 10/10；沒寫誰較易結晶的只拿 3 分。'),
 ('pq-plga','110-1 期末 (5) · 111-1 期末 (5)','Use the chemical structures of PLA and PGA to explain the differences in their rates of hydrolytic degradation.',
  '甲基像替酯鍵撐了一把傘','水要碰到酯鍵才能切斷鏈。PLA 多一個怕水的甲基擋在旁邊，水較難靠近，所以降解慢。',
  [('PLA','聚乳酸'),('PGA','聚乙醇酸'),('–CH₃','甲基'),('hydrophobic','疏水'),('ester bond','酯鍵，水解時斷開的鍵')],
- '''<p>① <b>PLA has an extra methyl (–CH₃) side group</b> → more hydrophobic → water reaches the ester bonds slowly → <b>slower hydrolysis</b>.</p><p>② <b>PGA has no methyl group</b> → more hydrophilic → <b>faster hydrolysis</b>.</p>''',PLGA,
+ '''<p>先畫出兩個結構。</p><p>① <b>PLA 多一個甲基（–CH₃）側基</b>，較疏水，也擋住水接近酯鍵，所以<b>水解較慢</b>。</p><p>② <b>PGA 沒有甲基</b>，較親水，水容易接觸酯鍵，所以<b>水解較快</b>。</p>''',PLGA,
  'PLA 多一個甲基，較疏水，水不容易碰到酯鍵，所以水解較慢；PGA 沒有甲基、較親水，水解較快。',
  'The extra methyl group makes PLA more hydrophobic, so PLA degrades more slowly than PGA.',
  'Agrawal §6.4.3 p.150–151。畫出兩個結構加「多一個甲基」就拿 10/10。'),
 ('pq-mn','110-1 期末 (4)','Three polymer samples with the following properties are mixed together to get 1 Kg of polymer mixture. What is overall Mn? (A: Mn 2.3 × 10⁵, 40 wt%; B: 3.2 × 10⁵, 35 wt%; C: 5.1 × 10⁵, 25 wt%)',
  '總重量除以總條數','Mn 是平均每條鏈多重，所以要先把每種樣品的重量換成鏈的莫耳數，加起來，再拿總重量去除。',
  [('M<sub>n</sub>','數均分子量'),('w<sub>i</sub>','重量分率，40% 寫成 0.40')],
- '''<p>M<sub>n</sub> = total mass / total moles = 1 / Σ(w<sub>i</sub>/M<sub>n,i</sub>)</p><p>= 1 / [0.40/(2.3×10⁵) + 0.35/(3.2×10⁵) + 0.25/(5.1×10⁵)] = 1 / (3.323×10⁻⁶ mol/g)</p><p><b>M<sub>n</sub> = 3.01×10⁵ g/mol</b></p>''','',
+ '''<p>M<sub>n</sub> = 總質量／總莫耳數 = 1 / Σ(w<sub>i</sub>/M<sub>n,i</sub>)</p><p>= 1 / [0.40/(2.3×10⁵) + 0.35/(3.2×10⁵) + 0.25/(5.1×10⁵)] = 1 / (3.323×10⁻⁶ mol/g)</p><p><b>M<sub>n</sub> = 3.01×10⁵ g/mol</b></p>''','',
  '數均分子量是總重量除以總莫耳數，算出來是 3.01×10⁵ g/mol。',
  'Mn = 1/Σ(wi/Mn,i) = 3.01×10⁵ g/mol.',
  'Agrawal §6.1.1 式 6.1 p.139–140。110-1 有人用重量加權平均寫 3.315×10⁵ 也拿 10/10，但照定義應為 3.01×10⁵。'),
 ('pq-cvd','110-1 期末 (10)','How is chemical vapor deposition different from physical vapor deposition?',
  '搬磚頭，還是現場長出來？','PVD 把材料的原子搬過去貼上，原子走直線，背面貼不到。CVD 讓氣體在熱表面反應，當場長出一層，彎彎角角也長得到。',
  [('evaporation','蒸鍍'),('sputtering','濺鍍'),('precursor','前驅物，反應用的氣體原料')],
- '''<p>① <b>PVD:</b> atoms are moved <b>physically</b> (evaporation or sputtering) in a vacuum and travel in straight lines (line of sight).</p><p>② <b>CVD:</b> gases react <b>chemically</b> on the hot surface to form the coating; it covers complex shapes evenly but needs a higher temperature.</p>''','',
+ '''<p>① <b>PVD：</b>在真空中用蒸鍍或濺鍍等<b>物理方式</b>，把材料的原子搬到表面。原子走直線，背面和死角鍍不到。</p><p>② <b>CVD：</b>氣態前驅物在熱的表面起<b>化學反應</b>，長成薄膜。複雜形狀也鍍得均勻，但需要較高溫度。</p>''','',
  'PVD 用蒸鍍或濺鍍等物理方式把原子搬到表面；CVD 靠氣體在熱表面起化學反應長出薄膜，複雜形狀也鍍得均勻，但溫度較高。',
  'PVD moves atoms physically (evaporation, sputtering); CVD forms the film by a chemical reaction of gases on a hot surface.',
  'Agrawal Ch9。只寫膜厚薄、沒寫物理與化學差別的答案，只拿 5/10。'),
 ('pq-learn','110-1 期末 (11)','What did you learn in this class?',
  '挑三件事，各寫一句','這題沒有標準答案。照課程順序寫，內容具體就好，可以換成你自己印象最深的部分。',
  [],
- '''<p>I learned how instruments turn a physical or chemical response into a signal, and how to choose a method by its precision, detection limit and dynamic range.</p><p>I also learned how AAS and ICP-MS measure elements.</p><p>Finally, I learned how controlled drug delivery keeps a drug within the therapeutic window, and how cells, scaffolds and growth factors work together in tissue engineering.</p>''','',
+ '''<p>① 我學到儀器如何把物理或化學響應變成訊號，以及如何用精密度、偵測極限和動態範圍來選擇分析方法。</p><p>② 我學到 AAS 與 ICP-MS 如何測量元素，並了解兩者在靈敏度、成本和干擾上的差別。</p><p>③ 我也學到藥物傳遞如何把濃度維持在治療窗內，以及組織工程如何結合細胞、支架與生長因子。</p>''','',
  '寫三件事：儀器怎麼把響應變成訊號、AAS 與 ICP-MS 怎麼測元素、藥物傳輸與組織工程的目的。',
  'I learned how instruments work, how AAS and ICP-MS measure elements, and how drug delivery and tissue engineering help patients.',
  '擬答，不是課本內容。'),
@@ -83,19 +84,19 @@ Q = [
 
 # 同學答案對照：題目, 考過, 同學寫, 判定(ok/part/bad), 考卷要補什麼, 錨點
 CMP = [
- ('鉭的優缺點','兩屆','優點對；缺點寫「密度高、成本高」','bad','缺點改寫 low yield and tensile strength','pq-ta'),
- ('微粒系統三類','2023','微球、微膠囊、脂質體','bad','微球與微膠囊同屬第一類 microparticles，漏了 polymeric micelles（微胞）','pq-part'),
+ ('鉭的優缺點','兩屆','優點對；缺點寫「密度高、成本高」','bad','缺點改寫「降伏強度與抗拉強度低」','pq-ta'),
+ ('微粒系統三類','2023','微球、微膠囊、脂質體','bad','微球與微膠囊同屬第一類「高分子微粒」，漏了「高分子微胞」','pq-part'),
  ('組織工程挑戰','兩屆','六個名詞，只有血管新生對上課本','bad','補「支架放大後養分擴散不足」「適時適量供應生長因子」','pq-te-chal'),
  ('天然材料 6 條件','兩屆','相容、可降解、無毒、無免疫原性、機械性質、易加工','part','補不發炎、細胞貼附與分化、低成本','pq-nat'),
  ('PNIPAM 的角色','兩屆','溫度敏感，膨潤或收縮控制釋放','part','補 LCST 32 °C：低於它膨潤載藥，高於它收縮釋藥','pq-pnipam'),
- ('控制藥物傳遞','兩屆','定義與好處都有','part','補 therapeutic window、constant rate 兩個關鍵詞','pq-cd'),
+ ('控制藥物傳遞','兩屆','定義與好處都有','part','補「治療窗」「恆定速率」兩個關鍵詞','pq-cd'),
  ('四種釋放曲線','2023','四張圖名稱全對','part','每張補一句曲線特徵','pq-fig1'),
- ('CVD 與 PVD','2022','化學反應對物理方式','ok','有空再補 line of sight 與溫度','pq-cvd'),
+ ('CVD 與 PVD','2022','化學反應對物理方式','ok','有空再補「PVD 走直線」與「CVD 溫度較高」','pq-cvd'),
  ('金屬 4 條件','兩屆','四項全對','ok','','pq-metal'),
  ('PLA 與 PGA','兩屆','結構與甲基解釋全對','ok','','pq-plga'),
  ('混合後的 Mn','2022','3.01×10⁵ g/mol，正確','ok','','pq-mn'),
  ('等規／對規／雜規','兩屆','沒有寫答案','bad','三張小圖加「哪兩種較易結晶」','pq-tact'),
- ('What did you learn','2022','沒有寫答案','bad','準備三句英文','pq-learn'),
+ ('What did you learn','2022','沒有寫答案','bad','準備三句話','pq-learn'),
 ]
 MARK = {'ok':'可以照寫','part':'要補','bad':'要改'}
 
@@ -107,6 +108,7 @@ def card(q):
 <article class="q" id="{i}">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>{src}</div>
 <p class="qen">{en}</p>
+<p class="qzh">{BQ[i]}</p>
 <div class="ans"><span class="lab">考卷寫法</span>{ans}</div>{f}
 <div class="short"><span class="lab">簡答版</span><p class="zhm">{zs}</p><p class="ens">English: {es}</p></div>
 <p class="note">{note}</p></article>'''

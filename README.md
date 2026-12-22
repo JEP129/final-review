@@ -4,3 +4,6 @@
 - 重建：`python build/build.py`。來源是 `../biomaterials-final-site/index.html` 和 `../organic-analysis-final/index.html`（只讀）。
 - 新增考古題與同學答案對照：`build/s14.py`。重疊主題：`build/overlap.py`。首頁：`build/home.html`。
 - 生醫頁的手寫筆跡用 `.wrap` 子元素的序號定位。新增區塊要加 class `added`，才會排在序號最後，不會讓舊筆跡錯位。
+- 考試語言：生醫可用中文作答，有機要全英文。題目中譯與生醫中文作答在 `build/lang.py`，有機英文作答由原站的 English 段落逐點拆行。
+- 練習區：`build/practice.js`、`practice.css`，網址加 `#practice`。
+- 生醫原 17 題的舊答案收在 `.oldwrap`，上面有舊筆跡時才顯示；筆跡座標仍以舊版面存放，換算在 `build.py` 的 `moved()`。

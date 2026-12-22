@@ -280,13 +280,42 @@ html:has(#reader[open]){overflow:hidden}
 @media print{.route-map .phase{opacity:1}.instrument .flow-switch,.instrument .cap{display:none}}
 
 .sitebar{display:flex;gap:4px;justify-content:center;padding:8px max(12px,env(safe-area-inset-left,0px));padding-top:max(8px,env(safe-area-inset-top,0px));background:#14233f}
-.sitebar a{color:#dbe4f7;text-decoration:none;font:600 15px/1 system-ui,"Noto Sans TC",sans-serif;padding:13px 16px;border-radius:8px}
+.sitebar a{color:#dbe4f7;text-decoration:none;font:600 15px/1 system-ui,"Noto Sans TC",sans-serif;padding:13px 14px;border-radius:8px;white-space:nowrap}
+@media(max-width:520px){.sitebar{gap:0;padding-left:4px;padding-right:4px}.sitebar a{font-size:14px;padding:13px 7px}}
 .sitebar a:hover{background:#243a63}.sitebar a[aria-current]{background:#fff;color:#14233f}
 .sitebar a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 
 .xlink{display:block;margin:10px 0;padding:9px 13px;border-radius:8px;background:var(--amber-soft);font-size:14.5px;line-height:1.65;color:var(--ink)}
 .xlink b{color:var(--amber)}.xlink a{white-space:nowrap;color:inherit;font-weight:600}
+.qzh{margin:8px 0 12px;font-size:15.5px;line-height:1.7;color:var(--ink)}
+#ppanel,.pbar,.pfig,#backp{display:none}
+body.practice #ppanel{display:block!important}
+#ppanel h2{border:0;margin:14px 0 6px;padding:0}
+.pctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.pctl button,.pbar button,.pbar a,#backp{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;min-height:44px;padding:9px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.pctl button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.pctl output{font-weight:700;font-variant-numeric:tabular-nums;margin-left:auto}
+body.practice article.q{display:block!important;margin:16px 0}
+body.practice article.q.pskip{display:none!important}
+body.practice article.q .pbar{display:flex!important;flex-wrap:wrap;gap:8px;margin-top:14px;padding:10px 0;background:var(--sheet)}
+body.practice article.q.open .pbar{position:sticky;bottom:0;border-top:1px solid var(--rule);z-index:5}
+.pbar .show{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.pbar .rate{display:none}.open .pbar .rate{display:inline-flex}
+.pbar .rate[aria-pressed=true].y{background:var(--pok);color:#fff}.pbar .rate[aria-pressed=true].n{background:#b92727;color:#fff}
+body{--pok:#1f7a55}
+article.q[data-p=n]{border-color:#c94141}
+body.practice .pfig{display:block!important;margin:10px 0;overflow-x:auto}.pfig svg{width:100%;max-width:760px;height:auto}
+body.practice .src{display:none}
+#backp.on{display:inline-flex;position:fixed;left:14px;bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:70;background:#14233f;color:#fff;border-color:#fff}
+body.practice #backp{display:none}
 
+body.practice :is(#ink-canvas,#gn-bar,#study),body.practice .wrap>:not(article.q,#sec14,#ppanel),body.practice #sec14>:not(article.q){display:none!important}
+body.practice article.q:not(.open)>:not(.qtag,.qen,.qzh,.ins,.pfig,.pbar),body.practice article.q:not(.open) .ins>:not(.qzh),body.practice :is(.help-key,.lv,.done){display:none!important}
+body.practice article.q.open .pfig{display:none!important}
+body.practice{counter-reset:pq}body.practice article.q:not(.pskip){counter-increment:pq}body.practice article.q .qtag::before{content:'第 ' counter(pq) ' 題';color:var(--ink);font:700 16px var(--body)}
+.ins{overflow:hidden}.oldwrap{position:relative;height:0;margin:0}.oldwrap .oldans{position:absolute;left:0;right:0;visibility:hidden;margin:0;pointer-events:none}
+.oldwrap.keep{height:auto;margin:10px 0}.oldwrap.keep .oldans{position:static;visibility:visible;pointer-events:auto}
+#reader .oldwrap,body.cram .oldwrap,body.practice .oldwrap,#content .ins .qzh{display:none!important}
 .added .tbl{margin:14px 0 26px}.cmp td:nth-child(1){min-width:112px}.cmp .mk{display:inline-block;margin-right:7px}
 .mk.ok{color:var(--teach)}.mk.part{color:var(--amber)}.mk.bad{color:var(--red)}
 .smallfig{max-width:420px}
@@ -296,13 +325,13 @@ html:has(#reader[open]){overflow:hidden}
 #cram[aria-pressed=true]{background:var(--amber);color:var(--sheet)}
 body.cram #ink-canvas,body.cram #gn-bar{display:none}
 body.cram .wrap>:not(h1,h2,article.q,#sec14),body.cram #sec14>:not(h2,article.q),body.cram .xlink{display:none}
-body.cram article.q>:not(.qtag,.qen,.short,.done){display:none}
+body.cram article.q>:not(.qtag,.qen,.qzh,.ins,.short,.done),body.cram .ins>:not(.qzh),body.cram #ppanel{display:none}
 body.cram h2.nocard{display:none}
 @media print{.sitebar{display:none}}
 </style>
 </head>
 <body>
-<div class="sitebar"><a href="index.html">總覽</a><a href="bio.html" aria-current="page">生醫材料</a><a href="organic.html">有機分析</a></div>
+<div class="sitebar" id="top"><a href="index.html">總覽</a><a href="#top" data-k="n" aria-current="page">生醫筆記</a><a href="#practice" data-k="p">生醫練習</a><a href="organic.html">有機筆記</a><a href="organic.html#practice">有機練習</a></div>
 <nav id="study" aria-label="複習導覽">
 <button id="home">目錄</button>
 <select id="chapters" aria-label="跳至章節"><option value="">選擇章節</option></select>
@@ -315,6 +344,7 @@ body.cram h2.nocard{display:none}
 </dialog>
 
 <main class="paper-view"><div class="wrap">
+<section id="ppanel" class="added"><h2>練習區</h2><p>生醫可用中文作答。先拿紙寫，再看答案。</p><div class="pctl"><button type="button" data-f="all" aria-pressed="false">全部</button><button type="button" data-f="new" aria-pressed="false">還沒練</button><button type="button" data-f="n" aria-pressed="false">寫不出來的</button><button type="button" class="prand">隨機一題</button><button type="button" class="ptime">開始計時</button><output class="pclock"></output><output class="pdone"></output></div><p class="pnone" hidden>這一類目前沒有題目。</p></section>
 <h1>生醫材料期末考<span class="guide">§1–§14 完整教學筆記 · 點圖可放大</span></h1>
 <p class="sub">11/25–12/16 全部課堂板書（Holler &amp; Nieman <i>Principles of Instrumental Analysis</i>）＋ 參考書 Ch12–13（Agrawal <i>Introduction to Biomaterials</i>）與歷屆期末考古題詳解。</p>
 
@@ -686,13 +716,14 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
     </table></div>
     S = mC + S<sub>bl</sub>（m = slope）<span class="src">老師用這組數據說明校正曲線怎麼讀</span></div>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">這組數據是校正曲線（又叫工作曲線）：濃度 0（空白）、1、10、100、1000 ppm，訊號依序為 5、30、205、1910、2217。關係式為 S = mC + S<sub>bl</sub>，m 是斜率。請求出 m 與 S<sub>bl</sub>，並說明哪一點不能用。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p><b>m ≈ 19.0 /ppm，S<sub>bl</sub> = 5；1000 ppm 那一點不能用。</b></p><p>① 把訊號 S 對濃度 C 作圖，0、1、10、100 ppm 落在同一條直線：S = mC + S<sub>bl</sub>。</p><p>② 斜率 m = (1910 − 5)/100 = 19.05，最小平方法得 19.0 /ppm。空白訊號 S<sub>bl</sub> = 5。</p><p>③ 1000 ppm 照直線應為 19.0 × 1000 + 5 ≈ 1.9 × 10⁴，實測只有 2217，已偏離直線，超出線性動態範圍，不能用來校正。</p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：0–100 ppm 為直線，S = mC + S<sub>bl</sub>，m ≈ 19.0（response/ppm），S<sub>bl</sub> = 5；1000 ppm 偏離直線 → 超出 dynamic range，不能用來校正。</b></p>
     <p>① 畫 S 對 C：0、1、10、100 ppm 落在一條線上；最小平方法斜率 m = 19.0 /ppm（擬合截距 10.2，接近實測空白 5）；兩點檢查 (1910 − 5)/100 = 19.05</p>
     <p>② 1000 ppm：直線預測 19.0 × 1000 + 5 ≈ 1.9 × 10⁴，實測只有 2217 → 遠低於直線 → 訊號不再成正比（偵測器飽和<span class="sup">補充</span>）</p>
     <p>③ 線性動態範圍（linear dynamic range）上限在 100 到 1000 ppm 之間 → 只用線性的點；濃的樣品先稀釋進範圍再測<span class="sup">補充</span>。例：未知樣 S = 1000 → C = (1000 − 5)/19.0 ≈ 52 ppm<span class="sup">補充</span></p>
     <p class="eng"><b>English：</b>① The points at 0, 1, 10 and 100 ppm lie on a straight line, S = mC + S<sub>bl</sub>, with slope m = 19.0 per ppm (check: (1910 − 5)/100 = 19.05) and blank S<sub>bl</sub> = 5. ② At 1000 ppm the line predicts about 1.9 × 10⁴, but the measured response is only 2217, so the response is no longer linear. ③ The upper limit of the linear dynamic range is between 100 and 1000 ppm, so the 1000 ppm point cannot be used for calibration.</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>答案：0–100 ppm 是直線，S = mC + S<sub>bl</sub>，斜率 m ≈ 19.0，空白 S<sub>bl</sub> = 5；1000 ppm 不在直線上。</b>前三個濃度加空白，訊號大約隨濃度成比例上升，100 ppm 時 (1910 − 5)/100 = 19.05，與擬合斜率 19.0 一致。1000 ppm 照直線應該約 1.9 × 10⁴，實測卻只有 2217，表示超出動態範圍，不能放進校正曲線。</p>
@@ -831,13 +862,14 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <div class="qtag"><span class="pbadge">儀分考古題配對</span>儀分考卷一（一）(a)(b) 20%<span class="lv">★★★ 需推導</span></div>
   <p class="qen">(a) Please carefully describe external standard method. (10%)<br>(b) Please carefully describe standard addition method. (10%)<span class="src">儀分考卷一原題，直接對應本節板書 09–11（校正曲線＋標準添加法推導）</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">(a) 請仔細描述外標準法。(10%)<br>(b) 請仔細描述標準添加法。(10%)</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>外標準法：</b>另外配製一系列已知濃度的標準液（含空白），在相同條件下量訊號，畫出校正曲線 S = mC + S<sub>bl</sub>，再把樣品訊號代入求 C = (S − S<sub>bl</sub>)/m。適合基質單純的樣品；基質不同時會有誤差。</p><p>② <b>標準添加法：</b>目的是降低基質效應。各瓶取相同體積 V<sub>x</sub> 的樣品，加入不同體積 V<sub>s</sub> 的標準液（濃度 C<sub>s</sub>），都定容到 V<sub>t</sub>，再量訊號。</p><p>③ S = k(V<sub>s</sub>C<sub>s</sub> + V<sub>x</sub>C<sub>x</sub>)/V<sub>t</sub> = mV<sub>s</sub> + b，其中 m = kC<sub>s</sub>/V<sub>t</sub>，b = kV<sub>x</sub>C<sub>x</sub>/V<sub>t</sub>。</p><p>④ 兩式相除得 <b>C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>)</b>；或把直線外插到 S = 0，由橫軸截距得 C<sub>x</sub> = −(V<sub>s</sub>)₀C<sub>s</sub>/V<sub>x</sub>。</p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：(a) 外部標準法＝用獨立標準品做校正曲線 S = mC + S<sub>bl</sub>；(b) 標準添加法＝把標準品直接加進樣品降低基質效應，求 C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>) = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub></b></p>
     <p>① <b>(a) External standard method（外部標準法／calibration curve）：</b>配製一系列已知濃度的標準溶液（含 blank），測其儀器響應 S，畫出 S vs C 校正曲線，在線性動態範圍（dynamic range）內滿足 <span class="eq">S = mC + S<sub>bl</sub></span>；量未知樣品的 S 後代入線性式反求濃度。缺點：若樣品基質（matrix）與標準品不同，會有基質效應誤差。</p>
     <p>② <b>(b) Standard addition method（標準添加法）：</b>目的＝<b>reduce matrix effect（降低基質效應）</b>。取等體積樣品（V<sub>x</sub>, C<sub>x</sub>），分別添加（spiking）不同體積 V<sub>s</sub> 的已知標準液（C<sub>s</sub>）並定容至 V<sub>t</sub>，測響應 <span class="eq">S = k(V<sub>s</sub>C<sub>s</sub>/V<sub>t</sub>) + k(V<sub>x</sub>C<sub>x</sub>/V<sub>t</sub>) = mV<sub>s</sub> + b</span>。</p>
     <p>③ <b>求未知濃度 C<sub>x</sub>（兩式等價）：</b>由斜率 <span class="eq">m = kC<sub>s</sub>/V<sub>t</sub></span> 與截距 <span class="eq">b = kV<sub>x</sub>C<sub>x</sub>/V<sub>t</sub></span> 相除得 <span class="eq">C<sub>x</sub> = b·C<sub>s</sub>/(m·V<sub>x</sub>)</span>；或把直線外插至 S = 0 交橫軸於負值 (V<sub>s</sub>)<sub>0</sub>，得 <span class="eq">C<sub>x</sub> = −(V<sub>s</sub>)<sub>0</sub>·C<sub>s</sub>/V<sub>x</sub></span>。</p>
     <p class="eng"><b>English:</b> (a) In the external standard method, a series of standard solutions of known concentrations (plus a blank) are measured separately from the sample to construct a calibration curve S = mC + S<sub>bl</sub>; the unknown concentration is read from its response within the linear dynamic range, assuming no matrix interference. (b) In the standard addition method, known volumes V<sub>s</sub> of standard solution (C<sub>s</sub>) are spiked directly into equal aliquots of the sample (V<sub>x</sub>, C<sub>x</sub>) and diluted to V<sub>t</sub> to reduce the matrix effect. Plotting S = k(V<sub>s</sub>C<sub>s</sub>/V<sub>t</sub>) + k(V<sub>x</sub>C<sub>x</sub>/V<sub>t</sub>) = mV<sub>s</sub> + b yields C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>), or by extrapolating to S = 0 at (V<sub>s</sub>)<sub>0</sub>, C<sub>x</sub> = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub>.</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>外部標準法是用獨立配製的標準溶液畫出校正曲線 <span class="eq">S = mC + S<sub>bl</sub></span> 再代入樣品訊號求濃度，但無法修正基質效應；標準添加法則是將已知標準液直接添加（spiking）進樣品中量測，使標準品與待測物處於相同基質以降低基質效應，由 <span class="eq">S = mV<sub>s</sub> + b</span> 推出 <span class="eq">C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>) = −(V<sub>s</sub>)<sub>0</sub>C<sub>s</sub>/V<sub>x</sub></span>。</b></p>
@@ -1274,13 +1306,14 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <div class="qtag">例題（板書 18）<span class="lv">★★ 晶面間距與繞射角</span></div>
   <p class="qen">Q: For BCC iron, compute (a) the interplanar spacing, (b) the diffraction angle for the (220) set of planes. (lattice spacing for iron = 0.2866 nm, wavelength for X-ray = 0.1790 nm, n = 1)<span class="src">老師在題目旁標註：(a) d<sub>hkl</sub> = ?　(b) 2θ ?</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">體心立方（BCC）的鐵，對 (220) 晶面計算：(a) 晶面間距；(b) 繞射角。（鐵的晶格常數 0.2866 nm，X 光波長 0.1790 nm，n = 1）</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① 立方晶：d = a/√(h² + k² + l²) = 0.2866/√(2² + 2² + 0²) = 0.2866/√8 = <b>0.1013 nm</b></p><p>② Bragg 定律 nλ = 2d sinθ，所以 sinθ = 0.1790/(2 × 0.10133) = 0.8833</p><p>③ θ = 62.04°，繞射角 <b>2θ = 124.1°</b></p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：(a) d₂₂₀ = 0.1013 nm　(b) 2θ = 124.1°</b></p>
     <p>① cubic → d = a/√(h²+k²+l²) = 0.2866/√(2²+2²+0²) = 0.2866/√8 = <b>0.1013 nm</b></p>
     <p>② Bragg：nλ = 2d sinθ → sinθ = (1)(0.1790)/(2×0.1013284…) ≈ 0.88327</p>
     <p>③ θ ≈ 62.039° → 繞射角 2θ = <b>124.1°</b>（儀器量的是入射光與繞射光的夾角 2θ）</p>
     <p class="eng"><b>English：</b>① For a cubic crystal, d = a/√(h²+k²+l²) = 0.2866/√8 = 0.1013 nm. ② Bragg's law: sinθ = nλ/2d = 0.1790/(2 × 0.1013284…) ≈ 0.88327. ③ θ ≈ 62.039°, so the diffraction angle 2θ = 124.1°.</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>答案：d₂₂₀ = 0.1013 nm，繞射角 2θ = 124.1°。</b>鐵是立方晶，面間距用 <span class="eq">d = a/√(h²+k²+l²)</span>，(220) 的 h²+k²+l² = 8，所以 d = 0.2866/√8 = 0.1013 nm。再代入 Bragg 定律 <span class="eq">nλ = 2d sinθ</span>，n = 1 時 sinθ ≈ 0.88327，θ ≈ 62.039°。題目問的繞射角是 2θ，所以答 124.1°。</p>
@@ -1536,13 +1569,14 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§7 量子性質・吸收與放光<span class="lv">★★ 懂一個觀念</span></div>
   <p class="qen">(a) State the two key rules of the photoelectric effect.<br>(b) Why do atomic absorption spectra show sharp narrow lines while molecular absorption spectra show broad bands?<br>(c) List three excitation methods for emission of radiation and the resulting radiation type.<span class="src">依 12/02 板書 f1–f5 整理的高機率簡答題</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">(a) 寫出光電效應的兩條關鍵規則。<br>(b) 為什麼原子吸收光譜是尖銳窄線，分子吸收光譜卻是寬帶？<br>(c) 列出三種讓物質放光的激發方式，以及各自放出的輻射。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>(a) 光電效應：</b>光子能量 hν 必須大於功函數，電子才會逸出；逸出的電子數與光強度成正比，與頻率無關。</p><p>② <b>(b) 原子與分子：</b>原子只有電子能階，能階差固定，所以是尖銳窄線。分子能量 E = E<sub>電子</sub> + E<sub>振動</sub> + E<sub>轉動</sub>，每個電子能階還帶許多振動與轉動能階，很多條相近的譜線疊在一起，就成為寬帶。</p><p>③ <b>(c) 激發與放光：</b>粒子轟擊 → X 光；加熱 → 紫外光、可見光、紅外光；電磁輻射照射 → 螢光。</p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：(a) 門檻看頻率 hν &gt; work function、數量看光強度；(b) 原子只有電子能階→窄線，分子多了振動與轉動副能階→寬帶；(c) 粒子轟擊→X-ray、加熱→UV/vis/IR、電磁輻射→fluorescence</b></p>
     <p>① <b>(a) Photoelectric effect：</b>(1) <b>hν &gt; work function ⇒ e⁻ emission</b>（光子能量須大於功函數才會打出電子）；(2) <b>no. of electrons ∝ intensity of radiation (independent of frequency)</b>（電子數正比於光強度，與頻率無關）。</p>
     <p>② <b>(b) Atomic vs Molecular：</b>原子只有少數離散電子能階（E₀、E₁、E₂），吸收對應固定 ΔE = hν → <b>尖銳窄線（sharp lines）</b>；分子總能量 <span class="eq">E = E<sub>electron</sub> + E<sub>vibration</sub> + E<sub>rotation</sub></span>，每個電子能階都帶有大量密集的振動／轉動副能階，大量細線疊加成<b>連續寬帶（broad bands）</b>。</p>
     <p>③ <b>(c) Emission excitation methods：</b>particle bombardment → <b>X-ray emission</b>；heat → <b>UV, vis. and IR</b>；electromagnetic radiation → <b>fluorescence</b>。</p>
     <p class="eng"><b>English:</b> (a) Electrons are emitted only when hν &gt; work function, and the number of emitted electrons is proportional to radiation intensity (independent of frequency). (b) Atoms possess only discrete electronic levels, giving sharp absorption lines; molecules have additional vibrational and rotational sublevels (E = E<sub>electron</sub> + E<sub>vibration</sub> + E<sub>rotation</sub>), whose closely spaced transitions overlap into broad bands. (c) Particle bombardment → X-ray emission; heat → UV, visible, and IR emission; electromagnetic radiation → fluorescence.</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>光電效應必須滿足 <span class="eq">hν &gt; work function</span> 才會打出電子，且電子數只與光強度成正比、與頻率無關。原子只有離散電子能階故呈窄線光譜，分子因具有 <span class="eq">E = E<sub>electron</sub> + E<sub>vibration</sub> + E<sub>rotation</sub></span> 許多副能階疊加而呈寬帶。放光的三種激發法分別為粒子轟擊（X-ray）、加熱（UV/vis/IR）與電磁輻射（螢光）。</b></p>
@@ -1889,14 +1923,15 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§8-1 火焰構造與 Mg / Ag / Cr 剖面<span class="lv">★★ 懂一個觀念</span></div>
   <p class="qen">Describe the three zones of a flame in AAS, and explain why the absorbance–height profiles of Mg, Ag, and Cr have completely different shapes.<span class="src">依板書 f7–f8 整理的高機率畫圖／解釋題</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">描述 AAS 火焰的三個區域，並解釋為什麼 Mg、Ag、Cr 的吸光度隨高度變化的曲線形狀完全不同。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>火焰三區（由下往上）：</b>初級燃燒區，很少使用；區間帶（interzonal region），自由原子最多，最常用；次級燃燒區，分子氧化物多。</p><p>② <b>Mg 先升後降：</b>往上走時逐漸變成自由原子，在區間帶最多；再往上被氧化，吸光度下降。</p><p>③ <b>Ag 一路上升：</b>不易氧化，越高處累積的自由原子越多。</p><p>④ <b>Cr 一路下降：</b>很容易氧化成 CrOₓ，自由原子隨高度減少。</p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：① 火焰三區（最常用中層 interzonal region）；② Mg 中間有峰（約 2.5 cm）、Ag 一路上升（不易氧化）、Cr 一路下降（極易氧化成 CrOₓ）</b></p>
     <p>① <b>火焰三區：</b>(1) <b>primary combustion zone（初級燃燒區）</b>：溫度不均，seldom used（少用）；(2) <b>interzonal region（區間帶）</b>：rich in <b>free atoms</b>，<b>most used</b>（最常用）；(3) <b>secondary combustion zone（次級燃燒區）</b>：遇外界空氣，rich in <b>molecular oxides</b>（分子氧化物）。</p>
     <p>② <b>Mg（鐘形峰，約 2.5 cm 最高）：</b>往上升時樣品逐漸霧化成自由原子，在 interzonal region 達到 <b>free Mg atom is rich</b>；再往上進次級燃燒區被空氣氧化，自由原子減少→吸光度下降。</p>
     <p>③ <b>Ag（紅虛線，一路上升）：</b>Ag <b>is not readily oxidized</b>（不易氧化），越往上霧化越完全、自由原子累積越多→吸光度持續上升。</p>
     <p>④ <b>Cr（綠虛線，一路下降）：</b>Cr <b>is easy to oxidize (CrOₓ produce)</b>（極易形成穩定氧化物 CrOₓ），一離開底部就立刻氧化→自由原子隨高度一路下降。</p>
     <p class="eng"><b>English:</b> ① A flame has three zones: the primary combustion zone (seldom used), the interzonal region (rich in free atoms, most used), and the secondary combustion zone (rich in molecular oxides). ② Mg peaks in the interzonal region (~2.5 cm) where free Mg atoms are richest, then drops as oxides form higher up. ③ Ag increases continuously with height because it is not readily oxidized. ④ Cr decreases continuously with height because it is easily oxidized to form stable oxides (CrOₓ).</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>火焰分三區：底層初級燃燒區少用、中層區間帶（interzonal region）富含自由原子最常用、外層次級燃燒區富含分子氧化物。</b>因此隨高度增加：<b>Mg</b> 在中層區間帶自由原子最多形成峰，再往上被氧化而下降；<b>Ag</b> 不易氧化所以一路上升；<b>Cr</b> 極易氧化成 CrOₓ 所以一路下降。</p>
@@ -1916,14 +1951,15 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§8-2～8-4 四種 AAS 霧化技術比較<span class="lv">★★ 懂一個觀念</span></div>
   <p class="qen">Compare the four sample atomization techniques in AAS: (1) flame, (2) electrothermal (graphite furnace), (3) hydride, and (4) cold-vapor atomization.<span class="src">依板書 f9–f12 整理的高機率比較題</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">比較 AAS 的四種樣品原子化技術：(1) 火焰、(2) 電熱（石墨爐）、(3) 氫化物、(4) 冷蒸氣。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>火焰：</b>再現性好；但樣品利用率低，原子停留只有約 10⁻⁴ 秒，靈敏度差。</p><p>② <b>電熱（石墨爐）：</b>液體、漿液、固體都可測；停留約 1 秒，靈敏度高，偵測極限 10⁻¹⁰–10⁻¹³ g；缺點是分析速度慢。</p><p>③ <b>氫化物：</b>樣品加 NaBH₄ 產生揮發性氫化物，由惰性氣體帶入加熱管，受熱分解成自由原子。</p><p>④ <b>冷蒸氣：</b>只用於汞。有機汞先用 HNO₃ 氧化成 Hg²⁺，再用 SnCl₂ 還原成 Hg⁰；汞在室溫就會揮發，不必加熱。</p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：火焰最穩但靈敏度差（10⁻⁴ s）；電熱最靈敏（1 s, 10⁻¹⁰–10⁻¹³ g）但速度慢；氫化物用 NaBH₄；冷蒸氣專測 Hg 免加熱</b></p>
     <p>① <b>Flame atomization（火焰）：</b>優點＝<b>reproducible behavior</b>（再現性佳）；缺點＝大液滴流掉導致 <b>sample efficiency poor</b>、停留時間僅 <b>10⁻⁴ s</b> 故 <b>sensitivity poor</b>（靠拉長燃燒頭光徑 b 依 A = εbc 增敏）。</p>
     <p>② <b>Electrothermal atomization（電熱／石墨爐）：</b>可測 <b>liquid, slurry, solid</b>；停留時間約 <b>1 s（high sensitivity）</b>，偵測極限 <b>10⁻¹⁰–10⁻¹³ g</b>；缺點（板書紅圈）＝<b>sample throughput = slow</b>。</p>
     <p>③ <b>Hydride atomization（氫化物）：</b>樣品＋<b>NaBH₄</b> 產生揮發性氫化物，由惰性氣體帶入燃燒頭加熱分解成自由原子。</p>
     <p>④ <b>Cold-vapor atomization（冷蒸氣）：</b><b>only for Hg</b>；<span class="eq">organic Hg —(HNO₃)→ Hg²⁺ —(SnCl₂)→ Hg⁰</span>，室溫即可氣化吹入吸收管，免加熱。</p>
     <p class="eng"><b>English:</b> ① Flame atomization offers reproducible behavior but poor sample efficiency and poor sensitivity (~10⁻⁴ s residence time). ② Electrothermal atomization handles liquids, slurries, and solids with high sensitivity (~1 s, DL 10⁻¹⁰–10⁻¹³ g), but has slow sample throughput. ③ Hydride atomization reacts the sample with NaBH₄ to form volatile hydrides that are thermally decomposed in a heated tube. ④ Cold-vapor atomization is used only for Hg: HNO₃ oxidizes organic Hg to Hg²⁺ and SnCl₂ reduces it to volatile Hg⁰ at room temperature.</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>火焰法再現性好但樣品效率與靈敏度差（原子停留 10⁻⁴ s）；電熱石墨爐可測液／漿／固體且靈敏度極高（停留 1 s、偵測極限 10⁻¹⁰–10⁻¹³ g），但缺點是分析通量慢；氫化物法用 NaBH₄ 產生氣態氫化物再加熱分解；冷蒸氣法專用於汞（Hg），依序以 HNO₃ 與 SnCl₂ 轉成室溫氣態 Hg⁰ 直接測吸光。</b></p>
@@ -2065,13 +2101,14 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§9 AAS 光源與單／雙光束儀器<span class="lv">★★ 懂一個觀念</span></div>
   <p class="qen">List the two radiation sources used in AAS, and compare single-beam vs double-beam AA instruments. What is the function of synchronizing the chopper with the lock-in amplifier?<span class="src">依板書 f13–f15 整理的高機率構造／原理題</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">列出 AAS 使用的兩種光源，並比較單光束與雙光束儀器。切光器（chopper）和鎖相放大器（lock-in amplifier）同步的作用是什麼？</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>光源：</b>中空陰極燈（HCL）與無極放電燈（EDL），都發出很窄的譜線。</p><p>② <b>單光束：</b>燈 → 原子化器 → 單光器 → 快門 → 光電倍增管（PMT）→ 讀出。構造簡單，但 I₀ 和 I 要分開量，容易受燈源漂移影響。</p><p>③ <b>雙光束：</b>旋轉切光器讓光輪流走參考光路（不經火焰）和樣品光路（經過火焰），再合併進入同一個單光器與 PMT。比較兩路光可以抵銷燈源漂移。</p><p>④ <b>同步的作用：</b>鎖相放大器只放大和切光器同頻率的訊號，所以能濾掉火焰本身持續發出的背景光。</p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：① 光源＝HCL 與 EDL；② 單光束（lamp → atomizer → monochromator → shutter → PMT → readout）；③ 雙光束加 chopper 與 lock-in amplifier 同步→消除燈源漂移與火焰自身發光背景</b></p>
     <p>① <b>Radiation sources：</b><b>hollow cathode lamp (HCL)</b> 與 <b>electrodeless discharge lamp (EDL)</b>（發出極窄線光譜以配合原子吸收窄線）。</p>
     <p>② <b>Single-beam：</b><span class="eq">lamp →(I₀)→ atomizer →(I)→ monochromator (grating) → shutter → PMT → readout</span>（構造簡單，但須分開量 I₀ 與 I，易受燈源漂移影響）。</p>
     <p>③ <b>Double-beam 與同步鎖相：</b>燈光經旋轉扇形鏡 <b>chopper</b> 交替分成「繞過火焰的參考光」與「穿過火焰的樣品光」，合光後進 monochromator 與 PMT，再送到與 chopper <b>synchronized（同步）</b>的 <b>lock-in amplifier</b>。功用：(1) 即時取樣品光／參考光比值，<b>消除燈源強度漂移</b>；(2) 只放大跟 chopper 同頻率的 AC 調變訊號，<b>濾除火焰本身的連續發光背景（DC）</b>。</p>
     <p class="eng"><b>English:</b> ① AAS uses line sources: hollow cathode lamps (HCL) and electrodeless discharge lamps (EDL). ② A single-beam instrument follows lamp → atomizer → monochromator → shutter → PMT → readout. ③ In a double-beam instrument, a rotating chopper alternates the beam between a reference path and the sample flame, and is synchronized with a lock-in amplifier to compensate for lamp intensity drift and reject continuous background emission from the flame.</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>AAS 使用中空陰極燈（HCL）或無極放電燈（EDL）作為窄線光源。單光束構造簡單但須先後量空白與樣品；雙光束利用旋轉切光器（chopper）交替分出參考光與樣品光，並與鎖相放大器（lock-in amplifier）同步，可同時補償燈源飄移並濾除火焰本身的連續發光背景。</b></p>
@@ -2155,13 +2192,14 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <div class="qtag">例題（12/16 板書）<span class="lv">★ 記結論</span></div>
   <p class="qen">ex 1: ³⁵₁₇Cl = 2.91407 times ¹²₆C ⇒ mass in Da?<br>ex 2: Compute the exact molecular mass (Da) of ¹²CH₄ and ¹³CH₄ (given ¹²C = 12.000 Da, ¹³C = 13.00335 Da, ¹H = 1.007825 Da).<span class="src">老師用來示範「精確單同位素質量（exact mass）」怎麼算</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">例 1：³⁵Cl 的質量是 ¹²C 的 2.91407 倍，它是多少 Da？<br>例 2：計算 ¹²CH₄ 與 ¹³CH₄ 的精確分子質量（Da）。已知 ¹²C = 12.000、¹³C = 13.00335、¹H = 1.007825 Da。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① ³⁵Cl = 2.91407 × 12.000 = <b>34.969 Da</b></p><p>② ¹²CH₄ = 12.000 + 4 × 1.007825 = <b>16.031 Da</b>（板書寫 16.035 是筆誤）</p><p>③ ¹³CH₄ = 13.00335 + 4 × 1.007825 = <b>17.035 Da</b></p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：³⁵Cl = 34.9688 Da；¹²CH₄ = 16.031 Da（板書誤寫 16.035 Da）；¹³CH₄ = 17.035 Da</b></p>
     <p>① ³⁵₁₇Cl = 2.91407 × 12.000 Da = <b>34.9688 Da (g/mole)</b></p>
     <p>② ¹²CH₄ = 12.000 × 1 + 1.007825 × 4 = 12.000 + 4.0313 = <b>16.031 Da</b>（板書寫成 16.035 Da 為筆誤）</p>
     <p>③ ¹³CH₄ = 13.00335 × 1 + 1.007825 × 4 = 13.00335 + 4.0313 = <b>17.035 Da</b></p>
     <p class="eng"><b>English:</b> ① Mass of ³⁵Cl = 2.91407 × 12.000 Da = 34.9688 Da. ② Mass of ¹²CH₄ = 12.000 + 4(1.007825) = 16.031 Da. ③ Mass of ¹³CH₄ = 13.00335 + 4(1.007825) = 17.035 Da.</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>答案：³⁵Cl = 34.9688 Da，¹²CH₄ = 16.031 Da，¹³CH₄ = 17.035 Da。</b>質譜量的是單一特定同位素的精確質量，而不是週期表上的平均原子量。以 <span class="eq">¹²C = 12.000 Da</span> 為基準直接相乘或把各同位素質量相加即可；注意 4 顆 ¹H 是 4.0313 Da，所以 ¹²CH₄ 精確值為 16.0313 ≈ 16.031 Da。</p>
@@ -2260,14 +2298,15 @@ m = slope（斜率）；S<sub>bl</sub> = 空白（blank）的訊號，是直線�
   <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§10 AMS 優缺點、步驟與 ICP-MS 構造<span class="lv">★★ 懂一個觀念</span></div>
   <p class="qen">(a) Compare atomic mass spectrometry (AMS) with atomic optical methods (advantages and disadvantages).<br>(b) List the four general steps of AMS and the main structural components of ICP-MS.<span class="src">依 12/16 板書 IMG_6473–6484 整理的高機率簡答／構造題</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">(a) 比較原子質譜（AMS）與原子光譜法的優缺點。<br>(b) 列出 AMS 的四個步驟，以及 ICP-MS 的主要構造。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>(a) 優點：</b>偵測極限比原子光譜低三個數量級（ppm → ppb）；圖譜簡單、容易判讀；可以測同位素比。</p><p>② <b>(a) 缺點：</b>儀器貴 2–3 倍；儀器漂移大；雖然沒有光譜干擾，但有化學干擾。</p><p>③ <b>(b) 四個步驟：</b>原子化 → 離子化（在 ICP 中）→ 依 m/z 分離（質量分析器）→ 計數離子或量電流（轉換器）。</p><p>④ <b>(b) ICP-MS 構造：</b>氬氣與樣品 → RF 電漿火炬 → 取樣錐（進入真空）→ 離子透鏡 → 四極柱 → 電子倍增管。</p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：(a) 優點＝偵測極限低 3 個數量級、譜線簡單、可測同位素比；缺點＝貴 2–3 倍、飄移高、有化學干擾；(b) 四步驟＋ICP-MS 六組件</b></p>
     <p>① <b>(a) Advantages（AMS 優點）：</b>(1) <b>Detection limit: 3 orders lower (ppm → ppb)</b>；(2) <b>Spectra: simple and easy to interpret</b>；(3) <b>Atomic isotopic ratio: measurable</b>。</p>
     <p>② <b>(a) Disadvantages（AMS 缺點）：</b>(1) <b>Instrumental cost: 2–3 times higher</b>；(2) <b>Instrumental drift: high</b>；(3) <b>Interference: no spectral interference, but chemical interference exists</b>（照板書原句）。</p>
     <p>③ <b>(b) Four steps of AMS：</b><b>atomization → ionization</b>（in ICP atomizer）→ <b>separating ions by m/z</b>（in mass analyzer）→ <b>counting ion number or current at each m/z</b>（in transducer）。</p>
     <p>④ <b>(b) ICP-MS structure：</b>Ar + sample → <b>RF torch (ICP)</b> → <b>sample cone</b>（進真空腔 vacuum）→ <b>ion lenses</b> → <b>quadrupole</b> → <b>electron multiplier</b>。</p>
     <p class="eng"><b>English:</b> (a) Compared with atomic optical methods, AMS has 3-orders-lower detection limits (ppm to ppb), simple easy-to-interpret spectra, and measurable isotopic ratios; its disadvantages are 2–3× higher cost, high instrumental drift, and chemical interference (with minimal spectral interference). (b) The four steps are atomization, ionization (in ICP), separation by m/z (mass analyzer), and ion/current counting (transducer). An ICP-MS comprises an Ar ICP torch with RF coils, a sample cone into vacuum, ion lenses, a quadrupole mass analyzer, and an electron multiplier.</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>AMS 相比原子光譜有三大優點：偵測極限低 3 個數量級（ppm → ppb）、圖譜簡單易讀、能量測同位素比；三大缺點是價格貴 2–3 倍、儀器飄移高、仍有化學干擾。操作流程依序為霧化→離子化（ICP）→依 m/z 分離（質量分析器）→計數離子或電流（轉換器），ICP-MS 構造由左到右為 RF 電漿火炬→取樣錐（抽真空）→離子透鏡→四極柱→電子倍增管。</b></p>
@@ -2299,13 +2338,14 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <div class="qtag">例題（12/16 板書）<span class="lv">★ 記結論</span></div>
   <p class="qen">Ex: R = 1000 ⇒ R = 100 / (100.1 − 100.0) = 10³<br>（紅字追問）若要分辨 100.01 與 100.0，需要多少解析度 R？<span class="src">老師用這組數字示範 Δm 縮小 10 倍時，所需解析度 R 放大 10 倍</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">例：要分開質量 100.1 與 100.0，需要的解析度是 R = 100/(100.1 − 100.0) = 10³。若要分開 100.01 與 100.0，需要多大的 R？</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① 公式：R = m/Δm</p><p>② Δm = 100.01 − 100.0 = 0.01，所以 R = 100/0.01 = <b>10⁴</b></p><p>③ 質量差縮小 10 倍，需要的解析度就要大 10 倍（10³ → 10⁴）。</p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：(1) R = 10³（1000）　(2) R = 10⁴（10000）</b></p>
     <p>① 公式：<span class="eq">R = m / Δm</span></p>
     <p>② 分辨 100.1 與 100.0：Δm = 0.1 → R = 100 / (100.1 − 100.0) = <b>10³</b></p>
     <p>③ 分辨 100.01 與 100.0：Δm = 0.01 → R = 100 / (100.01 − 100.0) = <b>10⁴</b></p>
     <p class="eng"><b>English:</b> Using R = m / Δm, separating m = 100.1 and 100.0 requires R = 100 / 0.1 = 10³, whereas separating 100.01 and 100.0 requires R = 100 / 0.01 = 10⁴.</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>答案：分辨 100.1 與 100.0 需 R = 10³；分辨 100.01 與 100.0 需 R = 10⁴。</b>離子解析度定義為 <span class="eq">R = m / Δm</span>，Δm 是兩個剛剛好分得開的峰的質量差。兩個峰越接近（Δm 越小），儀器需要的解析度 R 就越大。</p>
@@ -2551,14 +2591,15 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§11-3～11-4 TOF 與磁扇公式推導<span class="lv">★★★ 需推導</span></div>
   <p class="qen">(a) Derive the transit time equation for a time-of-flight (TOF) mass analyzer. Which ions reach the detector first?<br>(b) Derive the m/z equation for a magnetic-sector mass analyzer and explain how different m/z ions are scanned.<span class="src">12/16 板書紅字推導重點（並與儀分 Ch7 q15、q17 完全相通）</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">(a) 推導飛行時間（TOF）質量分析器的飛行時間公式。哪種離子先到偵測器？<br>(b) 推導磁扇質量分析器的 m/z 公式，並說明如何掃描不同 m/z 的離子。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>共同起點：</b>離子被電壓 V 加速，動能 zV = ½mv²，所以 v = √(2zV/m)。</p><p>② <b>(a) TOF：</b>離子飛過長度 L 的漂移管，t = L/v = L/√(2V/(m/z)) = <b>L√[(m/z)/(2V)]</b>。m/z 越小越快，先到偵測器。</p><p>③ <b>(b) 磁扇：</b>磁力提供向心力，mv²/r = Hzv，所以 v = Hzr/m。</p><p>④ 代回 ½mv² = zV 消去 v，得 <b>m/z = H²r²/(2V)</b>。半徑 r 固定，掃描磁場 H 或電壓 V，不同 m/z 的離子就會依序到達偵測器。</p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：(a) TOF：<span class="eq">t = L / √(2V/(m/z)) = L√((m/z)/2V)</span>，m/z 越小越先到；(b) 磁扇：<span class="eq">m/z = H²r²/(2V)</span>，固定 r 掃描磁場 H 或電壓 V</b></p>
     <p>① <b>共同起點（電場加速）：</b>所有離子經加速電壓 V 獲得動能 <span class="eq">K.E. = z·V = ½mv²</span> ⇒ <span class="eq">v = √(2zV/m)</span>。</p>
     <p>② <b>(a) TOF 飛行時間：</b>離子飛過長度 L 的無電場漂移管（drift tube）：<span class="eq">t = L / v = L / √(2zV/m) = L / √(2V / (m/z))</span>。因 t ∝ √(m/z)，<b>m/z 越小（越輕或帶電越多）速度越快，先抵達偵測器</b>。</p>
     <p>③ <b>(b) Magnetic-sector 力平衡：</b>進入磁場 H 後，離心力 = 磁場向心力：<span class="eq">mv²/r = Hzv</span> ⇒ <span class="eq">v = Hzr/m</span>。</p>
     <p>④ <b>消去 v 得磁扇式：</b>將 v 代入 ½mv² = zV ⇒ ½m(H²z²r²/m²) = zV ⇒ <span class="eq">r = (1/H)√(2Vm/z)</span> ⇒ <b><span class="eq">m/z = H²r² / (2V)</span></b>。因為管路半徑 r 固定，掃描磁場 H（或加速電壓 V）即可讓不同 m/z 依序通過狹縫打到 EMT。</p>
     <p class="eng"><b>English:</b> ① Ions accelerated through voltage V gain kinetic energy K.E. = zV = ½mv², giving v = √(2zV/m). ② (a) In TOF, the transit time through a field-free drift tube of length L is t = L/v = L/√(2V/(m/z)); ions with smaller m/z travel faster and arrive first. ③ (b) In a magnetic-sector analyzer, balancing centrifugal and magnetic forces gives mv²/r = Hzv, so v = Hzr/m. Substituting into ½mv² = zV yields r = (1/H)√(2Vm/z) and m/z = H²r²/(2V). At fixed radius r, scanning H or V brings different m/z ions to the EMT detector.</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>兩種分析器都從離子加速動能 <span class="eq">½mv² = zV</span> 出發，得 <span class="eq">v = √(2zV/m)</span>。TOF 直接代進 <span class="eq">t = L/v</span> 推出 <span class="eq">t = L/√(2V/(m/z))</span>，m/z 越小飛越快先抵達；磁扇則再令離心力等於磁場向心力 <span class="eq">mv²/r = Hzv</span>，消去 v 後推出 <span class="eq">m/z = H²r²/(2V)</span>，固定半徑 r 掃描磁場 H 或電壓 V 即可分離各離子。</b></p>
@@ -2579,13 +2620,14 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <div class="qtag"><span class="sbadge">板書高機率模擬題</span>§11-5 四種元素分析法總比較<span class="lv">★ 記結論</span></div>
   <p class="qen">Compare the four elemental analysis methods—① Flame AAS, ② graphite AAS, ③ ICP-AES, and ④ ICP-MS—in terms of (a) main interference, (b) instrumental cost, and (c) analysis speed.<span class="src">12/16 壓軸總結板書 IMG_6493，極適合考排序／簡答題</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">比較四種元素分析法：① 火焰 AAS、② 石墨爐 AAS、③ ICP-AES、④ ICP-MS，比較 (a) 主要干擾、(b) 儀器成本、(c) 分析速度。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>(a) 主要干擾：</b>火焰 AAS 與石墨爐 AAS 是化學干擾；ICP-AES 是光譜干擾，因為電漿激發出很多譜線，容易重疊；ICP-MS 以化學（基質）干擾為主。</p><p>② <b>(b) 成本：</b>ICP-MS > ICP-AES > 石墨爐 AAS > 火焰 AAS（④ > ③ > ② > ①）。</p><p>③ <b>(c) 速度：</b>ICP-MS = ICP-AES > 火焰 AAS > 石墨爐 AAS（④ = ③ > ① > ②）。石墨爐要逐步升溫，所以最慢。</p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：(a) 干擾：chemical → ①, ②；spectral → ③ (AES)　(b) 成本：④ &gt; ③ &gt; ② &gt; ①　(c) 速度：④ = ③ &gt; ① &gt; ②</b></p>
     <p>① <b>(a) Main interference（主要干擾）：</b><b>chemical interference → ① Flame AAS, ② graphite AAS</b>（火焰／石墨爐溫度較低，樣品基質易形成難解離化合物）；<b>spectral interference → ③ ICP-AES</b>（電漿高溫激發出極多發射譜線容易重疊）。</p>
     <p>② <b>(b) Instrumental cost（成本高低）：</b><b>④ ICP-MS &gt; ③ ICP-AES &gt; ② graphite AAS &gt; ① Flame AAS</b>（質譜系統＋高真空最貴，火焰 AAS 最便宜）。</p>
     <p>③ <b>(c) Analysis speed（分析速度）：</b><b>④ ICP-MS = ③ ICP-AES &gt; ① Flame AAS &gt; ② graphite AAS</b>（ICP 可同時測多元素最快；石墨爐每次要經歷乾燥→灰化→原子化→冷卻，速度最慢）。</p>
     <p class="eng"><b>English:</b> ① Interference: chemical interference dominates in ① Flame AAS and ② graphite AAS, whereas spectral interference dominates in ③ ICP-AES. ② Cost: ④ ICP-MS &gt; ③ ICP-AES &gt; ② graphite AAS &gt; ① Flame AAS. ③ Speed: ④ ICP-MS = ③ ICP-AES &gt; ① Flame AAS &gt; ② graphite AAS (graphite AAS is slowest due to its stepwise heating program).</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>四種元素分析法排序必背：干擾方面，① Flame AAS 與 ② graphite AAS 以化學干擾（chemical）為主，③ ICP-AES 以光譜干擾（spectral）為主；成本由高到低為 <span class="eq">④ &gt; ③ &gt; ② &gt; ①</span>；分析速度由快到慢為 <span class="eq">④ = ③ &gt; ① &gt; ②</span>（石墨爐最慢）。</b></p>
@@ -2655,12 +2697,13 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (7) · 111-1 期末 (7)<span class="lv">★ 記結論</span></div>
   <p class="qen">What are controlled drug delivery systems? Why is it so important?<span class="src">兩份期末考都考（課本 Ch12 Problem 1 原題）</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">什麼是控制式藥物傳遞系統？為什麼它這麼重要？</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>定義：</b>以恆定速率釋放藥物，讓血漿中的藥物濃度長時間維持在治療窗內，也就是高於最低有效濃度、低於毒性濃度。</p><p>② <b>為什麼重要：</b>傳統單次給藥有效時間短，加大劑量又可能中毒；多次給藥時濃度忽高忽低，病人也容易忘記吃藥。控制釋放能維持藥效、減少副作用與給藥次數。</p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：① 定義：長時間把血中藥物濃度平穩維持在「治療窗」內（零級恆定釋放）　② 重要性：克服單劑量與定期多劑量給藥的缺點</b></p>
     <p>① <b>What：</b>Drug level in blood plasma is maintained within the <b>therapeutic window</b> (above minimum effective level and below toxic level) for a long period of time, delivering drugs at a <b>constant rate (zero-order release</b>, where absorption rate = elimination rate).</p>
     <p>② <b>Why important：</b>解決傳統單劑量給藥（有效時間過短，加大劑量又會進毒性區）與定期多劑量給藥（血漿濃度峰谷震盪大 high peak-to-valley ratio、病患服藥順從性差 poor patient compliance）的問題。</p>
     <p class="eng"><b>English:</b> ① Controlled drug delivery systems maintain the drug concentration in blood plasma within the therapeutic window (between the minimum effective level and the toxic level) for an extended period by delivering drugs at a constant rate (zero-order release). ② They are important because conventional single-dose delivery has a short therapeutic window (or risks toxicity at high doses), while regular multiple dosing causes large peak-to-valley fluctuations and poor patient compliance.</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>控制藥物傳輸系統（controlled drug delivery systems）能以恆定速率（零級釋放）釋藥，使血漿中的藥物濃度長時間維持在治療窗（therapeutic window）內。</b>它之所以重要，是因為傳統單劑量給藥容易掉出有效濃度或過量中毒，而定期多次給藥會造成血中濃度劇烈震盪且病患容易忘記服藥（順從性差）。</p>
@@ -2687,14 +2730,15 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <div class="qtag"><span class="pbadge">歷屆期末考古題</span>111-1 期末 (10)<span class="lv">★ 記結論</span></div>
   <p class="qen">Please describe the schematics of drug release profiles in Figure 1.<span class="src">考卷直接印課本 Figure 12.1 的 (a)(b)(c)(d) 四張圖要你命名與說明</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">請描述圖 1 中的藥物釋放曲線示意圖。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>(a) 傳統單次給藥：</b>濃度快速升高，可能超過毒性濃度，之後很快下降，有效時間短。</p><p>② <b>(b) 傳統定期多次給藥：</b>濃度忽高忽低成鋸齒狀，會超過毒性濃度，也會掉到最低有效濃度以下。</p><p>③ <b>(c) 控制釋放：</b>以恆定速率釋放，濃度平穩維持在毒性濃度與最低有效濃度之間。</p><p>④ <b>(d) 持續釋放：</b>有效時間比單次給藥長，但最後濃度仍會慢慢降到有效濃度以下。</p></div></div><div class="pfig"><svg viewBox="0 0 650 290" role="img" aria-label="考卷圖 1：四種藥物釋放曲線"><g transform="translate(10,4)"><text x="8" y="12">(a)</text><path class="s-ink" d="M36 116V20M36 116H278"/><path class="s-mut dash" d="M36 46H268M36 86H268"/><text x="272" y="49" class="sm m">Toxic</text><text x="272" y="89" class="sm m">Min. eff.</text><path class="s-blue" d="M36 116C52 38 72 22 92 26C116 32 138 76 168 116"/><text x="156" y="132" text-anchor="middle" class="sm">Conventional single dose</text></g><g transform="translate(316,4)"><text x="8" y="12">(b)</text><path class="s-ink" d="M36 116V20M36 116H278"/><path class="s-mut dash" d="M36 46H268M36 86H268"/><text x="272" y="49" class="sm m">Toxic</text><text x="272" y="89" class="sm m">Min. eff.</text><path class="s-blue" d="M36 116C48 48 64 42 74 52C86 64 96 92 106 96C116 54 128 36 140 44C152 54 162 84 172 90C182 42 194 26 206 36C218 48 232 88 248 116"/><text x="156" y="132" text-anchor="middle" class="sm">Conventional multiple doses</text></g><g transform="translate(10,150)"><text x="8" y="12">(c)</text><path class="s-ink" d="M36 116V20M36 116H278"/><path class="s-mut dash" d="M36 46H268M36 86H268"/><text x="272" y="49" class="sm m">Toxic</text><text x="272" y="89" class="sm m">Min. eff.</text><path class="s-blue" d="M36 116C48 76 62 66 84 66H258"/><text x="156" y="132" text-anchor="middle" class="sm">Controlled release</text></g><g transform="translate(316,150)"><text x="8" y="12">(d)</text><path class="s-ink" d="M36 116V20M36 116H278"/><path class="s-mut dash" d="M36 46H268M36 86H268"/><text x="272" y="49" class="sm m">Toxic</text><text x="272" y="89" class="sm m">Min. eff.</text><path class="s-blue" d="M36 116C50 74 68 62 96 62C136 62 152 64 176 74C200 84 226 102 252 116"/><text x="156" y="132" text-anchor="middle" class="sm">Sustained release</text></g></svg></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：對應上方 Figure 12.1 的四條曲線 (a)–(d)</b></p>
     <p>① <b>(a) Conventionally administered single dose（常規單劑量給藥）：</b>血中濃度快速衝高（常超過 toxic level）後呈指數下降，有效時間短。</p>
     <p>② <b>(b) Conventionally administered multiple doses at regular intervals（定期多劑量給藥）：</b>每次服藥都形成鋸齒波，峰谷震盪大（high peak-to-valley ratio），病患順從性差。</p>
     <p>③ <b>(c) Controlled release（控制釋放）：</b>零級恆定釋放，血中濃度長時間平穩維持在治療窗內。</p>
     <p>④ <b>(d) Sustained release（持續／緩釋釋放）：</b>延緩釋藥以拉長停留在治療窗內的時間，但濃度仍會隨時間緩慢下降。</p>
     <p class="eng"><b>English:</b> (a) Conventional single dose: rapid rise (risking toxicity) followed by exponential decay. (b) Conventional multiple doses at regular intervals: fluctuating plasma levels with high peak-to-valley ratios. (c) Controlled release: constant (zero-order) drug level maintained within the therapeutic window. (d) Sustained release: prolonged release that stays in the therapeutic window longer before declining gradually.</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>四張圖依序是 (a) 常規單劑量給藥、(b) 定期多劑量給藥、(c) 控制釋放、(d) 持續釋放。</b>(a) 單峰速降易過毒或無效，(b) 多次給藥呈鋸齒震盪，(c) 呈水平線最理想，(d) 延長有效區間但尾端緩慢下降。</p>
@@ -2764,13 +2808,14 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (8) · 111-1 期末 (8)<span class="lv">★★ 懂一個觀念</span></div>
   <p class="qen">What is the role of poly(N-isopropyl acrylamide) (PNIPAM) in controlled drug delivery system?<span class="src">兩份期末考都考（課本 Ch12 Problem 7 原題）</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">聚（N-異丙基丙烯醯胺）（PNIPAM）在控制式藥物傳遞系統中扮演什麼角色？</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>角色：</b>PNIPAM 是溫度敏感型高分子，下臨界溶解溫度（LCST）約 32 °C，用溫度控制藥物釋放。</p><p>② <b>低於 32 °C：</b>與水形成氫鍵，親水、吸水膨潤，可以載入藥物。</p><p>③ <b>高於 32 °C：</b>疏水作用變強，脫水收縮成緻密球狀，把藥物釋放出來。體溫 37 °C 高於 LCST，所以進入體內會收縮。</p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：PNIPAM 是最常用的溫度敏感型高分子（temperature-sensitive polymer），LCST = 32 °C，靠溫度切換膨潤／收縮來載藥與釋藥</b></p>
     <p>① <b>角色：</b>Commonly used <b>temperature-sensitive (temperature-responsive) polymer</b> with <b>LCST = 32 °C</b>.</p>
     <p>② <b>低於 LCST（&lt; 32 °C）：</b>親水基與水形成氫鍵 → 可溶、膨潤水合（swollen hydrated, random coil）→ <b>載入藥物（drug loaded）</b>。</p>
     <p>③ <b>高於 LCST（&gt; 32 °C）：</b>分子間疏水作用主導 → 不溶、脫水塌縮成密實球體（shrunken dehydrated dense globule）→ <b>釋出藥物（drug delivered）</b>。</p>
     <p class="eng"><b>English:</b> ① PNIPAM is a widely used temperature-sensitive polymer with a lower critical solution temperature (LCST) of 32 °C. ② Below 32 °C, hydrophilic interactions with water keep it soluble in a swollen hydrated random-coil state for drug loading. ③ Above 32 °C, hydrophobic interactions dominate, causing dehydration and collapse into a dense globular state that releases the drug.</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>PNIPAM 是控制藥物傳輸中最常用的溫度響應型高分子（temperature-sensitive polymer），其下臨界溶解溫度 <span class="eq">LCST = 32 °C</span>。</b>在低於 32 °C 時它呈水合膨潤線團可裝載藥物；高於 32 °C（例如進入 37 °C 人體或外部加熱）時疏水作用主導，高分子脫水塌縮成球體並將藥物擠出釋放。</p>
@@ -2830,13 +2875,14 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <div class="qtag"><span class="pbadge">歷屆期末考古題</span>111-1 期末 (4)<span class="lv">★★ 懂一個觀念</span></div>
   <p class="qen">What could particulate systems be grouped into three categories? Please describe them.<span class="src">111-1 期末考原題（課本 Ch12 §12.5）</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">微粒系統可以分成哪三類？請分別描述。</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>高分子微粒（microparticles，1–1000 µm）：</b>分兩種。微膠囊是藥物在中心、外面包高分子膜；微球是藥物均勻分散在高分子基質中。兩者都靠擴散釋藥。</p><p>② <b>高分子微胞（micelles，10–100 nm）：</b>由兩親性嵌段共聚物在水中自組裝；疏水核心裝疏水藥物，親水外殼提供保護。</p><p>③ <b>微脂體（liposomes）：</b>磷脂質雙層形成的中空球；水相核心裝親水藥物，脂質雙層裝親脂藥物。</p><p>④ 微胞與微脂體都能利用 EPR 效應累積在腫瘤。</p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：三大類為 ① Polymeric microparticles、② Polymeric micelles、③ Liposomes</b></p>
     <p>① <b>Polymeric microparticles（高分子微粒，1–1000 µm）：</b>含 <b>microcapsules</b>（藥在核心、外包高分子膜，可近零級釋放但膜破易突釋 burst release）與 <b>microspheres</b>（無外膜、藥均勻分散在高分子基質，較便宜且不易突釋）；皆靠擴散釋藥。</p>
     <p>② <b>Polymeric micelles（高分子微胞，10–100 nm）：</b>兩親性嵌段共聚物在高於 CMC 的水溶液中自組裝，<b>疏水核載疏水藥、親水殼保護藥物</b>；可藉 <b>EPR effect</b> 被動靶向腫瘤。</p>
     <p>③ <b>Liposomes（微脂體）：</b>磷脂質（phosphatidylcholine）雙層在水溶液中自組裝成中空球形囊泡（SUV 25–100 nm、LMV ≥ 100 nm）；<b>水相內核包水溶性藥、雙層脂質膜包親脂性藥</b>；接 PEG 成 stealth liposomes 延長循環，接配體可主動靶向，也具 EPR 效應。</p>
     <p class="eng"><b>English:</b> Particulate systems are grouped into: ① <b>Polymeric microparticles</b> (1–1000 µm), comprising microcapsules (drug core inside a rate-controlling polymer membrane) and microspheres (drug uniformly dispersed in a polymer matrix), both releasing drugs by diffusion. ② <b>Polymeric micelles</b> (10–100 nm), self-assembled from amphiphilic block copolymers above CMC with a hydrophobic drug-loading core and hydrophilic protective shell; they passively target tumors via the EPR effect. ③ <b>Liposomes</b>, hollow spherical vesicles self-assembled from phospholipid bilayers that encapsulate hydrophilic drugs in the aqueous core and lipophilic drugs in the lipid bilayer; they also exhibit the EPR effect and can be PEGylated (stealth) or ligand-conjugated for targeting.</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>微粒系統分為三類：高分子微粒（polymeric microparticles，1–1000 µm，含微膠囊與微球）、高分子微胞（polymeric micelles，10–100 nm）與微脂體（liposomes）。</b>微粒靠擴散釋藥；微胞由兩親性嵌段共聚物自組裝成疏水核／親水殼，微脂體由磷脂雙層自組裝成水相核／脂質雙層膜，兩者都能藉由腫瘤血管滲漏與淋巴回流差（EPR effect）被動累積在腫瘤。</p>
@@ -2938,13 +2984,14 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
   <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (6) · 111-1 期末 (6)<span class="lv">★ 記結論</span></div>
   <p class="qen">What are the main challenges facing the field of tissue engineering?<span class="src">兩份期末考都考（課本 Ch13 Problem 8 原題）</span></p>
 
-  <div class="ans"><span class="lab">考卷寫法</span>
+  <div class="ins"><p class="qzh">組織工程領域面臨的主要挑戰有哪些？</p><div class="ans"><span class="lab">考卷寫法（中文作答）</span><p>① <b>再生組織的血管化：</b>組織需要血管供應氧氣和養分、帶走廢物，所以要同時長出組織和血管。</p><p>② <b>支架放大：</b>支架做到臨床需要的大小時，養分擴散距離變長，內部細胞拿不到足夠養分。</p><p>③ <b>適時適量供應生長因子：</b>自然癒合由多種訊號依序啟動，支架很難在對的時間放出對的劑量。</p></div></div>
+  <div class="oldwrap"><div class="ans oldans"><span class="lab">中英對照</span>
     <p><b>答：三大科學挑戰（§13.10）</b></p>
     <p>① <b>Vascularization of the regenerated tissue（再生組織的血管化）：</b>多數組織（軟骨除外）需要血管供氧、送養分與排廢物，必須同時再生目標組織與血管網。</p>
     <p>② <b>Scale-up of scaffolds for large defects（放大支架與內部養分擴散）：</b>實驗室支架只有幾毫米，放大到臨床尺寸時因擴散受限（limited diffusion），內部細胞拿不到足夠養分。</p>
     <p>③ <b>Supply of appropriate growth factors（適時適量釋放生長因子）：</b>自然癒合靠多種訊號分子依序啟動（healing cascade），從支架在正確時間、以正確劑量釋放生長因子仍難精準模仿。</p>
     <p class="eng"><b>English:</b> The three main challenges in tissue engineering are: ① <b>Vascularization</b> of the regenerated tissue to supply nutrients and remove waste; ② <b>Scale-up of scaffolds</b> to clinically relevant large defects, where limited diffusion restricts nutrient delivery to interior cells; and ③ <b>Controlled supply of appropriate growth factors</b> at the right time and quantity to mimic the natural healing cascade.</p>
-  </div>
+  </div></div>
 
   <div class="short"><span class="lab">簡答版</span>
     <p class="zhm"><b>組織工程面臨三大主要挑戰：① 再生組織的血管化（vascularization），讓組織能獲得養分與排出廢物；② 支架放大到臨床大缺損尺寸時，因擴散受限導致內部細胞營養不足（scale-up &amp; nutrient diffusion）；③ 難以從支架適時、適量釋放生長因子來模仿人體自然癒合級聯（supply of appropriate growth factors）。</b></p>
@@ -2971,30 +3018,34 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 <!-- FINAL:END -->
 <section class="added" id="sec14">
 <h2 id="s14">14　歷屆期末考卷與同學整理對照<small>2022/1/14（110-1）· 2023/1/10（111-1）</small></h2>
-<div class="tbl"><table class="cmp"><tr><th>題目</th><th>同學的答案</th><th>照課本與滿分卷</th></tr><tr class="c-bad"><td><a href="#pq-ta">鉭的優缺點</a><span class="zh">兩屆</span></td><td>優點對；缺點寫「密度高、成本高」</td><td><b class="mk bad">要改</b>缺點改寫 low yield and tensile strength</td></tr><tr class="c-bad"><td><a href="#pq-part">微粒系統三類</a><span class="zh">2023</span></td><td>微球、微膠囊、脂質體</td><td><b class="mk bad">要改</b>微球與微膠囊同屬第一類 microparticles，漏了 polymeric micelles（微胞）</td></tr><tr class="c-bad"><td><a href="#pq-te-chal">組織工程挑戰</a><span class="zh">兩屆</span></td><td>六個名詞，只有血管新生對上課本</td><td><b class="mk bad">要改</b>補「支架放大後養分擴散不足」「適時適量供應生長因子」</td></tr><tr class="c-part"><td><a href="#pq-nat">天然材料 6 條件</a><span class="zh">兩屆</span></td><td>相容、可降解、無毒、無免疫原性、機械性質、易加工</td><td><b class="mk part">要補</b>補不發炎、細胞貼附與分化、低成本</td></tr><tr class="c-part"><td><a href="#pq-pnipam">PNIPAM 的角色</a><span class="zh">兩屆</span></td><td>溫度敏感，膨潤或收縮控制釋放</td><td><b class="mk part">要補</b>補 LCST 32 °C：低於它膨潤載藥，高於它收縮釋藥</td></tr><tr class="c-part"><td><a href="#pq-cd">控制藥物傳遞</a><span class="zh">兩屆</span></td><td>定義與好處都有</td><td><b class="mk part">要補</b>補 therapeutic window、constant rate 兩個關鍵詞</td></tr><tr class="c-part"><td><a href="#pq-fig1">四種釋放曲線</a><span class="zh">2023</span></td><td>四張圖名稱全對</td><td><b class="mk part">要補</b>每張補一句曲線特徵</td></tr><tr class="c-ok"><td><a href="#pq-cvd">CVD 與 PVD</a><span class="zh">2022</span></td><td>化學反應對物理方式</td><td><b class="mk ok">可以照寫</b>有空再補 line of sight 與溫度</td></tr><tr class="c-ok"><td><a href="#pq-metal">金屬 4 條件</a><span class="zh">兩屆</span></td><td>四項全對</td><td><b class="mk ok">可以照寫</b></td></tr><tr class="c-ok"><td><a href="#pq-plga">PLA 與 PGA</a><span class="zh">兩屆</span></td><td>結構與甲基解釋全對</td><td><b class="mk ok">可以照寫</b></td></tr><tr class="c-ok"><td><a href="#pq-mn">混合後的 Mn</a><span class="zh">2022</span></td><td>3.01×10⁵ g/mol，正確</td><td><b class="mk ok">可以照寫</b></td></tr><tr class="c-bad"><td><a href="#pq-tact">等規／對規／雜規</a><span class="zh">兩屆</span></td><td>沒有寫答案</td><td><b class="mk bad">要改</b>三張小圖加「哪兩種較易結晶」</td></tr><tr class="c-bad"><td><a href="#pq-learn">What did you learn</a><span class="zh">2022</span></td><td>沒有寫答案</td><td><b class="mk bad">要改</b>準備三句英文</td></tr></table></div>
+<div class="tbl"><table class="cmp"><tr><th>題目</th><th>同學的答案</th><th>照課本與滿分卷</th></tr><tr class="c-bad"><td><a href="#pq-ta">鉭的優缺點</a><span class="zh">兩屆</span></td><td>優點對；缺點寫「密度高、成本高」</td><td><b class="mk bad">要改</b>缺點改寫「降伏強度與抗拉強度低」</td></tr><tr class="c-bad"><td><a href="#pq-part">微粒系統三類</a><span class="zh">2023</span></td><td>微球、微膠囊、脂質體</td><td><b class="mk bad">要改</b>微球與微膠囊同屬第一類「高分子微粒」，漏了「高分子微胞」</td></tr><tr class="c-bad"><td><a href="#pq-te-chal">組織工程挑戰</a><span class="zh">兩屆</span></td><td>六個名詞，只有血管新生對上課本</td><td><b class="mk bad">要改</b>補「支架放大後養分擴散不足」「適時適量供應生長因子」</td></tr><tr class="c-part"><td><a href="#pq-nat">天然材料 6 條件</a><span class="zh">兩屆</span></td><td>相容、可降解、無毒、無免疫原性、機械性質、易加工</td><td><b class="mk part">要補</b>補不發炎、細胞貼附與分化、低成本</td></tr><tr class="c-part"><td><a href="#pq-pnipam">PNIPAM 的角色</a><span class="zh">兩屆</span></td><td>溫度敏感，膨潤或收縮控制釋放</td><td><b class="mk part">要補</b>補 LCST 32 °C：低於它膨潤載藥，高於它收縮釋藥</td></tr><tr class="c-part"><td><a href="#pq-cd">控制藥物傳遞</a><span class="zh">兩屆</span></td><td>定義與好處都有</td><td><b class="mk part">要補</b>補「治療窗」「恆定速率」兩個關鍵詞</td></tr><tr class="c-part"><td><a href="#pq-fig1">四種釋放曲線</a><span class="zh">2023</span></td><td>四張圖名稱全對</td><td><b class="mk part">要補</b>每張補一句曲線特徵</td></tr><tr class="c-ok"><td><a href="#pq-cvd">CVD 與 PVD</a><span class="zh">2022</span></td><td>化學反應對物理方式</td><td><b class="mk ok">可以照寫</b>有空再補「PVD 走直線」與「CVD 溫度較高」</td></tr><tr class="c-ok"><td><a href="#pq-metal">金屬 4 條件</a><span class="zh">兩屆</span></td><td>四項全對</td><td><b class="mk ok">可以照寫</b></td></tr><tr class="c-ok"><td><a href="#pq-plga">PLA 與 PGA</a><span class="zh">兩屆</span></td><td>結構與甲基解釋全對</td><td><b class="mk ok">可以照寫</b></td></tr><tr class="c-ok"><td><a href="#pq-mn">混合後的 Mn</a><span class="zh">2022</span></td><td>3.01×10⁵ g/mol，正確</td><td><b class="mk ok">可以照寫</b></td></tr><tr class="c-bad"><td><a href="#pq-tact">等規／對規／雜規</a><span class="zh">兩屆</span></td><td>沒有寫答案</td><td><b class="mk bad">要改</b>三張小圖加「哪兩種較易結晶」</td></tr><tr class="c-bad"><td><a href="#pq-learn">What did you learn</a><span class="zh">2022</span></td><td>沒有寫答案</td><td><b class="mk bad">要改</b>準備三句話</td></tr></table></div>
 <aside class="plain" id="hint-pq-nat"><strong>前三項都是「不要傷身體」</strong><p>無毒、不發炎、不過敏是一組。後三項是「要有用」：夠強、細胞肯貼上去、買得起。</p><dl><div><dt>non-allergenic</dt><dd>不引發過敏</dd></div><div><dt>cell attachment</dt><dd>細胞附著在材料上</dd></div><div><dt>differentiation</dt><dd>細胞變成有特定功能的種類</dd></div></dl></aside>
 <article class="q" id="pq-nat">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (9) · 111-1 期末 (9)</div>
 <p class="qen">List the different criteria that natural materials need to satisfy in order for it to be used in biomedical applications. (6 factors)</p>
-<div class="ans"><span class="lab">考卷寫法</span><p>① <b>Non-toxic</b> 無毒</p><p>② <b>Non-inflammatory</b> 不引發發炎</p><p>③ <b>Non-allergenic</b> 不引發過敏</p><p>④ <b>Satisfactory mechanical properties</b> 機械性質合乎需求</p><p>⑤ <b>Capable of inducing cell attachment and differentiation if needed</b> 需要時能誘導細胞貼附與分化</p><p>⑥ <b>Low cost</b> 成本低</p></div>
+<p class="qzh">列出天然材料要用在生醫領域時，必須滿足的各項條件。（6 項）</p>
+<div class="ans"><span class="lab">考卷寫法</span><p>① <b>無毒</b>（non-toxic）</p><p>② <b>不引發發炎</b>（non-inflammatory）</p><p>③ <b>不引發過敏</b>（non-allergenic）</p><p>④ <b>機械性質合乎需求</b>（satisfactory mechanical properties）</p><p>⑤ <b>需要時能誘導細胞貼附與分化</b>（cell attachment and differentiation）</p><p>⑥ <b>成本低</b>（low cost）</p></div>
 <div class="short"><span class="lab">簡答版</span><p class="zhm">天然材料要無毒、不致炎、不致敏，機械性質足夠，需要時能讓細胞貼附與分化，而且成本低。</p><p class="ens">English: Non-toxic, non-inflammatory, non-allergenic, satisfactory mechanical properties, able to induce cell attachment and differentiation if needed, and low cost.</p></div>
 <p class="note">Agrawal Ch8 開頭 p.198。111-1 有人寫「防止細胞活動、可加工性」等六項，只拿 5/10。</p></article><aside class="plain" id="hint-pq-ta"><strong>表面有氧化層保護，但本身不夠強</strong><p>鉭的表面有穩定氧化層，像自帶一層防護漆，所以耐腐蝕、身體也能接受。缺點是拉一拉比較容易變形或斷掉。</p><dl><div><dt>Ta</dt><dd>鉭</dd></div><div><dt>yield strength</dt><dd>降伏強度，開始永久變形的應力</dd></div><div><dt>tensile strength</dt><dd>抗拉強度，能承受的最大拉應力</dd></div></dl></aside>
 <article class="q" id="pq-ta">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (2) · 111-1 期末 (2)</div>
 <p class="qen">What is the main advantage and disadvantage of tantalum?</p>
-<div class="ans"><span class="lab">考卷寫法</span><p><b>Advantage:</b> excellent corrosion resistance and biocompatibility (stable surface oxide layer).<br>優點：耐腐蝕、生物相容性好。</p><p><b>Disadvantage:</b> low yield and tensile strength.<br>缺點：降伏強度與抗拉強度低。</p></div>
+<p class="qzh">鉭（tantalum）的主要優點和缺點是什麼？</p>
+<div class="ans"><span class="lab">考卷寫法</span><p>① <b>優點：</b>耐腐蝕性與生物相容性好，因為表面有穩定的氧化層。</p><p>② <b>缺點：</b>降伏強度與抗拉強度低（low yield and tensile strength）。</p></div>
 <div class="short"><span class="lab">簡答版</span><p class="zhm">鉭耐腐蝕、生物相容性好，因為表面有穩定氧化層；缺點是降伏強度與抗拉強度低。</p><p class="ens">English: Advantage: corrosion resistance and biocompatibility. Disadvantage: low yield and tensile strength.</p></div>
 <p class="note">Agrawal §5.5 p.128。兩屆拿 10 分的答案，缺點都寫抗拉強度低。</p></article><aside class="plain" id="hint-pq-metal"><strong>放進身體後會遇到什麼？</strong><p>體液會腐蝕它，免疫系統會檢查它，關節會磨它，體重會壓它。四個遭遇對應四個條件。</p><dl><div><dt>corrosion</dt><dd>腐蝕</dd></div><div><dt>wear</dt><dd>磨耗</dd></div></dl></aside>
 <article class="q" id="pq-metal">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (1) · 111-1 期末 (1)</div>
 <p class="qen">What properties are metals used for biomedical applications should exhibit? (4 factors)</p>
-<div class="ans"><span class="lab">考卷寫法</span><p>① <b>High corrosion resistance</b> 高耐腐蝕性</p><p>② <b>Biocompatibility</b> 生物相容性</p><p>③ <b>High wear resistance</b> 高耐磨耗性</p><p>④ <b>Excellent mechanical properties</b> 優異的機械性質</p></div>
+<p class="qzh">用於生醫的金屬應具備哪些性質？（4 項）</p>
+<div class="ans"><span class="lab">考卷寫法</span><p>① <b>高耐腐蝕性</b>（corrosion resistance）</p><p>② <b>生物相容性</b>（biocompatibility）</p><p>③ <b>高耐磨耗性</b>（wear resistance）</p><p>④ <b>優異的機械性質</b>（mechanical properties）</p></div>
 <div class="short"><span class="lab">簡答版</span><p class="zhm">生醫金屬要耐腐蝕、生物相容、耐磨耗，並有優異的機械性質。</p><p class="ens">English: High corrosion resistance, biocompatibility, high wear resistance, and excellent mechanical properties.</p></div>
 <p class="note">Agrawal Ch5 開頭 p.113。只列這四項就拿 10/10，漏掉 wear resistance 的只拿 5/10。</p></article><aside class="plain" id="hint-pq-tact"><strong>把側基想成排隊時舉的手</strong><p>全部舉同一邊，或左右輪流舉，隊伍都能靠緊。亂舉就會互相卡住，排不緊也就不容易結晶。</p><dl><div><dt>side group</dt><dd>側基，接在主鏈旁的基團</dd></div><div><dt>backbone</dt><dd>主鏈</dd></div><div><dt>crystalline</dt><dd>結晶的，鏈排列整齊</dd></div></dl></aside>
 <article class="q" id="pq-tact">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (3) · 111-1 期末 (3)</div>
 <p class="qen">What is the difference between isotactic, syndiotactic and atactic forms of polymers? Which are more likely to be crystalline in nature?</p>
-<div class="ans"><span class="lab">考卷寫法</span><p>① <b>Isotactic:</b> all side groups on the same side. 等規：全部同一側</p><p>② <b>Syndiotactic:</b> side groups alternate sides. 對規：左右交替</p><p>③ <b>Atactic:</b> side groups are random. 雜規：亂排</p><p>④ <b>Isotactic and syndiotactic are more likely to be crystalline</b>, because regular chains pack well. 等規與對規排列規則，較易結晶</p></div><div class="fig smallfig"><svg viewBox="0 0 300 240" role="img" aria-label="三種立體規則性：等規側基同側、對規左右交替、雜規亂排">
+<p class="qzh">高分子的等規、對規、雜規三種形式有什麼差別？哪些比較容易結晶？</p>
+<div class="ans"><span class="lab">考卷寫法</span><p>① <b>等規（isotactic）：</b>側基全部在主鏈同一側。</p><p>② <b>對規（syndiotactic）：</b>側基規則地左右交替。</p><p>③ <b>雜規（atactic）：</b>側基隨機排列。</p><p>④ <b>等規與對規較容易結晶</b>，因為排列規則，分子鏈可以緊密堆疊。</p></div><div class="fig smallfig"><svg viewBox="0 0 300 240" role="img" aria-label="三種立體規則性：等規側基同側、對規左右交替、雜規亂排">
 <text x="12" y="13" class="sm">① Isotactic: same side</text>
 <path d="M20 43 L280 43 M40 43 L40 32 M84 43 L84 32 M128 43 L128 32 M172 43 L172 32 M216 43 L216 32 M260 43 L260 32" class="s-ink"/>
 <g class="sm" text-anchor="middle"><text x="40" y="29" class="b">R</text><text x="84" y="29" class="b">R</text><text x="128" y="29" class="b">R</text><text x="172" y="29" class="b">R</text><text x="216" y="29" class="b">R</text><text x="260" y="29" class="b">R</text></g>
@@ -3010,7 +3061,8 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 <article class="q" id="pq-plga">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (5) · 111-1 期末 (5)</div>
 <p class="qen">Use the chemical structures of PLA and PGA to explain the differences in their rates of hydrolytic degradation.</p>
-<div class="ans"><span class="lab">考卷寫法</span><p>① <b>PLA has an extra methyl (–CH₃) side group</b> → more hydrophobic → water reaches the ester bonds slowly → <b>slower hydrolysis</b>.</p><p>② <b>PGA has no methyl group</b> → more hydrophilic → <b>faster hydrolysis</b>.</p></div><div class="fig smallfig"><svg viewBox="0 0 300 172" role="img" aria-label="PGA 與 PLA 重複單元並排，PLA 多一個甲基">
+<p class="qzh">請用 PLA 和 PGA 的化學結構，解釋兩者水解降解速率的差異。</p>
+<div class="ans"><span class="lab">考卷寫法</span><p>先畫出兩個結構。</p><p>① <b>PLA 多一個甲基（–CH₃）側基</b>，較疏水，也擋住水接近酯鍵，所以<b>水解較慢</b>。</p><p>② <b>PGA 沒有甲基</b>，較親水，水容易接觸酯鍵，所以<b>水解較快</b>。</p></div><div class="fig smallfig"><svg viewBox="0 0 300 172" role="img" aria-label="PGA 與 PLA 重複單元並排，PLA 多一個甲基">
 <text x="12" y="18" class="sm">PGA: faster</text><text x="162" y="18" class="sm">PLA: slower</text>
 <path d="M16 59 H10 V119 H16 M119 59 H125 V119 H119 M166 59 H160 V119 H166 M269 59 H275 V119 H269" class="s-mut"/>
 <g text-anchor="middle"><text x="28" y="94">O</text><text x="64" y="94">CH₂</text><text x="100" y="94">C</text><text x="100" y="60">O</text>
@@ -3024,19 +3076,22 @@ m  = 離子質量；Δm = mass difference between two resolvable peaks（兩可�
 <article class="q" id="pq-mn">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (4)</div>
 <p class="qen">Three polymer samples with the following properties are mixed together to get 1 Kg of polymer mixture. What is overall Mn? (A: Mn 2.3 × 10⁵, 40 wt%; B: 3.2 × 10⁵, 35 wt%; C: 5.1 × 10⁵, 25 wt%)</p>
-<div class="ans"><span class="lab">考卷寫法</span><p>M<sub>n</sub> = total mass / total moles = 1 / Σ(w<sub>i</sub>/M<sub>n,i</sub>)</p><p>= 1 / [0.40/(2.3×10⁵) + 0.35/(3.2×10⁵) + 0.25/(5.1×10⁵)] = 1 / (3.323×10⁻⁶ mol/g)</p><p><b>M<sub>n</sub> = 3.01×10⁵ g/mol</b></p></div>
+<p class="qzh">把下列三種高分子樣品混合成 1 kg，整體的數均分子量 M<sub>n</sub> 是多少？（A：M<sub>n</sub> 2.3 × 10⁵，40 wt%；B：3.2 × 10⁵，35 wt%；C：5.1 × 10⁵，25 wt%）</p>
+<div class="ans"><span class="lab">考卷寫法</span><p>M<sub>n</sub> = 總質量／總莫耳數 = 1 / Σ(w<sub>i</sub>/M<sub>n,i</sub>)</p><p>= 1 / [0.40/(2.3×10⁵) + 0.35/(3.2×10⁵) + 0.25/(5.1×10⁵)] = 1 / (3.323×10⁻⁶ mol/g)</p><p><b>M<sub>n</sub> = 3.01×10⁵ g/mol</b></p></div>
 <div class="short"><span class="lab">簡答版</span><p class="zhm">數均分子量是總重量除以總莫耳數，算出來是 3.01×10⁵ g/mol。</p><p class="ens">English: Mn = 1/Σ(wi/Mn,i) = 3.01×10⁵ g/mol.</p></div>
 <p class="note">Agrawal §6.1.1 式 6.1 p.139–140。110-1 有人用重量加權平均寫 3.315×10⁵ 也拿 10/10，但照定義應為 3.01×10⁵。</p></article><aside class="plain" id="hint-pq-cvd"><strong>搬磚頭，還是現場長出來？</strong><p>PVD 把材料的原子搬過去貼上，原子走直線，背面貼不到。CVD 讓氣體在熱表面反應，當場長出一層，彎彎角角也長得到。</p><dl><div><dt>evaporation</dt><dd>蒸鍍</dd></div><div><dt>sputtering</dt><dd>濺鍍</dd></div><div><dt>precursor</dt><dd>前驅物，反應用的氣體原料</dd></div></dl></aside>
 <article class="q" id="pq-cvd">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (10)</div>
 <p class="qen">How is chemical vapor deposition different from physical vapor deposition?</p>
-<div class="ans"><span class="lab">考卷寫法</span><p>① <b>PVD:</b> atoms are moved <b>physically</b> (evaporation or sputtering) in a vacuum and travel in straight lines (line of sight).</p><p>② <b>CVD:</b> gases react <b>chemically</b> on the hot surface to form the coating; it covers complex shapes evenly but needs a higher temperature.</p></div>
+<p class="qzh">化學氣相沉積（CVD）和物理氣相沉積（PVD）有什麼不同？</p>
+<div class="ans"><span class="lab">考卷寫法</span><p>① <b>PVD：</b>在真空中用蒸鍍或濺鍍等<b>物理方式</b>，把材料的原子搬到表面。原子走直線，背面和死角鍍不到。</p><p>② <b>CVD：</b>氣態前驅物在熱的表面起<b>化學反應</b>，長成薄膜。複雜形狀也鍍得均勻，但需要較高溫度。</p></div>
 <div class="short"><span class="lab">簡答版</span><p class="zhm">PVD 用蒸鍍或濺鍍等物理方式把原子搬到表面；CVD 靠氣體在熱表面起化學反應長出薄膜，複雜形狀也鍍得均勻，但溫度較高。</p><p class="ens">English: PVD moves atoms physically (evaporation, sputtering); CVD forms the film by a chemical reaction of gases on a hot surface.</p></div>
 <p class="note">Agrawal Ch9。只寫膜厚薄、沒寫物理與化學差別的答案，只拿 5/10。</p></article><aside class="plain" id="hint-pq-learn"><strong>挑三件事，各寫一句</strong><p>這題沒有標準答案。照課程順序寫，內容具體就好，可以換成你自己印象最深的部分。</p></aside>
 <article class="q" id="pq-learn">
 <div class="qtag"><span class="pbadge">歷屆期末考古題</span>110-1 期末 (11)</div>
 <p class="qen">What did you learn in this class?</p>
-<div class="ans"><span class="lab">考卷寫法</span><p>I learned how instruments turn a physical or chemical response into a signal, and how to choose a method by its precision, detection limit and dynamic range.</p><p>I also learned how AAS and ICP-MS measure elements.</p><p>Finally, I learned how controlled drug delivery keeps a drug within the therapeutic window, and how cells, scaffolds and growth factors work together in tissue engineering.</p></div>
+<p class="qzh">你在這門課學到了什麼？</p>
+<div class="ans"><span class="lab">考卷寫法</span><p>① 我學到儀器如何把物理或化學響應變成訊號，以及如何用精密度、偵測極限和動態範圍來選擇分析方法。</p><p>② 我學到 AAS 與 ICP-MS 如何測量元素，並了解兩者在靈敏度、成本和干擾上的差別。</p><p>③ 我也學到藥物傳遞如何把濃度維持在治療窗內，以及組織工程如何結合細胞、支架與生長因子。</p></div>
 <div class="short"><span class="lab">簡答版</span><p class="zhm">寫三件事：儀器怎麼把響應變成訊號、AAS 與 ICP-MS 怎麼測元素、藥物傳輸與組織工程的目的。</p><p class="ens">English: I learned how instruments work, how AAS and ICP-MS measure elements, and how drug delivery and tissue engineering help patients.</p></div>
 <p class="note">擬答，不是課本內容。</p></article>
 </section>
@@ -3338,7 +3393,7 @@ window.initInstrumentGuide=init;
     const answer=document.createElement('div');
     answer.hidden=true;
     for(const child of card.children){
-      if(!child.matches('.qtag,.qen'))answer.append(child.cloneNode(true));
+      if(!child.matches('.qtag,.qen,.qzh,.pfig,.pbar'))answer.append(child.cloneNode(true));
     }
     reveal.onclick=()=>{
       answer.hidden=!answer.hidden;
@@ -3360,7 +3415,7 @@ window.initInstrumentGuide=init;
     extra.append(...hints(card));
     extra.open=card.id==="ex-bcc";
     answer.prepend(extra);
-    content.replaceChildren(tag,card.querySelector('.qen').cloneNode(true),reveal,answer);
+    content.replaceChildren(tag,card.querySelector('.qen').cloneNode(true),card.querySelector('.qzh').cloneNode(true),reveal,answer);
     show('自測 '+(index+1)+' / '+cards.length,false);
   }
   get('quiz').textContent='自測 '+cards.length+' 題';
@@ -3459,7 +3514,7 @@ window.initInstrumentGuide=init;
   const wrap=document.querySelector('.wrap');
   // Append new notes to preserve all legacy stroke indices.
   const original=Array.from(wrap.children).filter(el=>!el.matches('.plain,.added'));
-  const anchors=original.concat(Array.from(wrap.querySelectorAll(':scope > .plain:not(.miller,.flame-tour,.instrument)')),document.getElementById('bragg-guide'),document.getElementById('flame-tour'),...wrap.querySelectorAll(':scope > .instrument:not(#pmt)'),document.getElementById('pmt'),...wrap.querySelectorAll(':scope > .added'));
+  const anchors=original.concat(Array.from(wrap.querySelectorAll(':scope > .plain:not(.miller,.flame-tour,.instrument)')),document.getElementById('bragg-guide'),document.getElementById('flame-tour'),...wrap.querySelectorAll(':scope > .instrument:not(#pmt)'),document.getElementById('pmt'),...wrap.querySelectorAll(':scope > .added:not(#ppanel)'),document.getElementById('ppanel'));
 
   const isTouchCapable=window.matchMedia('(pointer: coarse)').matches;
   const state={
@@ -3622,7 +3677,31 @@ window.initInstrumentGuide=init;
   let activeStroke=null,activeAnchorRect=null,activePid=null,erasing=false,erasedAny=false,eraPos=null;
 
   const panes=Array.from(wrap.querySelectorAll('.tbl,.eqblock'));
+  function moved(el){
+    const w=el&&el.querySelector(':scope > .oldwrap');
+    if(!w)return null;
+    const box=s=>el.querySelector(s).getBoundingClientRect(),r=el.getBoundingClientRect();
+    const mg=(s,p)=>parseFloat(getComputedStyle(el.querySelector(s))[p])||0;
+    const q=box(':scope > .qen'),ins=box(':scope > .ins'),old=box('.oldans'),sh=box(':scope > .short');
+    const g=Math.max(mg(':scope > .qen','marginBottom'),10),a0=q.bottom-r.top+g,s0=a0+old.height+10;
+    return {w,a0,s0,insTop:ins.top-r.top,insBottom:ins.bottom-r.top,keep:w.classList.contains('keep'),dOld:old.top-r.top-a0,dShort:sh.top-r.top-s0,oldBottom:old.bottom-r.top};
+  }
+  function shiftOf(st,m){
+    if(!m||st.z)return 0;
+    const y=st.p[0][1];
+    return y<m.a0-3?0:y<m.s0-5?m.dOld:m.dShort;
+  }
+  let seen=null,seenN=-1;
+  function keepOld(){
+    if(seen===state.strokes&&seenN===state.strokes.length)return;
+    seen=state.strokes;seenN=seen.length;
+    const on=new Set();
+    for(const st of seen){const m=moved(anchors[st.a]);if(m&&!st.z&&st.p[0][1]>=m.a0-3&&st.p[0][1]<m.s0-5)on.add(m.w)}
+    wrap.querySelectorAll('.oldwrap').forEach(w=>w.classList.toggle('keep',on.has(w)));
+  }
   function inkFrame(st,r){
+    const dy=shiftOf(st,moved(anchors[st.a]));
+    if(dy)r={left:r.left,right:r.right,top:r.top+dy,bottom:r.bottom+dy};
     const pane=panes[st.pane];
     if(!pane)return r;
     const clip=pane.getBoundingClientRect();
@@ -3634,7 +3713,8 @@ window.initInstrumentGuide=init;
     ctx.clearRect(0,0,vw,vh);
     const origin=canvas.getBoundingClientRect();
     ctx.translate(-origin.left,-origin.top);
-    if(state.hidden)return;
+    if(state.hidden||document.body.matches('.practice,.cram'))return;
+    keepOld();
     // Cache bounding rects of anchors that actually have strokes
     const rectCache=new Map();
     const getRect=idx=>{
@@ -3698,7 +3778,7 @@ window.initInstrumentGuide=init;
   }
 
   function shouldDrawEvent(e){
-    if(state.tool==='scroll')return false;
+    if(state.tool==='scroll'||document.body.matches('.practice,.cram'))return false;
     if(e.target&&e.target.closest&&e.target.closest('#study,dialog,#gn-bar,.lb,input,select,textarea'))return false;
     if(e.pointerType==='pen')return true;
     if(e.pointerType==='mouse')return e.button===0;
@@ -3708,7 +3788,7 @@ window.initInstrumentGuide=init;
 
   // Prevent iPad Safari from scrolling or selecting text when Apple Pencil touches the page!
   window.addEventListener('touchstart',e=>{
-    if(state.tool==='scroll')return;
+    if(state.tool==='scroll'||document.body.matches('.practice,.cram'))return;
     if(e.target&&e.target.closest&&e.target.closest('#study,dialog,#gn-bar'))return;
     const t=e.changedTouches&&e.changedTouches[0];
     if(t&&t.touchType==='stylus'){e.preventDefault();}
@@ -3739,10 +3819,17 @@ window.initInstrumentGuide=init;
     }
     const aIdx=findAnchor(e.clientY);
     activeAnchorRect=anchors[aIdx].getBoundingClientRect();
+    const mv=moved(anchors[aIdx]);let onNew=0;
+    if(mv){
+      const y=e.clientY-activeAnchorRect.top;
+      if(y>=mv.insTop&&y<mv.insBottom)onNew=1;
+      else if(y>=mv.insBottom){const d=mv.keep&&y<mv.oldBottom?mv.dOld:mv.dShort;activeAnchorRect={left:activeAnchorRect.left,top:activeAnchorRect.top+d}}
+    }
     const dx=+((e.clientX-activeAnchorRect.left).toFixed(1));
     const dy=+((e.clientY-activeAnchorRect.top).toFixed(1));
     const pr=+((e.pressure||0.5).toFixed(2));
     activeStroke={pageWidth:state.strokes[0]?.pageWidth,a:aIdx,t:state.tool,c:state.color,w:baseWidth(state.tool,state.size),p:[[dx,dy,pr]]};
+    if(onNew)activeStroke.z=1;
     const pane=panes.findIndex(el=>{
       if(el.scrollWidth<=el.clientWidth)return false;
       const r=el.getBoundingClientRect();
@@ -3963,6 +4050,72 @@ window.initInstrumentGuide=init;
   if(state.strokes.length&&!state.strokes[0].pageWidth)saveStrokes();
   else syncPage();
   resizeCanvas();
+})();
+</script>
+<a id="backp" href="#practice">回練習區</a>
+<script>
+// 練習區：網址是 #practice 時只留題目。答案就地展開，或跳到筆記再按「回練習區」。
+(function(){
+  const KEY='bio_practice_v1',cards=[...document.querySelectorAll('article.q')].filter(c=>!c.closest('dialog'));
+  const panel=document.getElementById('ppanel'),body=document.body,back=document.getElementById('backp');
+  let res={},y=0,filter='all',t0=0,tick=0;
+  try{res=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+  const out=panel.querySelector('.pdone'),clock=panel.querySelector('.pclock');
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(res))}catch(e){}};
+  function paint(){
+    cards.forEach(c=>{
+      const v=res[c.id]||'';c.dataset.p=v;
+      c.querySelectorAll('.pbar .rate').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+    });
+    out.textContent='寫得出來 '+cards.filter(c=>res[c.id]==='y').length+' / '+cards.length;
+  }
+  function apply(){
+    cards.forEach(c=>c.classList.toggle('pskip',filter==='new'?!!res[c.id]:filter==='n'?res[c.id]!=='n':false));
+    panel.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
+    panel.querySelector('.pnone').hidden=cards.some(c=>!c.classList.contains('pskip'));
+  }
+  function open(c,on){
+    c.classList.toggle('open',on);
+    c.querySelector('.show').textContent=on?'收起答案，回到題目':'顯示答案與解析';
+    c.querySelector('.show').setAttribute('aria-expanded',on);
+  }
+  const top=c=>window.scrollTo({top:c.getBoundingClientRect().top+scrollY-12,behavior:'instant'});
+  cards.forEach(c=>{
+    const bar=document.createElement('div');bar.className='pbar';
+    bar.innerHTML='<button type="button" class="show" aria-expanded="false">顯示答案與解析</button><button type="button" class="rate y" data-v="y">寫得出來</button><button type="button" class="rate n" data-v="n">寫不出來</button><a href="#'+c.id+'">到筆記看</a>';
+    bar.querySelector('.show').onclick=()=>{open(c,!c.classList.contains('open'));if(!c.classList.contains('open'))top(c)};
+    bar.querySelectorAll('.rate').forEach(b=>b.onclick=()=>{res[c.id]=res[c.id]===b.dataset.v?'':b.dataset.v;save();paint()});
+    c.append(bar);
+  });
+  panel.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;apply()});
+  panel.querySelector('.prand').onclick=()=>{
+    const all=cards.filter(c=>!c.classList.contains('pskip')),pool=all.filter(c=>!res[c.id]),from=pool.length?pool:all;
+    if(from.length){const c=from[Math.floor(Math.random()*from.length)];open(c,false);top(c)}
+  };
+  panel.querySelector('.ptime').onclick=e=>{
+    if(tick){clearInterval(tick);tick=0;e.target.textContent='重新計時';return}
+    t0=Date.now();e.target.textContent='停止計時';
+    const show=()=>{const s=Math.floor((Date.now()-t0)/1000);clock.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+    show();tick=setInterval(show,1000);
+  };
+  addEventListener('scroll',()=>{if(body.classList.contains('practice')&&location.hash==='#practice')y=scrollY},{passive:true});
+  document.addEventListener('click',()=>{if(body.classList.contains('practice'))y=scrollY},true);
+  function route(first){
+    const on=location.hash==='#practice',was=body.classList.contains('practice');
+    document.querySelectorAll('.sitebar [data-k]').forEach(a=>{if((a.dataset.k==='p')===on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    if(on===was)return;
+    const keep=y;
+    body.classList.toggle('practice',on);
+    if(on){document.querySelectorAll('#cram[aria-pressed=true],#btn-cram[aria-pressed=true],[data-smode=all][aria-pressed=false]').forEach(b=>b.click());apply();paint();window.scrollTo({top:first?0:keep,behavior:'instant'})}
+    else{
+      back.classList.add('on');
+      const el=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if(el){el.scrollIntoView({behavior:'instant'});window.scrollBy({top:-12,behavior:'instant'})}
+    }
+    dispatchEvent(new Event('resize'));
+  }
+  addEventListener('hashchange',()=>route(false));
+  paint();route(true);
 })();
 </script>
 <script>

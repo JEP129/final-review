@@ -323,14 +323,42 @@ body.mode-teach #past-compare{display:none}
 
 
 .sitebar{display:flex;gap:4px;justify-content:center;padding:8px max(12px,env(safe-area-inset-left,0px));padding-top:max(8px,env(safe-area-inset-top,0px));background:#14233f}
-.sitebar a{color:#dbe4f7;text-decoration:none;font:600 15px/1 system-ui,"Noto Sans TC",sans-serif;padding:13px 16px;border-radius:8px}
+.sitebar a{color:#dbe4f7;text-decoration:none;font:600 15px/1 system-ui,"Noto Sans TC",sans-serif;padding:13px 14px;border-radius:8px;white-space:nowrap}
+@media(max-width:520px){.sitebar{gap:0;padding-left:4px;padding-right:4px}.sitebar a{font-size:14px;padding:13px 7px}}
 .sitebar a:hover{background:#243a63}.sitebar a[aria-current]{background:#fff;color:#14233f}
 .sitebar a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 
 .xlink{display:block;margin:10px 0;padding:9px 13px;border-radius:8px;background:var(--amber-soft);font-size:14.5px;line-height:1.65;color:var(--ink)}
 .xlink b{color:var(--amber)}.xlink a{white-space:nowrap;color:inherit;font-weight:600}
+.qzh{margin:8px 0 12px;font-size:15.5px;line-height:1.7;color:var(--ink)}
+#ppanel,.pbar,.pfig,#backp{display:none}
+body.practice #ppanel{display:block!important}
+#ppanel h2{border:0;margin:14px 0 6px;padding:0}
+.pctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.pctl button,.pbar button,.pbar a,#backp{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;min-height:44px;padding:9px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.pctl button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.pctl output{font-weight:700;font-variant-numeric:tabular-nums;margin-left:auto}
+body.practice article.q{display:block!important;margin:16px 0}
+body.practice article.q.pskip{display:none!important}
+body.practice article.q .pbar{display:flex!important;flex-wrap:wrap;gap:8px;margin-top:14px;padding:10px 0;background:var(--sheet)}
+body.practice article.q.open .pbar{position:sticky;bottom:0;border-top:1px solid var(--rule);z-index:5}
+.pbar .show{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.pbar .rate{display:none}.open .pbar .rate{display:inline-flex}
+.pbar .rate[aria-pressed=true].y{background:var(--pok);color:#fff}.pbar .rate[aria-pressed=true].n{background:#b92727;color:#fff}
+body{--pok:#1f7a55}
+article.q[data-p=n]{border-color:#c94141}
+body.practice .pfig{display:block!important;margin:10px 0;overflow-x:auto}.pfig svg{width:100%;max-width:760px;height:auto}
+body.practice .src{display:none}
+#backp.on{display:inline-flex;position:fixed;left:14px;bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:70;background:#14233f;color:#fff;border-color:#fff}
+body.practice #backp{display:none}
+
+body.practice aside,body.practice .wrap>:not(section.ch,#ppanel),body.practice section.ch:not(#ch5,#ch6,#ch7,#past),body.practice section.ch>:not(article.q){display:none!important}
+body.practice .app{display:block}body.practice section.ch{margin:0;padding:0;border:0}
+body.practice article.q:not(.open)>:not(.qhead,.pbar),body.practice :is(.done-toggle,.badge,.star){display:none!important}
+.ans p{margin:5px 0}.zhref{margin-top:10px}.zhref summary{cursor:pointer;font-weight:600;padding:6px 0}.short .en{color:var(--ink);font-size:1em}.short .zh{color:var(--muted);font-size:.94em}
+.qhead .qzh{flex-basis:100%;margin:4px 0 0;font-family:var(--body)}
 </style></head><body>
-<div class="sitebar"><a href="index.html">總覽</a><a href="bio.html">生醫材料</a><a href="organic.html" aria-current="page">有機分析</a></div>
+<div class="sitebar" id="top"><a href="index.html">總覽</a><a href="bio.html">生醫筆記</a><a href="bio.html#practice">生醫練習</a><a href="#top" data-k="n" aria-current="page">有機筆記</a><a href="#practice" data-k="p">有機練習</a></div>
 <div class="app">
 <aside>
   <p class="brand">有機分析 期末衝刺</p>
@@ -351,6 +379,7 @@ body.mode-teach #past-compare{display:none}
 </aside>
 
 <main><div class="wrap">
+<section id="ppanel" class="added"><h2>練習區</h2><p>有機要用全英文作答。先拿紙寫，再看答案。</p><div class="pctl"><button type="button" data-f="all" aria-pressed="false">全部</button><button type="button" data-f="new" aria-pressed="false">還沒練</button><button type="button" data-f="n" aria-pressed="false">寫不出來的</button><button type="button" class="prand">隨機一題</button><button type="button" class="ptime">開始計時</button><output class="pclock"></output><output class="pdone"></output></div><p class="pnone" hidden>這一類目前沒有題目。</p></section>
 <h1>有機分析期末考 7 天衝刺讀書網站</h1>
 <p class="lede">針對「約剩 1 週＋同時準備另一科」設計：優先鎖定老師親點<b>打星號（☆ / ☆☆☆）</b>與<b>CH7 只考紅框</b>內容，再高效收割歷屆考古題。每張卡皆可直接點開你原始標記紅星的投影片與手寫筆記放大複習。</p>
 
@@ -1049,21 +1078,21 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★ 懂一個觀念</span>
     <span class="qsrc">CH5 ☆ p.5,7,9,10 ＋ 筆記 p.7</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q01"><span>已掌握</span></label>
-    <div class="qen">Please plot the energy-level diagram of Rayleigh, Stokes, and Anti-Stokes scattering, and explain why Stokes lines are stronger than Anti-Stokes lines, how temperature affects their ratio, and when Anti-Stokes lines are used.</div>
+    <div class="qen" lang="en">Please plot the energy-level diagram of Rayleigh, Stokes, and Anti-Stokes scattering, and explain why Stokes lines are stronger than Anti-Stokes lines, how temperature affects their ratio, and when Anti-Stokes lines are used.</div>
+    <p class="qzh">請畫出 Rayleigh、Stokes、Anti-Stokes 散射的能階圖，並解釋為什麼 Stokes 線比 Anti-Stokes 線強、溫度如何影響兩者的比值，以及什麼時候會用 Anti-Stokes 線。</p>
   </div>
 
   
   <div class="past-hit hot"><b>🔥 星號 × 考古雙重命中：</b>CH5 講義 p.5, 7, 9, 10 全打星號 ☆，且<b>考卷二（七）(a)(b)</b> 直接考 Stokes 能量 vs 強度、Rayleigh 彈性散射陷阱，筆記 p.7 也特別重畫整張能階圖！</div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：Rayleigh 是彈性散射，Stokes 與 Anti-Stokes 是經由虛擬態（virtual state）的非彈性散射；室溫下基態分子多使 Stokes 較強，但有螢光干擾時改看 Anti-Stokes。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>Rayleigh scattering is elastic, whereas Stokes and anti-Stokes scattering are inelastic processes via a virtual state.</p><p>① Energy-level diagram: virtual states are not real quantized levels. Rayleigh scattering returns to the initial level (E = hν<sub>ex</sub>). Stokes goes v = 0 → virtual → v = 1 (E = hν<sub>ex</sub> − ΔE), while anti-Stokes goes v = 1 → virtual → v = 0 (E = hν<sub>ex</sub> + ΔE); the Raman shift (±ΔE) equals the IR absorption frequency.</p><p>② Intensity &amp; temperature: at room temperature most molecules occupy v = 0 (Boltzmann distribution) rather than v = 1, so Stokes lines are much stronger than anti-Stokes lines. Increasing temperature populates v = 1 and raises the anti-Stokes/Stokes intensity ratio.</p><p>③ Application &amp; CCl₄ example: Stokes is normally used, but anti-Stokes is used when sample fluorescence interferes with Stokes. CCl₄ shows Raman bands at ±218, ±314, and ±459 cm⁻¹ (Rayleigh at 0 cm⁻¹).</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：Rayleigh 是彈性散射，Stokes 與 Anti-Stokes 是經由虛擬態（virtual state）的非彈性散射；室溫下基態分子多使 Stokes 較強，但有螢光干擾時改看 Anti-Stokes。<br>
   ① 能階圖：virtual state 非真實量子化能階（介於電子基態與第一電子激發態之間）；Rayleigh 彈性散射 E = hν<sub>ex</sub>（回到原能階）；Stokes：v = 0 → virtual → v = 1，E = hν<sub>ex</sub> − ΔE；Anti-Stokes：v = 1 → virtual → v = 0，E = hν<sub>ex</sub> + ΔE；兩者拉曼位移（Raman shift）±ΔE（= hν<sub>v</sub>）等於 IR 吸收頻率。<br>
   ② 強度與溫度：室溫下依 Boltzmann 分布，多數分子位於最低振動態 v = 0，位於 v = 1 者極少 → 從 v = 0 出發的 Stokes 遠強於 Anti-Stokes（回到原位 v = 0 的 Rayleigh 最強）。升溫時 v = 1 分子比例上升 → Anti-Stokes / Stokes 強度比值上升。<br>
-  ③ 應用與 CCl₄ 例子：平常看較強的 Stokes 線；若樣品產生螢光（fluorescence / light emission）干擾 Stokes，可改看 Anti-Stokes。CCl₄ 光譜峰位在 ±218、±314、±459 cm⁻¹（Rayleigh 在 0）。<br>
-  <b>English：</b>Rayleigh scattering is elastic, whereas Stokes and anti-Stokes scattering are inelastic processes via a virtual state. ① Energy-level diagram: virtual states are not real quantized levels. Rayleigh scattering returns to the initial level (E = hν<sub>ex</sub>). Stokes goes v = 0 → virtual → v = 1 (E = hν<sub>ex</sub> − ΔE), while anti-Stokes goes v = 1 → virtual → v = 0 (E = hν<sub>ex</sub> + ΔE); the Raman shift (±ΔE) equals the IR absorption frequency. ② Intensity &amp; temperature: at room temperature most molecules occupy v = 0 (Boltzmann distribution) rather than v = 1, so Stokes lines are much stronger than anti-Stokes lines. Increasing temperature populates v = 1 and raises the anti-Stokes/Stokes intensity ratio. ③ Application &amp; CCl₄ example: Stokes is normally used, but anti-Stokes is used when sample fluorescence interferes with Stokes. CCl₄ shows Raman bands at ±218, ±314, and ±459 cm⁻¹ (Rayleigh at 0 cm⁻¹).</div>
+  ③ 應用與 CCl₄ 例子：平常看較強的 Stokes 線；若樣品產生螢光（fluorescence / light emission）干擾 Stokes，可改看 Anti-Stokes。CCl₄ 光譜峰位在 ±218、±314、±459 cm⁻¹（Rayleigh 在 0）。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
   <div class="drawmini" data-def="q01"></div>
-  <p class="zh"><b>Rayleigh 能量不變，Stokes 少一份振動能、Anti-Stokes 多一份振動能，且拉曼位移等於紅外光吸收頻率。</b>室溫時大多數分子都在振動基態（v = 0），因此從 v = 0 出發的 Stokes 線比從 v = 1 出發的 Anti-Stokes 線強很多，關係式為 <span class="m">E = hν<sub>ex</sub> ± ΔE</span>。升溫會讓 v = 1 分子變多，使 Anti-Stokes / Stokes 比值變大；當樣品螢光蓋住 Stokes 時，就改用 Anti-Stokes 辨識物質。</p>
   <p class="en"><b>English：</b>Rayleigh scattering keeps E = hν<sub>ex</sub>, whereas Stokes emits hν<sub>ex</sub> − ΔE and anti-Stokes emits hν<sub>ex</sub> + ΔE (Raman shift = IR frequency). Stokes is stronger at room temperature because most molecules are in v = 0, the anti-Stokes/Stokes ratio rises with temperature, and anti-Stokes is used when fluorescence interferes with Stokes.</p>
+  <p class="zh"><b>Rayleigh 能量不變，Stokes 少一份振動能、Anti-Stokes 多一份振動能，且拉曼位移等於紅外光吸收頻率。</b>室溫時大多數分子都在振動基態（v = 0），因此從 v = 0 出發的 Stokes 線比從 v = 1 出發的 Anti-Stokes 線強很多，關係式為 <span class="m">E = hν<sub>ex</sub> ± ΔE</span>。升溫會讓 v = 1 分子變多，使 Anti-Stokes / Stokes 比值變大；當樣品螢光蓋住 Stokes 時，就改用 Anti-Stokes 辨識物質。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -1124,18 +1153,18 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★ 懂一個觀念</span>
     <span class="qsrc">CH5 ☆ p.11–13（紅框：不導考概念）</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q02"><span>已掌握</span></label>
-    <div class="qen">Explain the physical concept of the wave model of Raman and Rayleigh scattering (Eq. 18-7) and state the selection rule for Raman activity.</div>
+    <div class="qen" lang="en">Explain the physical concept of the wave model of Raman and Rayleigh scattering (Eq. 18-7) and state the selection rule for Raman activity.</div>
+    <p class="qzh">說明 Raman 與 Rayleigh 散射波動模型（式 18-7）的物理概念，並寫出 Raman 活性的選擇律。</p>
   </div>
 
-  <div class="ans"><b class="lab">考卷寫法</b>結論：波動模型說明「光電場誘發感應偶極，且極化率隨鍵振動改變」而產生三個散射頻率；<b>老師在 p.13 紅筆註明「不導、考概念（explain concept / physical）」</b>，不必死背三角函數展開推導，重點寫出 Eq. (18-7) 三項的物理意義與選擇律。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>(Physical concept of Eq. 18-7; no trig derivation needed.)</p><p>① Induced dipole: the incident electric field E = E₀cos(2πν<sub>ex</sub>t) distorts the electron cloud to create an induced dipole m = αE, and bond vibration at ν<sub>v</sub> varies the polarizability periodically as α = α₀ + (∂α/∂r)r<sub>m</sub>cos(2πν<sub>v</sub>t).</p><p>② Three terms of Eq. (18-7): modulation of ν<sub>ex</sub> by ν<sub>v</sub> produces three scattering frequencies — the first term at ν<sub>ex</sub> is Rayleigh scattering, the second term at ν<sub>ex</sub> − ν<sub>v</sub> is Stokes scattering, and the third term at ν<sub>ex</sub> + ν<sub>v</sub> is anti-Stokes scattering.</p><p>③ Selection rule: both Raman terms contain ∂α/∂r, so polarizability must change during vibration (∂α/∂r ≠ 0; textbook states ∂α/∂r &gt; 0) for Raman activity, with fundamental transitions Δv = ±1 and weaker overtones at Δv = ±2.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：波動模型說明「光電場誘發感應偶極，且極化率隨鍵振動改變」而產生三個散射頻率；<b>老師在 p.13 紅筆註明「不導、考概念（explain concept / physical）」</b>，不必死背三角函數展開推導，重點寫出 Eq. (18-7) 三項的物理意義與選擇律。<br>
   ① 感應偶極概念：入射電場 E = E₀cos(2πν<sub>ex</sub>t) 使化學鍵電子雲暫時變形，產生感應偶極 m = αE；鍵以頻率 ν<sub>v</sub> 振動時，電子雲的極化率（polarizability, α）跟著週期性變化：α = α₀ + (∂α/∂r)r<sub>m</sub>cos(2πν<sub>v</sub>t)。<br>
   ② Eq. (18-7) 三項的物理意義：m = αE 展開後（載波 ν<sub>ex</sub> 被振動 ν<sub>v</sub> 調變）得到三個頻率分量 — 第一項 α₀E₀cos(2πν<sub>ex</sub>t) 頻率不變，對應 <b>Rayleigh 彈性散射（ν<sub>ex</sub>）</b>；第二項頻率 <b>ν<sub>ex</sub> − ν<sub>v</sub> 對應 Stokes 散射</b>；第三項頻率 <b>ν<sub>ex</sub> + ν<sub>v</sub> 對應 Anti-Stokes 散射</b>。<br>
-  ③ Raman 選擇律：Eq. (18-7) 的 Stokes 與 Anti-Stokes 項都乘上 <b>∂α/∂r</b> → 分子振動時極化率必須改變（<b>∂α/∂r ≠ 0</b>，講義寫 ∂α/∂r &gt; 0）才具有 Raman 活性；基頻躍遷 Δv = ±1，較弱的泛音（overtone）在 Δv = ±2。<br>
-  <b>English：</b>(Physical concept of Eq. 18-7; no trig derivation needed.) ① Induced dipole: the incident electric field E = E₀cos(2πν<sub>ex</sub>t) distorts the electron cloud to create an induced dipole m = αE, and bond vibration at ν<sub>v</sub> varies the polarizability periodically as α = α₀ + (∂α/∂r)r<sub>m</sub>cos(2πν<sub>v</sub>t). ② Three terms of Eq. (18-7): modulation of ν<sub>ex</sub> by ν<sub>v</sub> produces three scattering frequencies — the first term at ν<sub>ex</sub> is Rayleigh scattering, the second term at ν<sub>ex</sub> − ν<sub>v</sub> is Stokes scattering, and the third term at ν<sub>ex</sub> + ν<sub>v</sub> is anti-Stokes scattering. ③ Selection rule: both Raman terms contain ∂α/∂r, so polarizability must change during vibration (∂α/∂r ≠ 0; textbook states ∂α/∂r &gt; 0) for Raman activity, with fundamental transitions Δv = ±1 and weaker overtones at Δv = ±2.</div>
+  ③ Raman 選擇律：Eq. (18-7) 的 Stokes 與 Anti-Stokes 項都乘上 <b>∂α/∂r</b> → 分子振動時極化率必須改變（<b>∂α/∂r ≠ 0</b>，講義寫 ∂α/∂r &gt; 0）才具有 Raman 活性；基頻躍遷 Δv = ±1，較弱的泛音（overtone）在 Δv = ±2。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
-  <p class="zh"><b>這題不考推導，只考物理概念：光的電場讓電子雲產生感應偶極，鍵振動又讓極化率跟著變，因此散射光混出三個頻率。</b>把振動的極化率代進感應偶極式 <span class="m">m = αE</span>，得到的 Eq. (18-7) 三項分別代表原頻率的 Rayleigh（ν<sub>ex</sub>）、少一份振動頻率的 Stokes（ν<sub>ex</sub> − ν<sub>v</sub>）和多一份振動頻率的 Anti-Stokes（ν<sub>ex</sub> + ν<sub>v</sub>）。因為後兩項都乘上了 ∂α/∂r，所以振動時極化率一定要改變（∂α/∂r ≠ 0）才有 Raman 訊號。</p>
   <p class="en"><b>English：</b>The laser electric field induces a dipole m = αE while bond vibration modulates polarizability α, giving Eq. (18-7) with Rayleigh (ν<sub>ex</sub>), Stokes (ν<sub>ex</sub> − ν<sub>v</sub>), and anti-Stokes (ν<sub>ex</sub> + ν<sub>v</sub>) terms. Because the Raman terms depend on ∂α/∂r, a change in polarizability (∂α/∂r ≠ 0) is required for Raman activity (Δv = ±1 fundamental, Δv = ±2 weak overtone).</p>
+  <p class="zh"><b>這題不考推導，只考物理概念：光的電場讓電子雲產生感應偶極，鍵振動又讓極化率跟著變，因此散射光混出三個頻率。</b>把振動的極化率代進感應偶極式 <span class="m">m = αE</span>，得到的 Eq. (18-7) 三項分別代表原頻率的 Rayleigh（ν<sub>ex</sub>）、少一份振動頻率的 Stokes（ν<sub>ex</sub> − ν<sub>v</sub>）和多一份振動頻率的 Anti-Stokes（ν<sub>ex</sub> + ν<sub>v</sub>）。因為後兩項都乘上了 ∂α/∂r，所以振動時極化率一定要改變（∂α/∂r ≠ 0）才有 Raman 訊號。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -1196,21 +1225,21 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★ 懂一個觀念</span>
     <span class="qsrc">CH5 ☆ p.20–22 ＋ 考卷二（七）</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q03"><span>已掌握</span></label>
-    <div class="qen">What is the depolarization ratio (p = I⊥ / I∥) in Raman spectroscopy? How is it measured, and how is it used to verify molecular symmetry (using CCl₄ as an example)?</div>
+    <div class="qen" lang="en">What is the depolarization ratio (p = I⊥ / I∥) in Raman spectroscopy? How is it measured, and how is it used to verify molecular symmetry (using CCl₄ as an example)?</div>
+    <p class="qzh">Raman 光譜的去偏振比（p = I⊥ / I∥）是什麼？怎麼量測？如何用它驗證分子的對稱性（以 CCl₄ 為例）？</p>
   </div>
 
   
   <div class="past-hit hot"><b>🔥 星號 × 考古雙重命中：</b>CH5 講義 p.20–22 全打星號 ☆，且<b>考卷二（七）(d)</b> 直接考「去偏振比可驗證分子結構對稱性」！</div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：拉曼去偏振比（depolarization ratio）<b>p = I⊥ / I∥</b>，利用同一條 Raman 譜線散射後偏振方向的改變程度，判斷振動對稱性與分子結構對稱性。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>The depolarization ratio <b>p = I⊥ / I∥</b> measures how vibrational symmetry alters the polarization of Raman scattered light.</p><p>① Definition: when a plane-polarized laser (yz plane) excites the sample, the scattered beam becomes partially depolarized according to the symmetry of the vibration (Eq. 18-8).</p><p>② Measurement (Fig. 18-5): place a polarizer in the scattered beam and measure the same Raman band with the polarizer parallel (xz plane, I∥) and perpendicular (xy plane, I⊥) to the incident polarization.</p><p>③ Symmetry verification (CCl₄): the totally symmetric breathing mode at 459 cm⁻¹ retains polarization with p = 0.005 (polarized), whereas the nonsymmetric modes at 218 and 314 cm⁻¹ give p ≈ 0.75. The lecture states a maximum of 6/7 for nonsymmetric modes and p &lt; 6/7 for symmetric modes, enabling verification of molecular symmetry and mode assignment.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：拉曼去偏振比（depolarization ratio）<b>p = I⊥ / I∥</b>，利用同一條 Raman 譜線散射後偏振方向的改變程度，判斷振動對稱性與分子結構對稱性。<br>
   ① 定義：以平面偏振雷射（plane-polarized，yz 平面）照射樣品，散射光會依振動對稱性而部分去偏振，定義 p = I⊥ / I∥（Eq. 18-8）。<br>
   ② 量法（Fig. 18-5）：在散射光路放偏光片（polarizer），固定同一條 Raman 線，分別旋轉透光軸量測平行入射偏振方向（xz 平面）的強度 <b>I∥</b>，以及垂直入射偏振方向（xy 平面）的強度 <b>I⊥</b>。<br>
-  ③ 對稱性判讀（CCl₄ 例子）：CCl₄ 的 <b>459 cm⁻¹ 全對稱呼吸振動</b>（totally symmetric breathing）幾乎保留原偏振 → <b>p = 0.005（polarized）</b>；<b>218、314 cm⁻¹ 非對稱振動</b>（nonsymmetric）去偏振明顯 → <b>p ≈ 0.75</b>。講義指出非對稱振動理論上限為 <b>6/7</b>，對稱振動必 <b>&lt; 6/7</b>，因此可用來確認分子結構對稱性並指派振動模式。<br>
-  <b>English：</b>The depolarization ratio <b>p = I⊥ / I∥</b> measures how vibrational symmetry alters the polarization of Raman scattered light. ① Definition: when a plane-polarized laser (yz plane) excites the sample, the scattered beam becomes partially depolarized according to the symmetry of the vibration (Eq. 18-8). ② Measurement (Fig. 18-5): place a polarizer in the scattered beam and measure the same Raman band with the polarizer parallel (xz plane, I∥) and perpendicular (xy plane, I⊥) to the incident polarization. ③ Symmetry verification (CCl₄): the totally symmetric breathing mode at 459 cm⁻¹ retains polarization with p = 0.005 (polarized), whereas the nonsymmetric modes at 218 and 314 cm⁻¹ give p ≈ 0.75. The lecture states a maximum of 6/7 for nonsymmetric modes and p &lt; 6/7 for symmetric modes, enabling verification of molecular symmetry and mode assignment.</div>
+  ③ 對稱性判讀（CCl₄ 例子）：CCl₄ 的 <b>459 cm⁻¹ 全對稱呼吸振動</b>（totally symmetric breathing）幾乎保留原偏振 → <b>p = 0.005（polarized）</b>；<b>218、314 cm⁻¹ 非對稱振動</b>（nonsymmetric）去偏振明顯 → <b>p ≈ 0.75</b>。講義指出非對稱振動理論上限為 <b>6/7</b>，對稱振動必 <b>&lt; 6/7</b>，因此可用來確認分子結構對稱性並指派振動模式。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
   <div class="drawmini" data-def="q03"></div>
-  <p class="zh"><b>去偏振比是同一條 Raman 線的垂直偏振強度除以平行偏振強度。</b>用平面偏振雷射照樣品後，把散射光路上的偏光片分別轉到垂直與平行兩個方向量測，求出 <span class="m">p = I⊥ / I∥</span>。CCl₄ 在 459 cm⁻¹ 的全對稱呼吸振動只有 p = 0.005（高度偏振，遠小於講義上限 6/7），而 218 與 314 cm⁻¹ 的非對稱振動 p 約 0.75，藉此可指派振動模式並驗證分子對稱性。</p>
   <p class="en"><b>English：</b>Excite the sample with a plane-polarized laser and measure the same Raman band through a polarizer set parallel (I∥) and perpendicular (I⊥) to obtain p = I⊥ / I∥. For CCl₄, the 459 cm⁻¹ totally symmetric breathing line is polarized (p = 0.005, well below 6/7), whereas the 218 and 314 cm⁻¹ nonsymmetric lines have p ≈ 0.75.</p>
+  <p class="zh"><b>去偏振比是同一條 Raman 線的垂直偏振強度除以平行偏振強度。</b>用平面偏振雷射照樣品後，把散射光路上的偏光片分別轉到垂直與平行兩個方向量測，求出 <span class="m">p = I⊥ / I∥</span>。CCl₄ 在 459 cm⁻¹ 的全對稱呼吸振動只有 p = 0.005（高度偏振，遠小於講義上限 6/7），而 218 與 314 cm⁻¹ 的非對稱振動 p 約 0.75，藉此可指派振動模式並驗證分子對稱性。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -1274,22 +1303,22 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★ 懂一個觀念</span>
     <span class="qsrc">考古卷一（二）10%</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q04"><span>已掌握</span></label>
-    <div class="qen">Please describe the difference in mechanism between infrared spectroscopy and Raman spectroscopy in detail.</div>
+    <div class="qen" lang="en">Please describe the difference in mechanism between infrared spectroscopy and Raman spectroscopy in detail.</div>
+    <p class="qzh">請詳細描述紅外光譜與 Raman 光譜在機制上的差異。</p>
   </div>
 
   
   <div class="past-hit hot"><b>🔥 考古卷一（二）10% × CH5 星號重疊：</b><b>考卷一（二）10% 原題</b>，直接涵蓋 CH5 打星號的 virtual state 散射（p.9–10 ☆）與 Eq. (18-7) 極化率選擇律（p.11–13 ☆）！</div>
   <div class="xlink"><b>生醫 §4</b> 生醫只要知道對應的躍遷。生醫寫法：光譜表裡的兩列，對應振動與轉動。<a href="bio.html#s4">看生醫筆記</a></div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：IR 與 Raman 都探測<b>同一組分子振動</b>（同一個 ΔE），但 IR 是<b>吸收</b>、Raman 是<b>非彈性散射</b>，選擇律不同 → 兩種光譜互補（complementary）。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>Both techniques probe the same molecular vibrations (same ΔE), but by different mechanisms.</p><p>① Process: IR is <i>absorption</i>, where the molecule absorbs an IR photon matching the vibrational frequency (v = 0 → 1). Raman is <i>inelastic scattering</i>, where a monochromatic laser polarizes the molecule to a virtual state and the scattered photon shifts by ±ΔE (Stokes / anti-Stokes), so the Raman shift equals the IR absorption frequency.</p><p>② Selection rule: IR requires a change in dipole moment (∂μ/∂r ≠ 0), whereas Raman requires a change in polarizability (∂α/∂r ≠ 0, induced dipole m = αE).</p><p>③ Activity &amp; measurement: homonuclear diatomics (N₂, H₂) are Raman active only; in centrosymmetric CO₂, the symmetric stretch is Raman active only and the asymmetric stretch is IR active only (mutual exclusion principle). Raman uses visible/NIR light, allowing water as solvent and glass/quartz cells, though the signal is weak (≤ 0.001% of source).</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：IR 與 Raman 都探測<b>同一組分子振動</b>（同一個 ΔE），但 IR 是<b>吸收</b>、Raman 是<b>非彈性散射</b>，選擇律不同 → 兩種光譜互補（complementary）。<br>
   ① 過程（吸收 vs 散射）：IR → 分子直接<b>吸收</b>頻率剛好等於振動頻率的紅外光（v = 0 → 1）。Raman → 單色雷射（可見光／近紅外）使電子雲暫時極化至 <b>virtual state</b>，立刻散射出光；散射光差了一個振動能 ±ΔE（Stokes 少 ΔE、Anti-Stokes 多 ΔE），故 Raman shift = IR absorption frequency。<br>
   ② 選擇律（偶極矩 vs 極化率）：IR → 振動時必須有 <b>dipole moment 改變</b>（∂μ/∂r ≠ 0）。Raman → 振動時必須有 <b>polarizability 改變</b>（∂α/∂r ≠ 0，感應偶極 m = αE）。<br>
-  ③ 結果與量測比較：同一振動在兩者活性可相反 → 同核雙原子（N₂、Cl₂、H₂）只有 Raman 活性；CO₂ 對稱伸縮只有 Raman 活性、非對稱伸縮只有 IR 活性（有對稱中心分子適用 <b>mutual exclusion principle</b>；非對稱中心如 SO₂ 兩者皆可活性）。量測上 Raman 用可見光 → 水可當溶劑、可用玻璃／石英 cell，但散射訊號極弱（≤ 0.001% 光源）。<br>
-  <b>English：</b>Both techniques probe the same molecular vibrations (same ΔE), but by different mechanisms. ① Process: IR is <i>absorption</i>, where the molecule absorbs an IR photon matching the vibrational frequency (v = 0 → 1). Raman is <i>inelastic scattering</i>, where a monochromatic laser polarizes the molecule to a virtual state and the scattered photon shifts by ±ΔE (Stokes / anti-Stokes), so the Raman shift equals the IR absorption frequency. ② Selection rule: IR requires a change in dipole moment (∂μ/∂r ≠ 0), whereas Raman requires a change in polarizability (∂α/∂r ≠ 0, induced dipole m = αE). ③ Activity &amp; measurement: homonuclear diatomics (N₂, H₂) are Raman active only; in centrosymmetric CO₂, the symmetric stretch is Raman active only and the asymmetric stretch is IR active only (mutual exclusion principle). Raman uses visible/NIR light, allowing water as solvent and glass/quartz cells, though the signal is weak (≤ 0.001% of source).</div>
+  ③ 結果與量測比較：同一振動在兩者活性可相反 → 同核雙原子（N₂、Cl₂、H₂）只有 Raman 活性；CO₂ 對稱伸縮只有 Raman 活性、非對稱伸縮只有 IR 活性（有對稱中心分子適用 <b>mutual exclusion principle</b>；非對稱中心如 SO₂ 兩者皆可活性）。量測上 Raman 用可見光 → 水可當溶劑、可用玻璃／石英 cell，但散射訊號極弱（≤ 0.001% 光源）。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
   <div class="drawmini" data-def="q04"></div>
-  <p class="zh"><b>IR 是吸收，Raman 是散射；兩者量的是同一組振動能階，但選擇律剛好不同。</b>IR 由分子直接吸收頻率等於振動頻率的紅外光，條件是振動時偶極矩改變。Raman 由單色雷射把分子推到虛擬態（virtual state）後立刻散射出光，散射光少或多了一個振動能（Stokes / Anti-Stokes），條件是振動時極化率改變（<span class="m">m = αE，∂α/∂r ≠ 0</span>）。因此對稱的 CO₂ 伸縮只有在 Raman 出現、非對稱伸縮只有在 IR 出現，兩者互補。</p>
   <p class="en"><b>English：</b>IR is absorption requiring a change in dipole moment; Raman is inelastic scattering via a virtual state requiring a change in polarizability (m = αE, ∂α/∂r ≠ 0). Both give the same vibrational frequency (Raman shift = IR frequency), but their activities differ and complement each other.</p>
+  <p class="zh"><b>IR 是吸收，Raman 是散射；兩者量的是同一組振動能階，但選擇律剛好不同。</b>IR 由分子直接吸收頻率等於振動頻率的紅外光，條件是振動時偶極矩改變。Raman 由單色雷射把分子推到虛擬態（virtual state）後立刻散射出光，散射光少或多了一個振動能（Stokes / Anti-Stokes），條件是振動時極化率改變（<span class="m">m = αE，∂α/∂r ≠ 0</span>）。因此對稱的 CO₂ 伸縮只有在 Raman 出現、非對稱伸縮只有在 IR 出現，兩者互補。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -1392,22 +1421,22 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★ 記結論</span>
     <span class="qsrc">考古卷一（八）10% ＋ 筆記（六）（七）</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q05"><span>已掌握</span></label>
-    <div class="qen"><b>考卷一（八）：</b>[Multiple choice] Which signals belong to Raman inactive: (a) H₂ stretching vibration (b) SO₂ asymmetric stretching (c) CO₂ symmetric stretching (d) H₂O symmetric stretching (e) CO₂ asymmetric stretching.<br>
+    <div class="qen" lang="en"><b>考卷一（八）：</b>[Multiple choice] Which signals belong to Raman inactive: (a) H₂ stretching vibration (b) SO₂ asymmetric stretching (c) CO₂ symmetric stretching (d) H₂O symmetric stretching (e) CO₂ asymmetric stretching.<br>
 <b>考卷二（六）：</b>[Multiple choice] Which signals belong to Raman inactive: (a) H₂O asymmetric stretching (b) CO₂ out of plane bending (c) CO₂ symmetric stretching (d) SO₂ symmetric stretching (e) H₂ stretching vibration (f) CO₂ asymmetric stretching<br>
 <b>考卷二（七）：</b>[Multiple choice] Please select the correct item: (a) the energy of Stokes line is larger than that of Anti-Stokes line (b) Rayleigh scattering belongs to inelastic scattering (c) FTIR belongs to non-dispersive IR (d) depolarization ratio can be used to verify the symmetry of molecular structure</div>
+    <p class="qzh"><b>考卷一（八）</b>［選擇］哪些訊號屬於 Raman 不活性：(a) H₂ 伸縮振動 (b) SO₂ 非對稱伸縮 (c) CO₂ 對稱伸縮 (d) H₂O 對稱伸縮 (e) CO₂ 非對稱伸縮<br><b>考卷二（六）</b>［選擇］哪些訊號屬於 Raman 不活性：(a) H₂O 非對稱伸縮 (b) CO₂ 面外彎曲 (c) CO₂ 對稱伸縮 (d) SO₂ 對稱伸縮 (e) H₂ 伸縮振動 (f) CO₂ 非對稱伸縮<br><b>考卷二（七）</b>［選擇］選出正確的敘述：(a) Stokes 線的能量比 Anti-Stokes 線大 (b) Rayleigh 散射屬於非彈性散射 (c) FTIR 屬於非色散式 IR (d) 去偏振比可用來驗證分子結構的對稱性</p>
   </div>
 
   
   <div class="past-hit hot"><b>🔥 兩份考卷都考（10%+10%+10%）× CH5 星號：</b><b>考卷一（八）</b>考 5 選 Raman inactive，<b>考卷二（六）</b>加碼成 6 選（多出 CO₂ out of plane bending），<b>考卷二（七）</b>再考 Stokes/Rayleigh/FTIR/去偏振比！<br><b>⚠️ 筆記 p.4 勘誤提醒：</b>筆記旁鉛筆寫 <code>(a)(b)(f)</code> 誤把 (a) H₂O 非對稱伸縮選入——H₂O 是折線形無對稱中心，全模式皆 Raman active，正解應以綠色螢光筆標的 <b>(b)(f)</b> 為準！</div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：考卷一（八）→ <b>(e)</b>；考卷二（六）→ <b>(b)(f)</b>；考卷二（七）→ <b>(c)(d)</b>。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>Answers: Paper 1 (8) → <b>(e)</b>; Paper 2 (6) → <b>(b)(f)</b>; Paper 2 (7) → <b>(c)(d)</b>.</p><p>① Raman activity: H₂ stretching changes polarizability (active). CO₂ is centrosymmetric (mutual exclusion): its symmetric stretch is Raman active, whereas its asymmetric stretch and out-of-plane bending are IR active and therefore Raman inactive. SO₂ and H₂O are bent (noncentrosymmetric), so all their modes are both IR and Raman active.</p><p>② Energy &amp; elasticity: (a) is false because Stokes photons (hν<sub>ex</sub> − ΔE) have lower energy than anti-Stokes (hν<sub>ex</sub> + ΔE); (b) is false because Rayleigh scattering is elastic.</p><p>③ Instrumentation &amp; symmetry: (c) is true because FTIR uses an interferometer rather than a dispersive grating/prism; (d) is true because the depolarization ratio probes vibrational and molecular symmetry.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：考卷一（八）→ <b>(e)</b>；考卷二（六）→ <b>(b)(f)</b>；考卷二（七）→ <b>(c)(d)</b>。<br>
   ① Raman 活性判別（兩題 Raman inactive）：H₂ 伸縮會改變極化率 α → Raman active（不選）；CO₂ 有對稱中心（適用互斥原理），對稱伸縮只改 α → Raman active（不選），<b>非對稱伸縮與彎曲（out of plane bending）會改變偶極矩（IR active）→ 互斥為 Raman inactive → 選考卷一 (e)、考卷二 (b)(f)</b>；SO₂ 與 H₂O 為折線形（無對稱中心），所有基本振動皆同時具 IR 與 Raman 活性（不選）。<br>
   ② 光子能量與散射彈性（考卷二（七）(a)(b)）：(a) ✗ Stokes 光子能量 hν<sub>ex</sub> − ΔE <b>小於</b> Anti-Stokes 的 hν<sub>ex</sub> + ΔE（較大的是強度，不是光子能量）；(b) ✗ Rayleigh 散射前後頻率不變 → 屬<b>彈性散射（elastic scattering）</b>。<br>
-  ③ 儀器與結構驗證（考卷二（七）(c)(d)）：(c) ✓ FTIR 用麥克森干涉儀（Michelson interferometer），不靠稜鏡或光柵分光 → 屬 <b>non-dispersive IR</b>；(d) ✓ 去偏振比 p = I⊥/I∥ 隨振動對稱性改變（CCl₄ 459 cm⁻¹ p = 0.005 vs 218/314 cm⁻¹ p ≈ 0.75）→ 可驗證分子結構對稱性。<br>
-  <b>English：</b>Answers: Paper 1 (8) → <b>(e)</b>; Paper 2 (6) → <b>(b)(f)</b>; Paper 2 (7) → <b>(c)(d)</b>. ① Raman activity: H₂ stretching changes polarizability (active). CO₂ is centrosymmetric (mutual exclusion): its symmetric stretch is Raman active, whereas its asymmetric stretch and out-of-plane bending are IR active and therefore Raman inactive. SO₂ and H₂O are bent (noncentrosymmetric), so all their modes are both IR and Raman active. ② Energy &amp; elasticity: (a) is false because Stokes photons (hν<sub>ex</sub> − ΔE) have lower energy than anti-Stokes (hν<sub>ex</sub> + ΔE); (b) is false because Rayleigh scattering is elastic. ③ Instrumentation &amp; symmetry: (c) is true because FTIR uses an interferometer rather than a dispersive grating/prism; (d) is true because the depolarization ratio probes vibrational and molecular symmetry.</div>
+  ③ 儀器與結構驗證（考卷二（七）(c)(d)）：(c) ✓ FTIR 用麥克森干涉儀（Michelson interferometer），不靠稜鏡或光柵分光 → 屬 <b>non-dispersive IR</b>；(d) ✓ 去偏振比 p = I⊥/I∥ 隨振動對稱性改變（CCl₄ 459 cm⁻¹ p = 0.005 vs 218/314 cm⁻¹ p ≈ 0.75）→ 可驗證分子結構對稱性。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
-  <p class="zh"><b>三題答案依序為 (e)、(b)(f)、(c)(d)。</b>判 Raman inactive 只抓一條：<span class="m">有對稱中心的 CO₂，只要 IR 看得到的（非對稱伸縮、彎曲）在 Raman 就看不到</span>；H₂ 與折線形的 SO₂、H₂O 都有 Raman 活性。第三題則考四個觀念陷阱：Stokes 能量其實較小、Rayleigh 是彈性散射、FTIR 不用色散分光（non-dispersive）、去偏振比可驗對稱性。</p>
   <p class="en"><b>English：</b>Answers: (e); (b)(f); (c)(d). Only the IR-active modes of centrosymmetric CO₂ (asymmetric stretch and bending) are Raman inactive by mutual exclusion; H₂, SO₂, and H₂O modes are all Raman active. In the third question, Stokes has lower photon energy, Rayleigh is elastic, FTIR is non-dispersive, and the depolarization ratio verifies symmetry.</p>
+  <p class="zh"><b>三題答案依序為 (e)、(b)(f)、(c)(d)。</b>判 Raman inactive 只抓一條：<span class="m">有對稱中心的 CO₂，只要 IR 看得到的（非對稱伸縮、彎曲）在 Raman 就看不到</span>；H₂ 與折線形的 SO₂、H₂O 都有 Raman 活性。第三題則考四個觀念陷阱：Stokes 能量其實較小、Rayleigh 是彈性散射、FTIR 不用色散分光（non-dispersive）、去偏振比可驗對稱性。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -1506,19 +1535,19 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★ 懂一個觀念</span>
     <span class="qsrc">CH6 ☆ p.5–7（mech of thermobalance）</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q06"><span>已掌握</span></label>
-    <div class="qen">Explain the mechanism and function of a thermobalance in thermogravimetric analysis (TGA), including its null-balance feedback system and design requirements.</div>
+    <div class="qen" lang="en">Explain the mechanism and function of a thermobalance in thermogravimetric analysis (TGA), including its null-balance feedback system and design requirements.</div>
+    <p class="qzh">說明熱重分析（TGA）中熱天平的機制與功能，包括歸零平衡回授系統與設計要求。</p>
   </div>
 
-  <div class="ans"><b class="lab">考卷寫法</b>結論：熱天平（thermobalance）利用<b>光電偵測＋電磁歸零回授（null-balance）</b>連續量測樣品質量變化，並確保<b>天平本體與加熱爐熱隔離</b>。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① A thermobalance continuously records sample mass versus temperature (or time) in a controlled atmosphere, typically using 1–100 mg samples (range &lt;1 mg to 100 g) with sensitivity down to 0.1 μg; the sample holder is inside the furnace, while the rest of the balance must be thermally isolated from the furnace.</p><p>② In the null-balance system (Fig. 31-1), a change in sample mass deflects beam A, moving a light shutter between a lamp and one of two photodiodes (D). The resulting current imbalance is amplified (G) and fed to coil E inside permanent magnet F, generating a magnetic restoring force to return the beam to its original (null) position.</p><p>③ The amplified current required to maintain balance is proportional to the mass change and is converted into mass-loss data (H, I) plotted against temperature (J).</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：熱天平（thermobalance）利用<b>光電偵測＋電磁歸零回授（null-balance）</b>連續量測樣品質量變化，並確保<b>天平本體與加熱爐熱隔離</b>。<br>
   ① 基本功能與規格：在控溫與控制氣氛下連續記錄樣品「質量對溫度（或時間）」曲線；樣品量常用 <b>1–100 mg</b>（商業機型範圍 &lt;1 mg 至 100 g），靈敏度高達 <b>0.1 μg</b>；設計關鍵是<b>樣品盤在爐內，但天平本體必須與加熱爐熱隔離</b>。<br>
   ② 歸零天平回授機制（Null-balance，Fig. 31-1）：樣品失重使天平橫樑 A 偏轉 → 光遮斷片（light shutter）擋住燈泡照向雙光電二極體 D 的光 → 不平衡電流經放大器 G 送進位在永久磁鐵 F 間的線圈 E → 產生電磁回復力把橫樑拉回原位（null position）。<br>
-  ③ 訊號輸出：維持歸零所需的「放大後電流」正比於質量變化，經資料處理系統（H、I）轉成質量或失重數據，對溫度即時作圖（J）或儲存。<br>
-  <b>English：</b>① A thermobalance continuously records sample mass versus temperature (or time) in a controlled atmosphere, typically using 1–100 mg samples (range &lt;1 mg to 100 g) with sensitivity down to 0.1 μg; the sample holder is inside the furnace, while the rest of the balance must be thermally isolated from the furnace. ② In the null-balance system (Fig. 31-1), a change in sample mass deflects beam A, moving a light shutter between a lamp and one of two photodiodes (D). The resulting current imbalance is amplified (G) and fed to coil E inside permanent magnet F, generating a magnetic restoring force to return the beam to its original (null) position. ③ The amplified current required to maintain balance is proportional to the mass change and is converted into mass-loss data (H, I) plotted against temperature (J).</div>
+  ③ 訊號輸出：維持歸零所需的「放大後電流」正比於質量變化，經資料處理系統（H、I）轉成質量或失重數據，對溫度即時作圖（J）或儲存。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
   <div class="drawmini" data-def="q06"></div>
-  <p class="zh"><b>熱天平在控溫與控制氣氛下連續稱重，靠光電與電磁回授維持橫樑歸零。</b>樣品盤放在爐內，其餘天平機構須與高溫爐體熱隔離，通常處理 1–100 mg 樣品且靈敏度可達 0.1 μg。樣品失重使橫樑偏轉並改變雙光電二極體受光，放大後的不平衡電流送入永久磁鐵中的線圈產生回復力拉回橫樑，滿足 <span class="m">I<sub>coil</sub> ∝ Δm</span>，最後將此電流換算成質量對溫度曲線。</p>
   <p class="en"><b>English：</b>A thermobalance (1–100 mg, 0.1 μg sensitivity) keeps the sample in the furnace while thermally isolating the balance. Mass loss deflects beam A and unbalances photodiode pair D; the amplified current drives coil E in magnet F to restore the null position, and that restoring current is converted into a mass-vs.-temperature plot.</p>
+  <p class="zh"><b>熱天平在控溫與控制氣氛下連續稱重，靠光電與電磁回授維持橫樑歸零。</b>樣品盤放在爐內，其餘天平機構須與高溫爐體熱隔離，通常處理 1–100 mg 樣品且靈敏度可達 0.1 μg。樣品失重使橫樑偏轉並改變雙光電二極體受光，放大後的不平衡電流送入永久磁鐵中的線圈產生回復力拉回橫樑，滿足 <span class="m">I<sub>coil</sub> ∝ Δm</span>，最後將此電流換算成質量對溫度曲線。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -1585,19 +1614,19 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★ 懂一個觀念</span>
     <span class="qsrc">CH6 ☆ p.18–20（DTA / TC）</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q07"><span>已掌握</span></label>
-    <div class="qen">Describe the principle and apparatus of differential thermal analysis (DTA), including ΔT = Ts − Tr and the roles of the sample and reference thermocouples (Es and ΔE).</div>
+    <div class="qen" lang="en">Describe the principle and apparatus of differential thermal analysis (DTA), including ΔT = Ts − Tr and the roles of the sample and reference thermocouples (Es and ΔE).</div>
+    <p class="qzh">描述示差熱分析（DTA）的原理與儀器，包括 ΔT = T<sub>s</sub> − T<sub>r</sub>，以及樣品與參考熱電偶（E<sub>s</sub> 與 ΔE）的作用。</p>
   </div>
 
-  <div class="ans"><b class="lab">考卷寫法</b>結論：示差熱分析（DTA）將樣品（S）與惰性參考物（R）置於<b>同一加熱爐</b>做線性升溫，量測溫差 <b>ΔT = T<sub>s</sub> − T<sub>r</sub></b> 對樣品溫度 T<sub>s</sub> 作圖，主要用於<b>定性</b>判斷轉變溫度。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① In differential thermal analysis (DTA), a sample (S) and an inert reference (R) are heated together in a single furnace so that sample temperature T<sub>s</sub> rises linearly with time, while the temperature difference ΔT = T<sub>s</sub> − T<sub>r</sub> is plotted against T<sub>s</sub> to obtain a differential thermogram.</p><p>② The digitized sample thermocouple voltage E<sub>s</sub> feeds a computer to regulate furnace current for linear heating and is converted to T<sub>s</sub> (x-axis), whereas the differential voltage ΔE across the sample and reference thermocouples is amplified and converted to ΔT (y-axis).</p><p>③ The apparatus (Fig. 31-6) consists of a sample atmosphere dome, furnace, heat shield, cooling jacket, S and R holders, and three thermocouples (sample TC, reference TC, and furnace control TC). Because DTA records temperature difference rather than heat flow, it is mainly a qualitative technique.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：示差熱分析（DTA）將樣品（S）與惰性參考物（R）置於<b>同一加熱爐</b>做線性升溫，量測溫差 <b>ΔT = T<sub>s</sub> − T<sub>r</sub></b> 對樣品溫度 T<sub>s</sub> 作圖，主要用於<b>定性</b>判斷轉變溫度。<br>
   ① 原理與公式：以受控溫度程式同時加熱樣品與惰性參考物，使樣品溫度 T<sub>s</sub> 隨時間線性上升，並連續記錄兩者溫差 <b>ΔT = T<sub>s</sub> − T<sub>r</sub></b> 對 T<sub>s</sub> 的關係圖（differential thermogram）。<br>
   ② 雙熱電偶訊號（TC = thermocouple，監測 S 與 R 溫度）：樣品熱電偶數位電壓 <b>E<sub>s</sub></b> 送入電腦控制加熱爐電流以維持線性升溫，並換算成橫軸 <b>T<sub>s</sub></b>；樣品與參考物熱電偶串聯的差動電壓 <b>ΔE</b> 經放大後換算成縱軸 <b>ΔT</b>。<br>
-  ③ 儀器結構與特性（Fig. 31-6，p.20）：單一爐體包含樣品氣氛（sample atmosphere）、加熱爐與加熱導線（furnace &amp; heater leads）、隔熱罩（heat shield）、冷卻夾套（cooling jacket）、S 與 R 樣品槽，以及<b>三組熱電偶</b>（Sample TC、Reference TC、Furnace control TC）。相較於 DSC 量能量差，DTA 量測溫差，因此主要屬於<b>定性</b>分析技術。<br>
-  <b>English：</b>① In differential thermal analysis (DTA), a sample (S) and an inert reference (R) are heated together in a single furnace so that sample temperature T<sub>s</sub> rises linearly with time, while the temperature difference ΔT = T<sub>s</sub> − T<sub>r</sub> is plotted against T<sub>s</sub> to obtain a differential thermogram. ② The digitized sample thermocouple voltage E<sub>s</sub> feeds a computer to regulate furnace current for linear heating and is converted to T<sub>s</sub> (x-axis), whereas the differential voltage ΔE across the sample and reference thermocouples is amplified and converted to ΔT (y-axis). ③ The apparatus (Fig. 31-6) consists of a sample atmosphere dome, furnace, heat shield, cooling jacket, S and R holders, and three thermocouples (sample TC, reference TC, and furnace control TC). Because DTA records temperature difference rather than heat flow, it is mainly a qualitative technique.</div>
+  ③ 儀器結構與特性（Fig. 31-6，p.20）：單一爐體包含樣品氣氛（sample atmosphere）、加熱爐與加熱導線（furnace &amp; heater leads）、隔熱罩（heat shield）、冷卻夾套（cooling jacket）、S 與 R 樣品槽，以及<b>三組熱電偶</b>（Sample TC、Reference TC、Furnace control TC）。相較於 DSC 量能量差，DTA 量測溫差，因此主要屬於<b>定性</b>分析技術。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
   <div class="drawmini" data-def="q07"></div>
-  <p class="zh"><b>DTA 把樣品和惰性參考物放在同一座爐子裡線性升溫，並將兩者的溫差對樣品溫度作圖。</b>核心定義為 <span class="m">ΔT = T<sub>s</sub> − T<sub>r</sub></span>。樣品熱電偶的電壓 E<sub>s</sub> 一方面回授給電腦控溫，一方面換算成橫軸 T<sub>s</sub>；樣品與參考物熱電偶串聯的差動電壓 ΔE 則放大換算成縱軸 ΔT，用來定性辨認熔化、結晶等熱轉變溫度。</p>
   <p class="en"><b>English：</b>DTA heats a sample (S) and an inert reference (R) together in one furnace and plots ΔT = T<sub>s</sub> − T<sub>r</sub> against T<sub>s</sub>. Sample thermocouple voltage E<sub>s</sub> controls furnace heating and gives the x-axis (T<sub>s</sub>), while the differential thermocouple voltage ΔE is amplified to give the y-axis (ΔT) for qualitative transition detection.</p>
+  <p class="zh"><b>DTA 把樣品和惰性參考物放在同一座爐子裡線性升溫，並將兩者的溫差對樣品溫度作圖。</b>核心定義為 <span class="m">ΔT = T<sub>s</sub> − T<sub>r</sub></span>。樣品熱電偶的電壓 E<sub>s</sub> 一方面回授給電腦控溫，一方面換算成橫軸 T<sub>s</sub>；樣品與參考物熱電偶串聯的差動電壓 ΔE 則放大換算成縱軸 ΔT，用來定性辨認熔化、結晶等熱轉變溫度。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -1662,21 +1691,21 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★ 懂一個觀念</span>
     <span class="qsrc">CH6 ☆☆☆ p.21（三顆星！）＋ p.22</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q08"><span>已掌握</span></label>
-    <div class="qen">Sketch a typical differential thermogram (DTA curve) of a polymer heated from room temperature to decomposition, label Tg, Tc, Tm, oxidation, and decomposition, and explain each feature.</div>
+    <div class="qen" lang="en">Sketch a typical differential thermogram (DTA curve) of a polymer heated from room temperature to decomposition, label Tg, Tc, Tm, oxidation, and decomposition, and explain each feature.</div>
+    <p class="qzh">畫出高分子從室溫加熱到分解的典型示差熱分析圖（DTA 曲線），標出 T<sub>g</sub>、T<sub>c</sub>、T<sub>m</sub>、氧化與分解，並解釋每個特徵。</p>
   </div>
 
-  <div class="ans"><b class="lab">考卷寫法</b>結論：以縱軸 <b>ΔT（Exothermic ↑ 放熱向上、Endothermic ↓ 吸熱向下）</b>對溫度 T 作圖，由室溫升溫依序出現 <b>① T<sub>g</sub>（向下階梯）、② T<sub>c</sub>（向上放熱峰）、③ T<sub>m</sub>（向下吸熱峰）、④ Oxidation（向上放熱峰，惰性氣氛下為虛線 No oxidation）、⑤ Decomposition（高溫向下分解）</b>。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>Plot ΔT = T<sub>s</sub> − T<sub>r</sub> versus temperature with exothermic events upward and endothermic events downward.</p><p>① T<sub>g</sub> (glass transition): a downward baseline step because heat capacity C<sub>p</sub> changes as the polymer turns from glassy to rubbery with zero enthalpy change (ΔH = 0), so no peak appears.</p><p>② T<sub>c</sub> (crystallization): an upward exothermic peak as mobile polymer chains above T<sub>g</sub> organize into crystals and release heat (T<sub>s</sub> &gt; T<sub>r</sub>).</p><p>③ T<sub>m</sub> (melting): a downward endothermic peak as crystals absorb latent heat to melt (T<sub>s</sub> &lt; T<sub>r</sub>).</p><p>④ Oxidation: an upward exothermic peak in air or O<sub>2</sub>, replaced by a flat dashed "No oxidation" baseline under inert gas (N<sub>2</sub>).</p><p>⑤ Decomposition: high-temperature breakdown, shown as a downward endothermic descent (may be endothermic or exothermic depending on the reaction).</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：以縱軸 <b>ΔT（Exothermic ↑ 放熱向上、Endothermic ↓ 吸熱向下）</b>對溫度 T 作圖，由室溫升溫依序出現 <b>① T<sub>g</sub>（向下階梯）、② T<sub>c</sub>（向上放熱峰）、③ T<sub>m</sub>（向下吸熱峰）、④ Oxidation（向上放熱峰，惰性氣氛下為虛線 No oxidation）、⑤ Decomposition（高溫向下分解）</b>。<br>
   ① <b>T<sub>g</sub>（Glass transition，玻璃轉移）</b>：基線往吸熱方向（向下）階梯位移。非晶區由硬脆玻璃態轉為柔軟橡膠態，鏈段開始協同運動，因熱容量 C<sub>p</sub> 改變且<b>無潛熱（ΔH = 0）</b>，故只見基線階梯而不出峰。<br>
   ② <b>T<sub>c</sub>（Crystallization，冷結晶）</b>：<b>向上放熱峰（Exothermic）</b>。溫度過 T<sub>g</sub> 後高分子鏈具備移動能力，排成規則晶體釋放結晶熱（T<sub>s</sub> &gt; T<sub>r</sub>）。<br>
   ③ <b>T<sub>m</sub>（Melting，熔化）</b>：<b>向下吸熱峰（Endothermic）</b>。晶區熔化成無序液體需吸收熔化潛熱，使樣品溫度落後參考物（T<sub>s</sub> &lt; T<sub>r</sub>）。<br>
   ④ <b>Oxidation（氧化）</b>：在空氣／氧氣中與氧反應釋熱，形成<b>向上放熱峰</b>；若改通惰性氣氛（如 N<sub>2</sub>），則沿平坦虛線 <b>No oxidation</b> 通過。<br>
-  ⑤ <b>Decomposition（分解）</b>：高溫發生化學裂解，圖中通常向吸熱方向下降（實際依分解反應可為吸熱或放熱）。<br>
-  <b>English：</b>Plot ΔT = T<sub>s</sub> − T<sub>r</sub> versus temperature with exothermic events upward and endothermic events downward. ① T<sub>g</sub> (glass transition): a downward baseline step because heat capacity C<sub>p</sub> changes as the polymer turns from glassy to rubbery with zero enthalpy change (ΔH = 0), so no peak appears. ② T<sub>c</sub> (crystallization): an upward exothermic peak as mobile polymer chains above T<sub>g</sub> organize into crystals and release heat (T<sub>s</sub> &gt; T<sub>r</sub>). ③ T<sub>m</sub> (melting): a downward endothermic peak as crystals absorb latent heat to melt (T<sub>s</sub> &lt; T<sub>r</sub>). ④ Oxidation: an upward exothermic peak in air or O<sub>2</sub>, replaced by a flat dashed "No oxidation" baseline under inert gas (N<sub>2</sub>). ⑤ Decomposition: high-temperature breakdown, shown as a downward endothermic descent (may be endothermic or exothermic depending on the reaction).</div>
+  ⑤ <b>Decomposition（分解）</b>：高溫發生化學裂解，圖中通常向吸熱方向下降（實際依分解反應可為吸熱或放熱）。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
   <div class="drawmini" data-def="q08"></div>
-  <p class="zh"><b>縱軸 ΔT 採放熱朝上、吸熱朝下，隨溫度升高依序畫出 T<sub>g</sub> 階梯、T<sub>c</sub> 上峰、T<sub>m</sub> 下峰、氧化上峰與高溫分解。</b>在 T<sub>g</sub> 時分子鏈段開始運動使熱容量改變，但因無潛熱 <span class="m">ΔH = 0</span>，只呈現向下的基線階梯而非尖峰。接著結晶放熱向上、熔化吸熱向下、空氣中氧化放熱向上（無氧氣時沿 No oxidation 虛線走），最後於高溫分解裂解。</p>
   <p class="en"><b>English：</b>With exothermic upward and endothermic downward, draw ① a downward baseline step at T<sub>g</sub> (C<sub>p</sub> changes, ΔH = 0), ② an upward crystallization peak (T<sub>c</sub>), ③ a downward melting peak (T<sub>m</sub>), ④ an upward oxidation peak in air (or dashed "No oxidation" baseline in N<sub>2</sub>), and ⑤ high-temperature decomposition.</p>
+  <p class="zh"><b>縱軸 ΔT 採放熱朝上、吸熱朝下，隨溫度升高依序畫出 T<sub>g</sub> 階梯、T<sub>c</sub> 上峰、T<sub>m</sub> 下峰、氧化上峰與高溫分解。</b>在 T<sub>g</sub> 時分子鏈段開始運動使熱容量改變，但因無潛熱 <span class="m">ΔH = 0</span>，只呈現向下的基線階梯而非尖峰。接著結晶放熱向上、熔化吸熱向下、空氣中氧化放熱向上（無氧氣時沿 No oxidation 虛線走），最後於高溫分解裂解。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -1740,19 +1769,19 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★ 懂一個觀念</span>
     <span class="qsrc">CH6 ☆ p.26–27（Power-Compensated DSC）</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q09"><span>已掌握</span></label>
-    <div class="qen">Explain the principle and instrumentation of power-compensated DSC, and compare it with DTA and heat-flux DSC.</div>
+    <div class="qen" lang="en">Explain the principle and instrumentation of power-compensated DSC, and compare it with DTA and heat-flux DSC.</div>
+    <p class="qzh">說明功率補償式 DSC 的原理與儀器，並與 DTA、熱通量式 DSC 比較。</p>
   </div>
 
-  <div class="ans"><b class="lab">考卷寫法</b>結論：DSC 屬於<b>定量</b>量熱法（測能量／熱流差），與定性測溫差的 DTA 不同；其中<b>功率補償式 DSC</b> 靠兩組獨立小加熱器維持 <b>T<sub>s</sub> = T<sub>r</sub></b> 並記錄補償功率差，<b>熱通量式 DSC</b> 則用單一加熱器與康銅盤由溫差換算熱流差。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① In power-compensated DSC (Fig. 31-11), two small independent heating units and platinum resistance thermometers embedded in a large temperature-controlled heat sink keep the sample and reference at equal temperature (T<sub>s</sub> = T<sub>r</sub>) during linear heating/cooling, and the power difference needed to maintain T<sub>s</sub> = T<sub>r</sub> is recorded against programmed temperature. Its small heaters give rapid response and higher resolution (well suited for kinetics), though sensitivity is lower than heat-flux DSC.</p><p>② Unlike DTA, which qualitatively measures temperature difference (ΔT = T<sub>s</sub> − T<sub>r</sub>), DSC is a quantitative calorimetric method measuring heat-flow/energy differences (giving ΔH).</p><p>③ Heat-flux DSC (Fig. 31-12) uses a single heating unit and a constantan thermoelectric disk; Chromel–constantan area thermocouples sense the temperature difference proportional to differential heat flow, while a Chromel–alumel junction estimates sample temperature (also used by MDSC).</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：DSC 屬於<b>定量</b>量熱法（測能量／熱流差），與定性測溫差的 DTA 不同；其中<b>功率補償式 DSC</b> 靠兩組獨立小加熱器維持 <b>T<sub>s</sub> = T<sub>r</sub></b> 並記錄補償功率差，<b>熱通量式 DSC</b> 則用單一加熱器與康銅盤由溫差換算熱流差。<br>
   ① <b>功率補償式 DSC（Power-compensated DSC，p.26–27，Fig. 31-11）</b>：樣品槽與參考槽各有<b>獨立的小型加熱器（Pt resistance heaters）</b>與<b>鉑電阻溫度計（Pt resistance thermometers）</b>，共同嵌入大型控溫熱沉（heat sink）中。程式升溫（或降溫）時即時調整兩側功率以維持 <b>T<sub>s</sub> = T<sub>r</sub></b>，並直接記錄<b>補償功率差（power difference）</b>對溫度作圖。因加熱單元極小，<b>反應速度快、解析度高</b>，特別適合動力學研究，但<b>靈敏度較熱通量式低</b>。<br>
   ② <b>與 DTA 比較（p.24）</b>：DTA 將樣品與參考物置於單一爐中，記錄溫差 <b>ΔT = T<sub>s</sub> − T<sub>r</sub></b>，主要用於<b>定性</b>找轉變溫度；DSC 記錄熱流／能量差，對時間積分可直接定量求得焓變 <b>ΔH</b>。<br>
-  ③ <b>與熱通量式 DSC 比較（Heat-flux DSC，p.29–30，Fig. 31-12）</b>：熱通量式僅用<b>單一加熱器</b>，透過<b>康銅（constantan）熱電盤</b>將熱傳給樣品盤與參考盤，利用盤下 <b>Chromel–constantan 面積熱電偶</b>量測兩側溫差並比例換算為熱流差，另由 <b>Chromel–alumel 接點</b>量測樣品溫度（MDSC 即沿用此結構）。相較之下，熱通量式靈敏度較高，但反應時間較慢、解析度較低。<br>
-  <b>English：</b>① In power-compensated DSC (Fig. 31-11), two small independent heating units and platinum resistance thermometers embedded in a large temperature-controlled heat sink keep the sample and reference at equal temperature (T<sub>s</sub> = T<sub>r</sub>) during linear heating/cooling, and the power difference needed to maintain T<sub>s</sub> = T<sub>r</sub> is recorded against programmed temperature. Its small heaters give rapid response and higher resolution (well suited for kinetics), though sensitivity is lower than heat-flux DSC. ② Unlike DTA, which qualitatively measures temperature difference (ΔT = T<sub>s</sub> − T<sub>r</sub>), DSC is a quantitative calorimetric method measuring heat-flow/energy differences (giving ΔH). ③ Heat-flux DSC (Fig. 31-12) uses a single heating unit and a constantan thermoelectric disk; Chromel–constantan area thermocouples sense the temperature difference proportional to differential heat flow, while a Chromel–alumel junction estimates sample temperature (also used by MDSC).</div>
+  ③ <b>與熱通量式 DSC 比較（Heat-flux DSC，p.29–30，Fig. 31-12）</b>：熱通量式僅用<b>單一加熱器</b>，透過<b>康銅（constantan）熱電盤</b>將熱傳給樣品盤與參考盤，利用盤下 <b>Chromel–constantan 面積熱電偶</b>量測兩側溫差並比例換算為熱流差，另由 <b>Chromel–alumel 接點</b>量測樣品溫度（MDSC 即沿用此結構）。相較之下，熱通量式靈敏度較高，但反應時間較慢、解析度較低。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
   <div class="drawmini" data-def="q09"></div>
-  <p class="zh"><b>功率補償式 DSC 用兩組獨立小加熱器維持樣品與參考物同溫，直接記錄多補或少補的功率差。</b>因採微型加熱單元配鉑電阻溫度計，滿足 <span class="m">T<sub>s</sub> = T<sub>r</sub> → 測 ΔP</span>，反應最快且解析度高，適合動力學實驗，但靈敏度低於熱通量式 DSC。熱通量式 DSC 改用單一加熱器透過康銅盤傳熱，從溫差換算熱流差；DTA 則停留在記錄溫差 ΔT，主要做定性判斷。</p>
   <p class="en"><b>English：</b>Power-compensated DSC uses two small independent heaters and Pt thermometers in a heat sink to keep T<sub>s</sub> = T<sub>r</sub> and record the power difference (fast response, high resolution, lower sensitivity). Heat-flux DSC uses one heater and a constantan disk to convert a thermocouple ΔT into heat flow, whereas DTA qualitatively records ΔT.</p>
+  <p class="zh"><b>功率補償式 DSC 用兩組獨立小加熱器維持樣品與參考物同溫，直接記錄多補或少補的功率差。</b>因採微型加熱單元配鉑電阻溫度計，滿足 <span class="m">T<sub>s</sub> = T<sub>r</sub> → 測 ΔP</span>，反應最快且解析度高，適合動力學實驗，但靈敏度低於熱通量式 DSC。熱通量式 DSC 改用單一加熱器透過康銅盤傳熱，從溫差換算熱流差；DTA 則停留在記錄溫差 ΔT，主要做定性判斷。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -1854,19 +1883,19 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★★ 需推導</span>
     <span class="qsrc">CH6 ☆ p.37（How to calibrate/calculate DSC）＋ p.39</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q10"><span>已掌握</span></label>
-    <div class="qen">How is a DSC instrument calibrated (baseline, heat flow, and temperature calibration), and how is the cell constant used to calculate enthalpy of fusion (ΔHf) and polymer crystallinity?</div>
+    <div class="qen" lang="en">How is a DSC instrument calibrated (baseline, heat flow, and temperature calibration), and how is the cell constant used to calculate enthalpy of fusion (ΔHf) and polymer crystallinity?</div>
+    <p class="qzh">DSC 儀器如何校正（基線、熱流、溫度）？如何用 cell constant（儀器常數）計算熔化焓 ΔH<sub>f</sub> 與高分子結晶度？</p>
   </div>
 
-  <div class="ans"><b class="lab">考卷寫法</b>結論：DSC 校正依序為<b>無盤基線校正 → 銦（Indium）熱流校正求 cell constant → 銦／多標準品溫度校正</b>，再以 <b>Fractional crystallinity = (ΔH<sub>f</sub>)<sub>sample</sub> / (ΔH<sub>f</sub>)<sub>crystal</sub></b> 計算結晶分率。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① Baseline calibration is run with no pans in place over the target temperature range; the computer stores the baseline slope and offset and subtracts them from subsequent sample runs.</p><p>② Heat flow calibration is performed by melting a known mass of a standard—most commonly indium—in the sample pan against an empty reference pan; relating the melting peak area to indium's known enthalpy of fusion yields the cell constant, which converts a sample's melting peak area into (ΔH<sub>f</sub>)<sub>sample</sub>.</p><p>③ Temperature calibration uses the known melting point of indium, and multiple standards are used over a wider temperature range.</p><p>④ Polymer crystallinity is calculated using Eq. 31-2: Fractional crystallinity = (ΔH<sub>f</sub>)<sub>sample</sub> / (ΔH<sub>f</sub>)<sub>crystal</sub> (for example, PET with ΔH<sub>f</sub> = 42.0 J/g and (ΔH<sub>f</sub>)<sub>crystal</sub> = 140 J/g gives 42.0/140 = 0.300, or 30.0%).</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：DSC 校正依序為<b>無盤基線校正 → 銦（Indium）熱流校正求 cell constant → 銦／多標準品溫度校正</b>，再以 <b>Fractional crystallinity = (ΔH<sub>f</sub>)<sub>sample</sub> / (ΔH<sub>f</sub>)<sub>crystal</sub></b> 計算結晶分率。<br>
   ① <b>Baseline calibration（基線校正）</b>：在<b>不放任何樣品盤與參考盤（no pans in place）</b>下掃描目標溫度範圍，記錄基線的斜率（slope）與偏移（offset），電腦儲存後於後續樣品掃描中自動扣除，以消除背景誤差。<br>
   ② <b>Heat flow calibration（熱流校正）</b>：於樣品盤放入已知質量的標準品——最常用 <b>Indium（銦）</b>——對<b>空參考盤</b>進行熔化掃描。將實測熔化峰面積對照銦的已知熔化焓求得儀器校正因子 <b>cell constant</b>，即可把未知樣品的熔化峰面積定量換算成樣品熔化焓 <b>(ΔH<sub>f</sub>)<sub>sample</sub></b>。<br>
   ③ <b>Temperature calibration（溫度校正）</b>：利用 Indium 已知熔點校正溫度軸；若量測涵蓋較寬溫區，則以多個已知熔點的標準品校正溫度軸。<br>
-  ④ <b>結晶度計算（Eq. 31-2，p.39）</b>：<b>Fractional crystallinity = (ΔH<sub>f</sub>)<sub>sample</sub> / (ΔH<sub>f</sub>)<sub>crystal</sub></b>。例如測得 PET 樣品 ΔH<sub>f</sub> = 42.0 J/g，已知 100% 結晶 PET 為 140 J/g，則結晶分率 = 42.0 / 140 = <b>0.300（30.0%）</b>。<br>
-  <b>English：</b>① Baseline calibration is run with no pans in place over the target temperature range; the computer stores the baseline slope and offset and subtracts them from subsequent sample runs. ② Heat flow calibration is performed by melting a known mass of a standard—most commonly indium—in the sample pan against an empty reference pan; relating the melting peak area to indium's known enthalpy of fusion yields the cell constant, which converts a sample's melting peak area into (ΔH<sub>f</sub>)<sub>sample</sub>. ③ Temperature calibration uses the known melting point of indium, and multiple standards are used over a wider temperature range. ④ Polymer crystallinity is calculated using Eq. 31-2: Fractional crystallinity = (ΔH<sub>f</sub>)<sub>sample</sub> / (ΔH<sub>f</sub>)<sub>crystal</sub> (for example, PET with ΔH<sub>f</sub> = 42.0 J/g and (ΔH<sub>f</sub>)<sub>crystal</sub> = 140 J/g gives 42.0/140 = 0.300, or 30.0%).</div>
+  ④ <b>結晶度計算（Eq. 31-2，p.39）</b>：<b>Fractional crystallinity = (ΔH<sub>f</sub>)<sub>sample</sub> / (ΔH<sub>f</sub>)<sub>crystal</sub></b>。例如測得 PET 樣品 ΔH<sub>f</sub> = 42.0 J/g，已知 100% 結晶 PET 為 140 J/g，則結晶分率 = 42.0 / 140 = <b>0.300（30.0%）</b>。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
-  <p class="zh"><b>DSC 先不放盤扣除基線斜率與偏移，再用銦（Indium）同時校正溫度軸並求得 cell constant 來換算熔化焓，最後用熔化焓比值求結晶度。</b>實測樣品熔化峰面積乘上 cell constant 除以樣品質量即可得 (ΔH<sub>f</sub>)<sub>sample</sub>，再套用 <span class="m">Fractional crystallinity = (ΔH<sub>f</sub>)<sub>sample</sub> / (ΔH<sub>f</sub>)<sub>crystal</sub></span>（如 PET：42.0 / 140 = 0.300 = 30.0%）。</p>
   <p class="en"><b>English：</b>Run a pan-free baseline calibration (slope/offset subtraction), then melt indium against an empty reference pan to calibrate temperature and determine the cell constant. Multiply sample peak area by the cell constant to find (ΔH<sub>f</sub>)<sub>sample</sub>, and divide by (ΔH<sub>f</sub>)<sub>crystal</sub> to obtain fractional crystallinity.</p>
+  <p class="zh"><b>DSC 先不放盤扣除基線斜率與偏移，再用銦（Indium）同時校正溫度軸並求得 cell constant 來換算熔化焓，最後用熔化焓比值求結晶度。</b>實測樣品熔化峰面積乘上 cell constant 除以樣品質量即可得 (ΔH<sub>f</sub>)<sub>sample</sub>，再套用 <span class="m">Fractional crystallinity = (ΔH<sub>f</sub>)<sub>sample</sub> / (ΔH<sub>f</sub>)<sub>crystal</sub></span>（如 PET：42.0 / 140 = 0.300 = 30.0%）。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -1937,21 +1966,21 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★★ 需推導</span>
     <span class="qsrc">考古卷一（六）10%</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q11"><span>已掌握</span></label>
-    <div class="qen">Please write the mechanism of modulated DSC (MDSC) and explain the difference in MDSC signal compared to that of traditional DSC.</div>
+    <div class="qen" lang="en">Please write the mechanism of modulated DSC (MDSC) and explain the difference in MDSC signal compared to that of traditional DSC.</div>
+    <p class="qzh">請寫出調變式 DSC（MDSC）的機制，並解釋它的訊號和傳統 DSC 有什麼不同。</p>
   </div>
 
   
   <div class="past-hit hot"><b>🔥 考古卷一（六）10% × CH6 DSC 延伸：</b><b>考卷一（六）10% 原題</b>，緊扣 CH6 ☆ DSC 主軸。<br><b>⚠️ 講義勘誤提醒：</b>p.34 文字寫放熱峰 near 150 °C，但 p.35 圖上實際峰位約 135 °C，作答時以 p.35 圖形趨勢與原理為主。</div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：調變式示差掃描熱量法（modulated DSC, MDSC）用<b>溫度調變</b>把總熱流拆成兩個獨立成分，而傳統 DSC 只能量到兩者混在一起的<b>總熱流（total heat flow）</b>。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① MDSC uses the same heating and cell arrangement as heat-flux DSC, superimposing a sinusoidal temperature modulation on the linear temperature ramp to create micro heating and cooling cycles.</p><p>② Based on dH/dt = C<sub>p</sub> · dT/dt + f(T,t) (Eq. 31-1), Fourier transform deconvolution separates the total heat flow into a reversing heat flow (heat-capacity component, C<sub>p</sub> · dT/dt) and a nonreversing heat flow (kinetic component, f(T,t)).</p><p>③ Traditional DSC records only the total heat flow, so overlapping transitions cannot be resolved. In MDSC (Fig. 31-14), step transitions such as T<sub>g</sub> (~60 °C) appear only in the reversing trace, kinetic exotherms such as crystallization/curing appear in the nonreversing trace (~135 °C on the plot, noted as ~150 °C in slide 34 text), and melting (~250 °C) appears mainly in the reversing trace (endotherms/exotherms may appear in either or both signals).</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：調變式示差掃描熱量法（modulated DSC, MDSC）用<b>溫度調變</b>把總熱流拆成兩個獨立成分，而傳統 DSC 只能量到兩者混在一起的<b>總熱流（total heat flow）</b>。<br>
   ① <b>機制（p.33）</b>：沿用熱通量式（heat-flux）DSC 的加熱與量測槽配置，在線性升溫（或降溫）程式上疊加一個<b>正弦溫度調變（sinusoidal modulation）</b>，產生微小的升降溫循環（micro heating/cooling cycle）。<br>
   ② <b>訊號拆解（Eq. 31-1，p.31、33）</b>：總熱流公式為 <b>dH/dt = C<sub>p</sub> · dT/dt + f(T,t)</b>。儀器利用<b>傅立葉轉換（Fourier transform）</b>將總熱流數學反捲積（deconvolute）成兩條訊號：與調變同步的熱容量成分 <b>reversing heat flow（C<sub>p</sub> · dT/dt）</b>，以及反映動力學過程的 <b>nonreversing heat flow（f(T,t)）</b>。<br>
-  ③ <b>與傳統 DSC 差別（Fig. 31-14，p.34–35）</b>：傳統 DSC 只有一條 total 曲線，重疊熱事件無法分開；MDSC 拆解後，階梯轉變如 <b>T<sub>g</sub> 只出現在 reversing</b>，結晶或硬化放熱等動力學事件出現在 <b>nonreversing</b>，而熔化等吸／放熱事件可出現在任一邊或兩邊。在 Fig. 31-14 中，約 60 °C 的 T<sub>g</sub> 階梯與約 250 °C 的主要熔化吸熱在 reversing，放熱峰則在 nonreversing（註：p.34 文字寫約 150 °C，p.35 圖上峰頂約 135 °C）。<br>
-  <b>English：</b>① MDSC uses the same heating and cell arrangement as heat-flux DSC, superimposing a sinusoidal temperature modulation on the linear temperature ramp to create micro heating and cooling cycles. ② Based on dH/dt = C<sub>p</sub> · dT/dt + f(T,t) (Eq. 31-1), Fourier transform deconvolution separates the total heat flow into a reversing heat flow (heat-capacity component, C<sub>p</sub> · dT/dt) and a nonreversing heat flow (kinetic component, f(T,t)). ③ Traditional DSC records only the total heat flow, so overlapping transitions cannot be resolved. In MDSC (Fig. 31-14), step transitions such as T<sub>g</sub> (~60 °C) appear only in the reversing trace, kinetic exotherms such as crystallization/curing appear in the nonreversing trace (~135 °C on the plot, noted as ~150 °C in slide 34 text), and melting (~250 °C) appears mainly in the reversing trace (endotherms/exotherms may appear in either or both signals).</div>
+  ③ <b>與傳統 DSC 差別（Fig. 31-14，p.34–35）</b>：傳統 DSC 只有一條 total 曲線，重疊熱事件無法分開；MDSC 拆解後，階梯轉變如 <b>T<sub>g</sub> 只出現在 reversing</b>，結晶或硬化放熱等動力學事件出現在 <b>nonreversing</b>，而熔化等吸／放熱事件可出現在任一邊或兩邊。在 Fig. 31-14 中，約 60 °C 的 T<sub>g</sub> 階梯與約 250 °C 的主要熔化吸熱在 reversing，放熱峰則在 nonreversing（註：p.34 文字寫約 150 °C，p.35 圖上峰頂約 135 °C）。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
   <div class="drawmini" data-def="q11"></div>
-  <p class="zh"><b>傳統 DSC 只能看混合的總熱流，MDSC 靠疊加正弦調變把熱容量與動力學事件分開。</b>MDSC 沿用熱通量式 DSC 的構造，在線性升溫上加正弦波，並用傅立葉轉換將 <span class="m">dH/dt = C<sub>p</sub>·dT/dt + f(T,t)</span> 拆成可逆（reversing，對應熱容量）與不可逆（nonreversing，對應動力學）兩條曲線，讓 Fig. 31-14 中約 60 °C 的 T<sub>g</sub> 階梯、約 135 °C 的結晶放熱峰與約 250 °C 的熔化吸熱各歸其位。</p>
   <p class="en"><b>English：</b>MDSC adds a sinusoidal modulation to the linear ramp of a heat-flux DSC and uses Fourier transform on dH/dt = C<sub>p</sub>·dT/dt + f(T,t) to separate total heat flow (the only signal in traditional DSC) into reversing (heat-capacity, e.g., T<sub>g</sub> at ~60 °C and melting at ~250 °C) and nonreversing (kinetic, e.g., exotherm at ~135 °C) traces.</p>
+  <p class="zh"><b>傳統 DSC 只能看混合的總熱流，MDSC 靠疊加正弦調變把熱容量與動力學事件分開。</b>MDSC 沿用熱通量式 DSC 的構造，在線性升溫上加正弦波，並用傅立葉轉換將 <span class="m">dH/dt = C<sub>p</sub>·dT/dt + f(T,t)</span> 拆成可逆（reversing，對應熱容量）與不可逆（nonreversing，對應動力學）兩條曲線，讓 Fig. 31-14 中約 60 °C 的 T<sub>g</sub> 階梯、約 135 °C 的結晶放熱峰與約 250 °C 的熔化吸熱各歸其位。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -2067,23 +2096,23 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★ 懂一個觀念</span>
     <span class="qsrc">CH7-1 ☆ p.11,12,15,20 ＋ 筆記 p.7</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q12"><span>已掌握</span></label>
-    <div class="qen">Explain the mechanism, typical reactions, advantages, and disadvantages of electron ionization (EI), and distinguish between a collision product peak and an isotope peak.</div>
+    <div class="qen" lang="en">Explain the mechanism, typical reactions, advantages, and disadvantages of electron ionization (EI), and distinguish between a collision product peak and an isotope peak.</div>
+    <p class="qzh">說明電子游離（EI）的機制、典型反應、優點與缺點，並區分碰撞產物峰與同位素峰。</p>
   </div>
 
   
   <div class="past-hit hot"><b>🔥 星號 × 筆記 p.7 期末重點：</b>CH7-1 紅框一 p.11, 12, 15, 20 全打星號 ☆，且《有機鑑定筆記》p.7 特別額外整理「<b>Collision Product Peak（看壓力）vs Isotope Peak（不看壓力）</b>」，務必一起背！</div>
   <div class="xlink"><b>生醫 §10</b> 先問測元素還是測分子。生醫寫法：ICP：氬電漿把樣品打成<b>原子</b>離子，測元素。<a href="bio.html#s10">看生醫筆記</a> <a href="bio.html#ion-source">看動圖</a></div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：<b>EI 是 70 eV 硬游離（hard ionization），碎片豐富但分子離子峰常微弱或消失；碰撞產物峰與壓力有關，同位素峰與壓力無關。</b><br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① In EI, electrons from a heated W/Re filament are accelerated through ~70 V and intersect gaseous analyte perpendicularly: M + e⁻ → M·⁺ + 2e⁻ (~1 in 10⁶ efficiency; hard ionization).</p><p>② Typical reactions include molecular ion formation, fragmentation, rearrangement followed by fragmentation, and collision followed by fragmentation.</p><p>③ Advantages: high ion current (high sensitivity) and rich fragments for structural identification. Disadvantages: weak or missing M⁺ peak, thermal degradation during volatilization, and limited to volatile analytes &lt; 10³ Da.</p><p>④ A collision product peak such as (M+H)⁺ comes from second-order ion-molecule collisions and is pressure-dependent, whereas an isotope peak comes from natural isotopic abundance and is pressure-independent.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：<b>EI 是 70 eV 硬游離（hard ionization），碎片豐富但分子離子峰常微弱或消失；碰撞產物峰與壓力有關，同位素峰與壓力無關。</b><br>
   ① 原理與儀器：加熱鎢／錸燈絲（W/Re filament）放出電子，經約 70 V 加速後與氣態樣品垂直相交 → <b>M + e⁻ → M·⁺ + 2e⁻</b>（效率僅約百萬分之一；70 eV 遠大於化學鍵能 → 硬游離）。推斥極（+）與加速板（−）將離子送入分析器。<br>
   ② 典型反應（Table 20-2）：分子離子形成（ABCD + e⁻ → ABCD·⁺ + 2e⁻）、碎裂（fragmentation）、重排後碎裂（rearrangement）、碰撞後碎裂（collision）。<br>
   ③ 優缺點：優點＝離子多、靈敏度高、大量碎片利於結構鑑定；缺點＝過度碎裂使分子離子峰（M⁺）微弱甚至消失（難定分子量）、氣化易熱裂解、只適用分子量 &lt; 10³ Da 且可揮發樣品。<br>
-  ④ 碰撞產物峰 vs 同位素峰：碰撞產物峰（collision product peak，如 (M+H)⁺）源自離子源內離子-分子碰撞之二級反應，<b>峰強度與壓力有關（pressure-dependent）</b>；同位素峰（isotope peak）來自天然同位素分布，<b>與壓力無關（pressure-independent）</b>。<br>
-  <b>English：</b>① In EI, electrons from a heated W/Re filament are accelerated through ~70 V and intersect gaseous analyte perpendicularly: M + e⁻ → M·⁺ + 2e⁻ (~1 in 10⁶ efficiency; hard ionization). ② Typical reactions include molecular ion formation, fragmentation, rearrangement followed by fragmentation, and collision followed by fragmentation. ③ Advantages: high ion current (high sensitivity) and rich fragments for structural identification. Disadvantages: weak or missing M⁺ peak, thermal degradation during volatilization, and limited to volatile analytes &lt; 10³ Da. ④ A collision product peak such as (M+H)⁺ comes from second-order ion-molecule collisions and is pressure-dependent, whereas an isotope peak comes from natural isotopic abundance and is pressure-independent.</div>
+  ④ 碰撞產物峰 vs 同位素峰：碰撞產物峰（collision product peak，如 (M+H)⁺）源自離子源內離子-分子碰撞之二級反應，<b>峰強度與壓力有關（pressure-dependent）</b>；同位素峰（isotope peak）來自天然同位素分布，<b>與壓力無關（pressure-independent）</b>。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
   <div class="drawmini" data-def="q12"></div>
-  <p class="zh"><b>EI 用 ~70 V 加速電子垂直撞擊氣態分子，產生大量碎片利於結構鑑定，卻常讓分子離子峰消失。</b>反應式為 <span class="m">M + e⁻ → M·⁺ + 2e⁻</span>，除直接碎裂外還包含重排與碰撞後碎裂，且僅適用分子量小於 10³ Da 的可揮發物。若測到比 M⁺ 重的訊號，因離子-分子碰撞產生的 (M+1)⁺ 峰會隨壓力急劇增強，而天然同位素峰的相對強度與壓力無關。</p>
   <p class="en"><b>English：</b>① Gaseous sample enters and is pushed by the repeller (+) → ② ~70 V electrons from the filament strike it perpendicularly to form M·⁺ + 2e⁻ (hard ionization with fragmentation, rearrangement, and collision reactions) → ③ negative plates focus ions out. Collision product peaks are pressure-dependent, while isotope peaks are pressure-independent.</p>
+  <p class="zh"><b>EI 用 ~70 V 加速電子垂直撞擊氣態分子，產生大量碎片利於結構鑑定，卻常讓分子離子峰消失。</b>反應式為 <span class="m">M + e⁻ → M·⁺ + 2e⁻</span>，除直接碎裂外還包含重排與碰撞後碎裂，且僅適用分子量小於 10³ Da 的可揮發物。若測到比 M⁺ 重的訊號，因離子-分子碰撞產生的 (M+1)⁺ 峰會隨壓力急劇增強，而天然同位素峰的相對強度與壓力無關。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -2153,21 +2182,21 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★ 懂一個觀念</span>
     <span class="qsrc">CH7-1 ☆ p.21–26（CI / FI 尖端放電 / FD）</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q13"><span>已掌握</span></label>
-    <div class="qen">Compare chemical ionization (CI), field ionization (FI), and field desorption (FD), and explain the differences among the EI, FI, and FD mass spectra of glutamic acid (M = 147).</div>
+    <div class="qen" lang="en">Compare chemical ionization (CI), field ionization (FI), and field desorption (FD), and explain the differences among the EI, FI, and FD mass spectra of glutamic acid (M = 147).</div>
+    <p class="qzh">比較化學游離（CI）、場游離（FI）與場脫附（FD），並解釋麩胺酸（M = 147）的 EI、FI、FD 質譜有何差異。</p>
   </div>
 
   
   <div class="past-hit hot"><b>🔥 星號 × 筆記 p.7 期末重點：</b>CH7-1 紅框一 p.21–26 全打星號 ☆（p.22 手寫「尖端放電」），且筆記 p.7 特別單獨抄出 CI（reagent gas → (M+H)⁺）與 FI（quantum tunneling）定義！</div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：<b>CI、FI 與 FD 都是軟游離（soft ionization），軟化程度為 FD &gt; FI &gt; EI；CI 與 FI 仍須氣態進樣，FD 可直接脫附非揮發或熱不穩定樣品。</b><br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① In CI, excess reagent gas (e.g., CH₄) is ionized to CH₅⁺ and C₂H₅⁺, which ionize gaseous analyte by proton transfer to give (M+H)⁺ (or hydride transfer to give (M−H)⁺ and C₂H₅⁺ addition (MH+29)⁺) with minimal fragmentation.</p><p>② In FI, 10–20 kV on carbon microtips (&lt; 1 μm) creates a 10⁸ V/cm electric field (tip discharge); electrons are extracted from gaseous analyte via quantum mechanical tunneling with very little vibrational excitation.</p><p>③ FD coats liquid or solid nonvolatile/thermally labile samples directly on a multitipped emitter and applies a high electric field (with gentle heating if needed) to desorb gaseous ions directly.</p><p>④ For glutamic acid (M = 147), EI gives heavy fragmentation (base peak 84, M⁺ 147 nearly absent); FI is softer (base peak 130, (M+H)⁺ 148 visible); FD is cleanest, showing almost only (M+H)⁺ at m/z 148.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：<b>CI、FI 與 FD 都是軟游離（soft ionization），軟化程度為 FD &gt; FI &gt; EI；CI 與 FI 仍須氣態進樣，FD 可直接脫附非揮發或熱不穩定樣品。</b><br>
   ① 化學游離（CI）：大量試劑氣（如 CH₄）先被電子游離成 CH₄⁺、CH₃⁺，再生成 CH₅⁺ 與 C₂H₅⁺ → 與氣態樣品進行質子轉移得 <b>(M+H)⁺</b>（或氫負離子 hydride 轉移得 (M−H)⁺、加合得 (MH+29)⁺），傳給樣品的額外能量少，保留分子量資訊。<br>
   ② 場游離（FI，尖端放電）：10–20 kV 高壓加於多尖端（&lt; 1 μm 碳晶鬚長在 ~10 μm 鎢絲，距陰極 0.5–2 mm）產生 <b>10⁸ V/cm</b> 超高電場 → 透過<b>尖端放電（tip discharge）與量子穿隧（quantum mechanical tunneling）</b>抽走氣態分子電子，幾乎不傳遞振動能，碎片極少。<br>
   ③ 脫附法與場脫附（FD）：解決非揮發、熱不穩定或 &gt; 100,000 Da 樣品；FD 將液／固體樣品直接塗在多尖端金屬發射器上，加高電場（必要時微加熱）直接脫附形成氣態離子，免去先行熱氣化。<br>
-  ④ 麩胺酸（glutamic acid, M = 147）三譜對照：<b>EI</b> 碎片最多（base peak m/z 84，M⁺ 147 極弱／近消失）；<b>FI</b> 較軟（base peak m/z 130 為 (M−H₂O+H)⁺，可見 m/z 148 (M+H)⁺）；<b>FD</b> 最乾淨（幾乎只有 m/z 148 (M+H)⁺ 單峰及 149 同位素峰）。<br>
-  <b>English：</b>① In CI, excess reagent gas (e.g., CH₄) is ionized to CH₅⁺ and C₂H₅⁺, which ionize gaseous analyte by proton transfer to give (M+H)⁺ (or hydride transfer to give (M−H)⁺ and C₂H₅⁺ addition (MH+29)⁺) with minimal fragmentation. ② In FI, 10–20 kV on carbon microtips (&lt; 1 μm) creates a 10⁸ V/cm electric field (tip discharge); electrons are extracted from gaseous analyte via quantum mechanical tunneling with very little vibrational excitation. ③ FD coats liquid or solid nonvolatile/thermally labile samples directly on a multitipped emitter and applies a high electric field (with gentle heating if needed) to desorb gaseous ions directly. ④ For glutamic acid (M = 147), EI gives heavy fragmentation (base peak 84, M⁺ 147 nearly absent); FI is softer (base peak 130, (M+H)⁺ 148 visible); FD is cleanest, showing almost only (M+H)⁺ at m/z 148.</div>
+  ④ 麩胺酸（glutamic acid, M = 147）三譜對照：<b>EI</b> 碎片最多（base peak m/z 84，M⁺ 147 極弱／近消失）；<b>FI</b> 較軟（base peak m/z 130 為 (M−H₂O+H)⁺，可見 m/z 148 (M+H)⁺）；<b>FD</b> 最乾淨（幾乎只有 m/z 148 (M+H)⁺ 單峰及 149 同位素峰）。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
-  <p class="zh"><b>CI、FI 與 FD 皆為軟游離，依序大幅減少分子碎裂。</b>CI 靠試劑氣離子轉移質子，FI 靠 10⁸ V/cm 尖端電場以量子穿隧抽走電子（兩者均需氣態樣品），而 FD 直接將樣品塗在尖端發射器上脫附游離，免去熱氣化步驟。因此 <span class="m">麩胺酸（M = 147）的碎裂程度：EI &gt; FI &gt; FD</span>，FD 幾乎只留下 m/z 148 的 (M+H)⁺ 峰。</p>
   <p class="en"><b>English：</b>CI uses reagent ions (e.g., CH₅⁺) for proton transfer, while FI uses a 10⁸ V/cm tip field to extract electrons via quantum mechanical tunneling; both require gaseous analytes, whereas FD desorbs coated samples directly. Thus glutamic acid (M = 147) fragments heavily in EI (base peak 84), moderately in FI (base peak 130, m/z 148 visible), and minimally in FD (mainly m/z 148).</p>
+  <p class="zh"><b>CI、FI 與 FD 皆為軟游離，依序大幅減少分子碎裂。</b>CI 靠試劑氣離子轉移質子，FI 靠 10⁸ V/cm 尖端電場以量子穿隧抽走電子（兩者均需氣態樣品），而 FD 直接將樣品塗在尖端發射器上脫附游離，免去熱氣化步驟。因此 <span class="m">麩胺酸（M = 147）的碎裂程度：EI &gt; FI &gt; FD</span>，FD 幾乎只留下 m/z 148 的 (M+H)⁺ 峰。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -2269,21 +2298,21 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★ 懂一個觀念</span>
     <span class="qsrc">CH7-1 ☆ p.27–31, 33（MALDI / FAB）＋ 筆記 p.8</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q14"><span>已掌握</span></label>
-    <div class="qen">Describe the mechanisms, matrices, and applications of MALDI and fast atom bombardment (FAB), and explain why both are soft ionization methods suitable for large polar biomolecules.</div>
+    <div class="qen" lang="en">Describe the mechanisms, matrices, and applications of MALDI and fast atom bombardment (FAB), and explain why both are soft ionization methods suitable for large polar biomolecules.</div>
+    <p class="qzh">描述 MALDI 與快速原子撞擊（FAB）的機制、基質與應用，並解釋為什麼兩者都是適合大型極性生物分子的軟游離法。</p>
   </div>
 
   
   <div class="past-hit hot"><b>🔥 星號 × 筆記 p.8 期末重點：</b>CH7-1 紅框一 p.27–31, 33 全打星號 ☆，且筆記 p.8 最上方特別單獨抄出 FAB 英文定義！</div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：<b>MALDI 與 FAB 皆為脫附型軟游離法（desorption soft ionization），藉固／液態基質吸收或緩衝能量，免去熱氣化步驟而保護極性大分子。</b><br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① In MALDI, low-concentration analyte is dispersed in an excess UV-absorbing matrix (e.g., nicotinic acid) on a metal plate. A pulsed laser (N₂ 337 nm or Nd-YAG 266/355 nm) excites the matrix, causing desorption and proton-transfer ionization in the ion plume. Paired with TOF, it measures polar biopolymers up to hundreds of thousands of Da (e.g., IgG at M⁺ = 149,190 with multiply charged and dimer peaks).</p><p>② In FAB, Ar or Xe atoms are ionized, accelerated to several keV, and neutralized to bombard analyte dissolved in a viscous liquid matrix (e.g., glycerol), sputtering positive and negative ions while the liquid matrix lowers lattice energy and heals bombardment damage.</p><p>③ Both are soft desorption methods requiring no prior thermal volatilization, preserving large, polar, thermally labile biomolecules with minimal fragmentation.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：<b>MALDI 與 FAB 皆為脫附型軟游離法（desorption soft ionization），藉固／液態基質吸收或緩衝能量，免去熱氣化步驟而保護極性大分子。</b><br>
   ① <b>MALDI（p.27–31 ☆）</b>：低濃度分析物均勻分散於大量強吸雷射光之固／液態基質（matrix，如 nicotinic acid）共結晶於金屬板 → 脈衝雷射（N₂ 337 nm、Nd-YAG 266/355 nm 等）激發基質 → 基質吸能脫附並藉<b>質子轉移（proton transfer）</b>使分析物在離子羽流（ion plume）中游離。常配 <b>TOF</b> 分析器（MALDI-TOF），可測數千至數十萬 Da（如 IgG 單株抗體 M⁺ = 149,190，並現 M⁺⁺, M⁺⁺⁺, 2M⁺）。<br>
   ② <b>FAB（p.33 ☆ ＋ 筆記 p.8）</b>：惰性氣體 <b>Ar 或 Xe</b> 先游離並加速成數 keV 高能中性原子束，撞擊溶解於黏稠液態基質（如 <b>glycerol</b>、thioglycerol 等）的樣品，濺射（sputter）出正／負分析物離子；液態基質能降低晶格能並「修復（heal）」轟擊損傷。<br>
-  ③ <b>共同適用原因</b>：兩者皆由基質接收主要能量並直接把凝相樣品轉成氣相離子，<b>不需要先加熱氣化</b>，極少傳遞過多內能，因此極性高、非揮發、熱不穩定（thermally labile）的生物大分子不會熱裂解或大量碎裂。<br>
-  <b>English：</b>① In MALDI, low-concentration analyte is dispersed in an excess UV-absorbing matrix (e.g., nicotinic acid) on a metal plate. A pulsed laser (N₂ 337 nm or Nd-YAG 266/355 nm) excites the matrix, causing desorption and proton-transfer ionization in the ion plume. Paired with TOF, it measures polar biopolymers up to hundreds of thousands of Da (e.g., IgG at M⁺ = 149,190 with multiply charged and dimer peaks). ② In FAB, Ar or Xe atoms are ionized, accelerated to several keV, and neutralized to bombard analyte dissolved in a viscous liquid matrix (e.g., glycerol), sputtering positive and negative ions while the liquid matrix lowers lattice energy and heals bombardment damage. ③ Both are soft desorption methods requiring no prior thermal volatilization, preserving large, polar, thermally labile biomolecules with minimal fragmentation.</div>
+  ③ <b>共同適用原因</b>：兩者皆由基質接收主要能量並直接把凝相樣品轉成氣相離子，<b>不需要先加熱氣化</b>，極少傳遞過多內能，因此極性高、非揮發、熱不穩定（thermally labile）的生物大分子不會熱裂解或大量碎裂。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
   <div class="drawmini" data-def="q14"></div>
-  <p class="zh"><b>MALDI 與 FAB 都靠「基質護送」完成脫附游離，因此適合極性高又怕熱的生物大分子。</b>MALDI 先讓分析物與吸光基質（如 nicotinic acid）共結晶，再用脈衝雷射激發基質，經質子轉移在離子羽流中溫和帶電，常配 <span class="m">MALDI-TOF 測高達數十萬 Da（如 IgG = 149,190）</span>。FAB 則以數 keV 的 Ar 或 Xe 高能中性原子束轟擊溶在黏稠液態基質（如 glycerol）中的樣品，濺射出正負離子，並由液態基質降低晶格能與修復轟擊損傷。</p>
   <p class="en"><b>English：</b>① Co-crystallize analyte in excess matrix → ② excite matrix with a pulsed laser → ③ desorb and ionize analyte by proton transfer in the ion plume → ④ extract into TOF. FAB bombards samples in a viscous liquid matrix (e.g., glycerol) with keV Ar/Xe atoms. Both avoid prior vaporization and minimize fragmentation of large polar biomolecules.</p>
+  <p class="zh"><b>MALDI 與 FAB 都靠「基質護送」完成脫附游離，因此適合極性高又怕熱的生物大分子。</b>MALDI 先讓分析物與吸光基質（如 nicotinic acid）共結晶，再用脈衝雷射激發基質，經質子轉移在離子羽流中溫和帶電，常配 <span class="m">MALDI-TOF 測高達數十萬 Da（如 IgG = 149,190）</span>。FAB 則以數 keV 的 Ar 或 Xe 高能中性原子束轟擊溶在黏稠液態基質（如 glycerol）中的樣品，濺射出正負離子，並由液態基質降低晶格能與修復轟擊損傷。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -2376,22 +2405,22 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★ 懂一個觀念</span>
     <span class="qsrc">CH7-1 紅框 p.3,33 ＋ 筆記 p.6 ☆</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q15"><span>已掌握</span></label>
-    <div class="qen">Explain how a quadrupole mass analyzer separates ions by m/z using high-pass, low-pass, and band-pass mass filter planes, and list its advantages.</div>
+    <div class="qen" lang="en">Explain how a quadrupole mass analyzer separates ions by m/z using high-pass, low-pass, and band-pass mass filter planes, and list its advantages.</div>
+    <p class="qzh">說明四極柱質量分析器如何用高通、低通、帶通三種質量濾波平面依 m/z 分離離子，並列出它的優點。</p>
   </div>
 
   
   <div class="past-hit hot"><b>🔥 紅框 4 大分析器 × 筆記 p.6 打星號 ☆：</b>CH7-1 p.3, 33 紅框（☆☆ 4 Different Mass Analyzers）＋ <b>筆記 p.6 特別打星號 ☆ 親手畫出 High-pass / Low-pass / Band-pass 三張濾波圖</b>，高機率考畫圖或比較！</div>
   <div class="xlink"><b>生醫 §10</b> 生醫會認位置，有機要會講原理。生醫寫法：ICP-MS 裡的一個零件，依 m/z 篩選。<a href="bio.html#s10">看生醫筆記</a> <a href="bio.html#icp">看動圖</a></div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：<b>四極柱（quadrupole）藉由正、負兩對電極分別作為高通與低通質量濾波器，兩者疊加成為帶通濾波器（band-pass），只放行窄範圍 m/z 到達偵測器。</b><br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① Four parallel cylindrical rods are connected in opposite pairs with opposite dc voltages and 180° out-of-phase RF ac voltages.</p><p>② For positive ions, the positive pair (xz plane) acts as a high-pass mass filter because heavy ions resist RF deflection while light ions strike the rods. The negative pair (yz plane) acts as a low-pass mass filter because light ions follow RF focusing while heavy ions are pulled out by negative dc. Combining both planes gives a band-pass mass filter that transmits only a narrow m/z window with stable trajectories.</p><p>③ Increasing dc and RF together at a constant ratio scans the spectrum. Advantages: compact/lightness, durability (rugged), fast scan rate (&lt; 100 ms), and low cost.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：<b>四極柱（quadrupole）藉由正、負兩對電極分別作為高通與低通質量濾波器，兩者疊加成為帶通濾波器（band-pass），只放行窄範圍 m/z 到達偵測器。</b><br>
   ① 構造：四根平行圓柱電極，對角相連，兩對分別施加正、負直流（DC）電壓，並疊加相位差 180° 的射頻（RF）交流電壓。<br>
   ② 雙平面濾波疊加（對正離子）：<b>xz 平面（正電極）</b>中，重離子受 RF 影響小能穩定通過，輕離子在負半週被大幅甩偏撞柱中和 → <b>High-pass mass filter</b>；<b>yz 平面（負電極）</b>中，輕離子跟得上 RF 校正而穩定，重離子反應慢被負 DC 拉向電極中和 → <b>Low-pass mass filter</b>；兩平面同時作用疊加為 <b>Band-pass mass filter</b>，僅窄範圍 m/z 有穩定軌跡抵達偵測器。<br>
-  ③ 掃描與優點：固定 DC/RF 比值同步拉升兩者即可依序掃描全譜；優點為<b>體積小輕巧（lightness）、耐用（durability）、掃描極快（&lt; 100 ms）、成本低（low cost）</b>。<br>
-  <b>English：</b>① Four parallel cylindrical rods are connected in opposite pairs with opposite dc voltages and 180° out-of-phase RF ac voltages. ② For positive ions, the positive pair (xz plane) acts as a high-pass mass filter because heavy ions resist RF deflection while light ions strike the rods. The negative pair (yz plane) acts as a low-pass mass filter because light ions follow RF focusing while heavy ions are pulled out by negative dc. Combining both planes gives a band-pass mass filter that transmits only a narrow m/z window with stable trajectories. ③ Increasing dc and RF together at a constant ratio scans the spectrum. Advantages: compact/lightness, durability (rugged), fast scan rate (&lt; 100 ms), and low cost.</div>
+  ③ 掃描與優點：固定 DC/RF 比值同步拉升兩者即可依序掃描全譜；優點為<b>體積小輕巧（lightness）、耐用（durability）、掃描極快（&lt; 100 ms）、成本低（low cost）</b>。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
   <div class="drawmini" data-def="q15"></div>
-  <p class="zh"><b>四極柱只讓同時通過高通與低通兩個平面的離子抵達偵測器，從而選出單一窄範圍 m/z。</b>在對角相連的四根電極上施加 DC 與反相 180° 的 RF 電壓：xz 正電極擋掉輕離子成為高通，yz 負電極擋掉重離子成為低通，兩者疊加成為帶通窗口。掃描時保持 <span class="m">DC / RF = 定值</span> 同步調升電壓，且具有體積輕巧、耐用、便宜與 &lt; 100 ms 超快掃描等優點。</p>
   <p class="en"><b>English：</b>① The positive xz rods form a high-pass mass filter (passing heavy ions) → ② the negative yz rods form a low-pass mass filter (passing light ions) → ③ superimposing both creates a band-pass filter that passes only a narrow m/z window. Scanning at a fixed dc/RF ratio is fast (&lt; 100 ms), compact, durable, and low-cost.</p>
+  <p class="zh"><b>四極柱只讓同時通過高通與低通兩個平面的離子抵達偵測器，從而選出單一窄範圍 m/z。</b>在對角相連的四根電極上施加 DC 與反相 180° 的 RF 電壓：xz 正電極擋掉輕離子成為高通，yz 負電極擋掉重離子成為低通，兩者疊加成為帶通窗口。掃描時保持 <span class="m">DC / RF = 定值</span> 同步調升電壓，且具有體積輕巧、耐用、便宜與 &lt; 100 ms 超快掃描等優點。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -2453,20 +2482,20 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★★ 需推導</span>
     <span class="qsrc">CH7-1 紅框 p.3,33（4 大分析器）＋ p.41–45</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q16"><span>已掌握</span></label>
-    <div class="qen">Explain the principle of a time-of-flight (TOF) mass analyzer (including the flight-time equation t = L√(m/2zeV)) and why a reflectron improves resolution.</div>
+    <div class="qen" lang="en">Explain the principle of a time-of-flight (TOF) mass analyzer (including the flight-time equation t = L√(m/2zeV)) and why a reflectron improves resolution.</div>
+    <p class="qzh">說明飛行時間（TOF）質量分析器的原理（包括飛行時間公式 t = L√(m/2zeV)），以及為什麼離子反射鏡（reflectron）能提高解析度。</p>
   </div>
 
   <div class="xlink"><b>生醫 §11</b> 生醫的 z 已含電荷，有機的 z 是電荷數。生醫寫法：½mv² = <b>zV</b>，t = L√[(m/z)/2V]。<a href="bio.html#s11">看生醫筆記</a> <a href="bio.html#race">看動圖</a></div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：<b>飛行時間式（TOF）分析器讓同價離子獲得相同動能後在無場區依速度分離，飛行時間為 t<sub>F</sub> = L√(m/2zeV)，m/z 越小越先抵達；離子反射鏡（reflectron）讓較快的離子多走一段路，補償同 m/z 的動能差以提高解析度。</b><br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① Pulsed ions accelerated through potential V acquire the same kinetic energy for a given charge: KE = zeV = ½mv², giving v = √(2zeV/m).</p><p>② Traveling through a field-free drift tube of length L, the flight time is t<sub>F</sub> = L/v = L√(m/(2zeV)); lighter ions (smaller m/z) arrive earlier (e.g., at 3.00 kV and 1.00 m, 100 Da takes 13.14 µs vs. 13.21 µs for 101 Da, a 66 ns difference).</p><p>③ Linear TOF resolution is limited by initial spatial and kinetic-energy spreads of identical ions. A reflectron (ion mirror) forces faster ions of the same m/z to penetrate deeper and travel a slightly longer path, so fast and slow ions arrive simultaneously and resolving power increases markedly.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：<b>飛行時間式（TOF）分析器讓同價離子獲得相同動能後在無場區依速度分離，飛行時間為 t<sub>F</sub> = L√(m/2zeV)，m/z 越小越先抵達；離子反射鏡（reflectron）讓較快的離子多走一段路，補償同 m/z 的動能差以提高解析度。</b><br>
   ① 加速獲同動能：脈衝離子束通過加速電壓 V，獲得動能 → <b>KE = zeV = ½mv²</b>，解出速率 <b>v = √(2zeV/m)</b>（質量越大越慢）。<br>
   ② 無場漂移分離：進入長 L 的無場漂移管（field-free drift tube, 1–2 m）等速飛行，飛行時間 <b>t<sub>F</sub> = L/v = L√(m/(2zeV))</b>（Eq. 20-10, 1–50 µs），<b>m/z 越小（越輕）越快先到</b>（例：V = 3.00 kV, L = 1.00 m 時，100 Da 飛 13.14 µs、101 Da 飛 13.21 µs，僅差 66 ns）。<br>
-  ③ Reflectron 提高解析度：線性 TOF 受限於同 m/z 離子的初始位置與動能分散；<b>離子反射鏡（reflectron）</b>以反向靜電場折返離子，讓動能較大（較快）的離子穿透較深、多走較長路徑，使慢離子追上，同 m/z 幾乎同時抵達偵測器，並延長等效飛行距離，大幅提升解析度。<br>
-  <b>English：</b>① Pulsed ions accelerated through potential V acquire the same kinetic energy for a given charge: KE = zeV = ½mv², giving v = √(2zeV/m). ② Traveling through a field-free drift tube of length L, the flight time is t<sub>F</sub> = L/v = L√(m/(2zeV)); lighter ions (smaller m/z) arrive earlier (e.g., at 3.00 kV and 1.00 m, 100 Da takes 13.14 µs vs. 13.21 µs for 101 Da, a 66 ns difference). ③ Linear TOF resolution is limited by initial spatial and kinetic-energy spreads of identical ions. A reflectron (ion mirror) forces faster ions of the same m/z to penetrate deeper and travel a slightly longer path, so fast and slow ions arrive simultaneously and resolving power increases markedly.</div>
+  ③ Reflectron 提高解析度：線性 TOF 受限於同 m/z 離子的初始位置與動能分散；<b>離子反射鏡（reflectron）</b>以反向靜電場折返離子，讓動能較大（較快）的離子穿透較深、多走較長路徑，使慢離子追上，同 m/z 幾乎同時抵達偵測器，並延長等效飛行距離，大幅提升解析度。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
   <div class="drawmini" data-def="q16"></div>
-  <p class="zh"><b>TOF 讓所有同價離子拿到一樣的動能再賽跑，越輕越先抵達終點。</b>依能量守恆與等速運動可推得 <span class="m">t<sub>F</sub> = L√(m/(2zeV))</span>，典型飛行時間約 1–50 µs。為了修正同 m/z 離子出發時的速度不均，離子反射鏡（reflectron）用反向電場讓動能較大的快離子多走一段較深的路，讓同一種離子同時撞上偵測器而大幅提高解析度。</p>
   <p class="en"><b>English：</b>① Ions are pulsed and accelerated to KE = zeV = ½mv² → ② they drift over length L with t = L√(m/(2zeV)), so lighter ions arrive first → ③ in a reflectron, faster ions penetrate deeper and travel farther → ④ ions of the same m/z arrive simultaneously, sharpening peaks and improving resolution.</p>
+  <p class="zh"><b>TOF 讓所有同價離子拿到一樣的動能再賽跑，越輕越先抵達終點。</b>依能量守恆與等速運動可推得 <span class="m">t<sub>F</sub> = L√(m/(2zeV))</span>，典型飛行時間約 1–50 µs。為了修正同 m/z 離子出發時的速度不均，離子反射鏡（reflectron）用反向電場讓動能較大的快離子多走一段較深的路，讓同一種離子同時撞上偵測器而大幅提高解析度。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -2530,21 +2559,21 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★★ 需推導</span>
     <span class="qsrc">CH7-1 紅框 p.3,33（☆☆ 4 Different Mass Analyzers）＋ CH7-2 p.62–68</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q17"><span>已掌握</span></label>
-    <div class="qen">Derive m/z = B²r²e/2V for a magnetic sector analyzer, explain how an electrostatic analyzer (ESA) enables double focusing for high resolution, and compare the 4 mass analyzers (Quadrupole, TOF, Magnetic Sector, Double Focusing).</div>
+    <div class="qen" lang="en">Derive m/z = B²r²e/2V for a magnetic sector analyzer, explain how an electrostatic analyzer (ESA) enables double focusing for high resolution, and compare the 4 mass analyzers (Quadrupole, TOF, Magnetic Sector, Double Focusing).</div>
+    <p class="qzh">推導磁扇分析器的 m/z = B²r²e/2V，說明靜電分析器（ESA）如何達成雙聚焦以得到高解析度，並比較四種質量分析器（四極柱、TOF、磁扇、雙聚焦）。</p>
   </div>
 
   <div class="xlink"><b>生醫 §11</b> 推導相同，磁場符號不同，有機多一個 e。生醫寫法：m/z = <b>H</b>²r²/(2V)。<a href="bio.html#s11">看生醫筆記</a> <a href="bio.html#sector">看動圖</a></div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：<b>磁扇形依向心平衡選出 m/z = B²r²e/(2V)；在磁場前加上 ESA 篩選動能可實現能量與方向雙聚焦，達超高解析度，質量測量準到數 ppm。</b><br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① Accelerating ions gives zeV = ½mv². In a magnetic sector, magnetic force equals centripetal force, Bzev = mv²/r, yielding v = Bzer/m; substituting eliminates v to give m/z = B²r²e/(2V) (e.g., H₂O⁺ at B = 0.240 T, r = 12.7 cm requires V = 2.49×10³ V).</p><p>② A single magnetic sector gives only directional focusing, so energy spread broadens peaks; an electrostatic analyzer (ESA, curved dc plates) removes ions with too high or too low kinetic energy at the ESA slit (energy focusing).</p><p>③ Combining ESA and magnetic sector minimizes both energy and directional aberrations at the point of double focus for high resolution and ppm mass precision.</p><p>④ Compared with quadrupole (fast &lt; 100 ms, compact) and TOF (t = L√(m/2zeV), unlimited mass range), magnetic sector uses B²r²e/2V and double focusing adds an ESA for top resolution.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：<b>磁扇形依向心平衡選出 m/z = B²r²e/(2V)；在磁場前加上 ESA 篩選動能可實現能量與方向雙聚焦，達超高解析度，質量測量準到數 ppm。</b><br>
   ① <b>磁扇形公式推導（CH7-2 p.62–65）</b>：離子經電位差 V 加速得動能 <b>KE = zeV = ½mv²</b>；進入垂直磁場 B 後，磁力提供向心力 → <b>F<sub>M</sub> = Bzev = mv²/r ⇒ v = Bzer/m</b>；代回動能式消去 v 得 <b>m/z = B²r²e/(2V)</b>（Eq. 20-9）。固定圓弧半徑 r，掃描 B 或 V 即可選出不同 m/z（Example 20-4：H₂O⁺ m = 18 Da, B = 0.240 T, r = 12.7 cm → V = <b>2.49×10³ V</b>）。<br>
   ② <b>單聚焦限制與 ESA 能量聚焦（p.66–68）</b>：單純磁扇形只做<b>方向聚焦（direction focusing）</b>，同 m/z 離子的動能分散仍造成半徑不一、譜峰變寬。於磁場前加入<b>靜電分析器（ESA，兩片彎曲直流金屬板）</b>，利用狹縫擋掉動能過大（撞上緣）與過小（撞下緣）的離子，只放行窄動能離子束（<b>能量聚焦</b>）。<br>
   ③ <b>雙聚焦（Double Focusing）</b>：ESA 與磁扇配合使能量焦面與方向焦面交於<b>雙聚焦點（point of double focus）</b>，同時消除兩種偏差 → 極高解析度與精確質量（數 ppm 精密度，可判定分子式）。<br>
-  ④ <b>四大質量分析器比較</b>：<b>Quadrupole</b>（DC+RF 雙平面濾波，輕巧耐用便宜、&lt; 100 ms 快掃）；<b>TOF</b>（t<sub>F</sub> = L√(m/2zeV)，無質量上限、快但線性解析較差需 reflectron）；<b>Magnetic Sector</b>（m/z = B²r²e/2V，穩定量測但笨重、僅方向聚焦）；<b>Double Focusing</b>（ESA＋磁扇雙聚焦，超高解析度與 ppm 精確質量）。<br>
-  <b>English：</b>① Accelerating ions gives zeV = ½mv². In a magnetic sector, magnetic force equals centripetal force, Bzev = mv²/r, yielding v = Bzer/m; substituting eliminates v to give m/z = B²r²e/(2V) (e.g., H₂O⁺ at B = 0.240 T, r = 12.7 cm requires V = 2.49×10³ V). ② A single magnetic sector gives only directional focusing, so energy spread broadens peaks; an electrostatic analyzer (ESA, curved dc plates) removes ions with too high or too low kinetic energy at the ESA slit (energy focusing). ③ Combining ESA and magnetic sector minimizes both energy and directional aberrations at the point of double focus for high resolution and ppm mass precision. ④ Compared with quadrupole (fast &lt; 100 ms, compact) and TOF (t = L√(m/2zeV), unlimited mass range), magnetic sector uses B²r²e/2V and double focusing adds an ESA for top resolution.</div>
+  ④ <b>四大質量分析器比較</b>：<b>Quadrupole</b>（DC+RF 雙平面濾波，輕巧耐用便宜、&lt; 100 ms 快掃）；<b>TOF</b>（t<sub>F</sub> = L√(m/2zeV)，無質量上限、快但線性解析較差需 reflectron）；<b>Magnetic Sector</b>（m/z = B²r²e/2V，穩定量測但笨重、僅方向聚焦）；<b>Double Focusing</b>（ESA＋磁扇雙聚焦，超高解析度與 ppm 精確質量）。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
   <div class="drawmini" data-def="q17"></div>
-  <p class="zh"><b>令電場動能等於磁力向心圓周運動，即得磁扇形的選擇公式。</b>消去速率後得到 <span class="m">m/z = B²r²e/(2V)</span>，在 B = 0.240 T、r = 12.7 cm 時 H₂O⁺ 需 V = 2.49×10³ V。因為單磁扇只聚焦方向而無法修正速度分散，前方加上靜電分析器（ESA）先濾除過快與過慢的離子，兩者便在雙聚焦點同時消除能量與方向偏差，成就四大分析器中最高解析度與 ppm 級精確質量。</p>
   <p class="en"><b>English：</b>① Ions exit the source → ② curved ESA plates filter kinetic energy (energy focusing) → ③ the magnetic sector bends ions via m/z = B²r²e/(2V) (directional focusing) → ④ both focal planes meet at the double-focus detector for ppm-level high resolution.</p>
+  <p class="zh"><b>令電場動能等於磁力向心圓周運動，即得磁扇形的選擇公式。</b>消去速率後得到 <span class="m">m/z = B²r²e/(2V)</span>，在 B = 0.240 T、r = 12.7 cm 時 H₂O⁺ 需 V = 2.49×10³ V。因為單磁扇只聚焦方向而無法修正速度分散，前方加上靜電分析器（ESA）先濾除過快與過慢的離子，兩者便在雙聚焦點同時消除能量與方向偏差，成就四大分析器中最高解析度與 ppm 級精確質量。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -2643,21 +2672,21 @@ body.mode-teach #past-compare{display:none}
       
         <article class="q" id="q18" data-lv="3" data-tier="must" data-day="5" data-past="overlap">
     <div class="qhead"><span class="qno">Q18</span><span class="badge tier-must">★ 筆記打星號</span><span class="star">★★★ 需推導</span><span class="qsrc">有機鑑定筆記「期末」p.5（*Different）＋ p.6</span><label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q18"><span>已掌握</span></label>
-      <div class="qen">Derive the natural vibrational frequency ν_m = (1/2π)√(k/m) for a harmonic oscillator, compare harmonic vs. anharmonic oscillators (*Different), state vibrational degrees of freedom (linear vs. nonlinear), and plot the stretching and bending vibration modes.</div></div>
+      <div class="qen" lang="en">Derive the natural vibrational frequency ν_m = (1/2π)√(k/m) for a harmonic oscillator, compare harmonic vs. anharmonic oscillators (*Different), state vibrational degrees of freedom (linear vs. nonlinear), and plot the stretching and bending vibration modes.</div>
+    <p class="qzh">推導簡諧振子的自然振動頻率 ν<sub>m</sub> = (1/2π)√(k/m)，比較簡諧與非簡諧振子，寫出線形與非線形分子的振動自由度，並畫出伸縮與彎曲振動模式。</p></div>
 
     
   <div class="past-hit hot"><b>🔥 筆記「期末」打星號 *Different：</b>《有機鑑定筆記》p.5「期末」區特別打星號 <b>*Different</b>（Harmonic vs Anharmonic）與推導，p.6 畫出 6 種振動模式（同時與生醫材料考古 18% 繪圖題完全相同，一魚兩吃！）。</div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：簡諧振子滿足虎克定律，可得自然振動頻率 <b>ν<sub>m</sub> = (1/2π)√(k/m)</b>；真實分子為非簡諧振子，高能時<b>能階變密且會解離</b>；線性分子振動自由度為 <b>3N − 5</b>、非線性為 <b>3N − 6</b>。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① By Hooke's law, F = −ky = m(d²y/dt²) (potential energy E = ½ky²). Substituting y = A cos(2πν<sub>m</sub>t) gives d²y/dt² = −4π²ν<sub>m</sub>²A cos(2πν<sub>m</sub>t), so m(−4π²ν<sub>m</sub>²) = −k and ν<sub>m</sub> = (1/2π)√(k/m) (use reduced mass μ for a diatomic bond).</p><p>② Harmonic oscillators follow a symmetric parabola, cannot dissociate, and have equally spaced energy levels; anharmonic (Morse) oscillators can dissociate at high energy and show decreasing level spacing as energy increases (E↑, spacing↓).</p><p>③ Vibrational degrees of freedom are 3N − 5 for linear molecules (e.g., CO₂) and 3N − 6 for nonlinear molecules (e.g., H₂O).</p><p>④ Six modes: symmetric and asymmetric stretching; in-plane scissoring and rocking; out-of-plane wagging and twisting.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：簡諧振子滿足虎克定律，可得自然振動頻率 <b>ν<sub>m</sub> = (1/2π)√(k/m)</b>；真實分子為非簡諧振子，高能時<b>能階變密且會解離</b>；線性分子振動自由度為 <b>3N − 5</b>、非線性為 <b>3N − 6</b>。<br>
 ① 簡諧振子推導：由虎克定律 <b>F = −ky = m(d²y/dt²)</b>（位能 E = ∫<sub>0</sub><sup>y</sup> ky dy = ½ky²）。設位移函數 <b>y = A cos(2πν<sub>m</sub>t)</b>，二次微分得 d²y/dt² = −4π²ν<sub>m</sub>² A cos(2πν<sub>m</sub>t)。代回運動方程式並消去 A cos(2πν<sub>m</sub>t)，得 4π²ν<sub>m</sub>² = k/m → <b>ν<sub>m</sub> = (1/2π)√(k/m)</b>（雙原子分子實務改用折合質量 μ = m₁m₂/(m₁+m₂)）。<br>
 ② 簡諧 vs 非簡諧差異（*Different）：<b>Harmonic</b>（理想拋物線）無法解離（can't dissociate）、相鄰能階等距（equally spaced）；<b>Anharmonic</b>（真實分子 Morse 曲線）高能時會解離（can dissociate）、能量越高能階間距越密（E↑ space↓）。<br>
 ③ 振動自由度：N 個原子共有 3N 個運動自由度，扣除 3 個平動後，線性分子（如 CO₂）只扣 2 個轉動 → <b>3N − 5</b>；非線性分子（如 H₂O）扣 3 個轉動 → <b>3N − 6</b>。<br>
-④ 六種振動模式（畫圖）：<b>伸縮（Stretching）</b>含對稱（symmetric）與非對稱（asymmetric）；<b>彎曲（Bending）</b>含面內剪式（scissoring）、面內搖擺（rocking）、面外擺動（wagging）、面外扭轉（twisting）。<br>
-<b>English：</b>① By Hooke's law, F = −ky = m(d²y/dt²) (potential energy E = ½ky²). Substituting y = A cos(2πν<sub>m</sub>t) gives d²y/dt² = −4π²ν<sub>m</sub>²A cos(2πν<sub>m</sub>t), so m(−4π²ν<sub>m</sub>²) = −k and ν<sub>m</sub> = (1/2π)√(k/m) (use reduced mass μ for a diatomic bond). ② Harmonic oscillators follow a symmetric parabola, cannot dissociate, and have equally spaced energy levels; anharmonic (Morse) oscillators can dissociate at high energy and show decreasing level spacing as energy increases (E↑, spacing↓). ③ Vibrational degrees of freedom are 3N − 5 for linear molecules (e.g., CO₂) and 3N − 6 for nonlinear molecules (e.g., H₂O). ④ Six modes: symmetric and asymmetric stretching; in-plane scissoring and rocking; out-of-plane wagging and twisting.</div>
+④ 六種振動模式（畫圖）：<b>伸縮（Stretching）</b>含對稱（symmetric）與非對稱（asymmetric）；<b>彎曲（Bending）</b>含面內剪式（scissoring）、面內搖擺（rocking）、面外擺動（wagging）、面外扭轉（twisting）。</details></div>
 
 <!--short--><div class="short"><b class="lab">簡答版</b>
 <div class="drawmini" data-def="q18"></div>
-<p class="zh"><b>把化學鍵想成彈簧，從虎克定律兩次微分就推出振動頻率。</b>設位移 <span class="m">y = A cos(2πν<sub>m</sub>t)</span> 代入 <span class="m">m(d²y/dt²) = −ky</span>，消去餘弦項即得 <span class="m">ν<sub>m</sub> = (1/2π)√(k/m)</span>。理想簡諧曲線能階等距且永遠拉不斷；真實非簡諧分子高能時能階變密而且會解離。線性分子有 3N − 5 個振動自由度，非線性有 3N − 6 個，基本振動分為 2 種伸縮與 4 種彎曲。</p>
 <p class="en"><b>English：</b>Substituting y = A cos(2πν<sub>m</sub>t) into Hooke's law m(d²y/dt²) = −ky yields ν<sub>m</sub> = (1/2π)√(k/m). Unlike the harmonic model (equally spaced, no dissociation), an anharmonic oscillator shows shrinking level spacing at higher energy and can dissociate. Degrees of freedom are 3N − 5 (linear) and 3N − 6 (nonlinear), spanning stretching (sym/asym) and bending (scissoring, rocking, wagging, twisting).</p>
+<p class="zh"><b>把化學鍵想成彈簧，從虎克定律兩次微分就推出振動頻率。</b>設位移 <span class="m">y = A cos(2πν<sub>m</sub>t)</span> 代入 <span class="m">m(d²y/dt²) = −ky</span>，消去餘弦項即得 <span class="m">ν<sub>m</sub> = (1/2π)√(k/m)</span>。理想簡諧曲線能階等距且永遠拉不斷；真實非簡諧分子高能時能階變密而且會解離。線性分子有 3N − 5 個振動自由度，非線性有 3N − 6 個，基本振動分為 2 種伸縮與 4 種彎曲。</p>
 </div><!--/short-->
 
 <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -2747,20 +2776,20 @@ body.mode-teach #past-compare{display:none}
   </article>
   <article class="q" id="q19" data-lv="2" data-tier="past" data-day="5" data-past="single">
     <div class="qhead"><span class="qno">Q19</span><span class="badge tier-past">考古題</span><span class="star">★★ 懂一個觀念</span><span class="qsrc">考古卷一（一）(a)(b) 20%</span><label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q19"><span>已掌握</span></label>
-      <div class="qen">(a) Please carefully describe external standard method. (10%)<br>(b) Please carefully describe standard addition method. (10%)</div></div>
+      <div class="qen" lang="en">(a) Please carefully describe external standard method. (10%)<br>(b) Please carefully describe standard addition method. (10%)</div>
+    <p class="qzh">(a) 請仔細描述外標準法。(10%)<br>(b) 請仔細描述標準添加法。(10%)</p></div>
 
     
   <div class="past-hit"><b>📋 考古卷一（一）20% 超級大題：</b><b>考卷一第一大題佔 20%</b>（外標法 10% ＋ 標準添加法 10%），是整份考卷配分最高的題組之一，務必寫出「基質效應（matrix effect）」關鍵詞！</div>
   <div class="xlink"><b>生醫 §3</b> C<sub>x</sub> = bC<sub>s</sub>/(mV<sub>x</sub>)，兩科完全相同。生醫寫法：S = mC + S<sub>bl</sub>。<a href="bio.html#s3">看生醫筆記</a></div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：兩種都是定量求未知濃度的檢量方法；<b>外標準法</b>用「另配的標準液」畫線，適合簡單基質；<b>標準添加法</b>把標準品直接「加進未知樣品中」，用來克服複雜的基質效應。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>(a) External standard method: Prepare a series of separate standard solutions of known concentration (including a blank) in the same matrix as the sample. Measure the signal (e.g., absorbance) of each standard, plot signal vs. concentration, and fit a linear calibration curve y = mx + b by least squares. Measure the unknown signal y<sub>c</sub> under identical conditions and interpolate c<sub>x</sub> = (y<sub>c</sub> − b)/m. This works best when the sample matrix is simple and free of interference.</p><p>(b) Standard addition method: Add equal volumes V<sub>x</sub> of the unknown sample to several flasks, spike with different known volumes V<sub>s</sub> of standard (concentration c<sub>s</sub>), and dilute all flasks to the same total volume V<sub>t</sub> so both standard and analyte share the exact same matrix. Plot signal S vs. V<sub>s</sub> (S = mV<sub>s</sub> + b) and extrapolate to S = 0 to obtain the x-intercept (V<sub>s</sub>)₀ = −b/m, giving c<sub>x</sub> = bc<sub>s</sub>/(mV<sub>x</sub>). This eliminates proportional matrix effects in complex samples, though it is more time-consuming and requires linearity.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：兩種都是定量求未知濃度的檢量方法；<b>外標準法</b>用「另配的標準液」畫線，適合簡單基質；<b>標準添加法</b>把標準品直接「加進未知樣品中」，用來克服複雜的基質效應。<br>
 ① (a) External standard method（外標準法）：另行配製一系列已知濃度（c）的標準溶液（含空白 blank，使用與樣品相同的基質與溶劑）→ 在相同儀器條件下測量各標準液訊號（如吸光度 A），以最小平方法畫出檢量線 <b>y = mx + b</b> → 測未知樣品訊號 y<sub>c</sub>，從檢量線內插求出 <b>c<sub>x</sub> = (y<sub>c</sub> − b)/m</b> → 適用<b>基質（matrix）簡單或無干擾</b>時。<br>
 ② (b) Standard addition method（標準添加法）：在多個容量瓶加入等體積未知樣品 <b>V<sub>x</sub></b>，分別加入不同已知體積 <b>V<sub>s</sub></b> 的標準液（濃度 c<sub>s</sub>），全部定容至相同總體積 <b>V<sub>t</sub></b>（使標準品與分析物處於完全相同的基質環境）→ 測訊號 S 對加入體積 V<sub>s</sub> 作圖（<b>S = mV<sub>s</sub> + b</b>）→ 外插直線至 <b>S = 0</b>，x 截距為 (V<sub>s</sub>)₀ = −b/m → 求出原樣品濃度 <b>c<sub>x</sub> = −(V<sub>s</sub>)₀c<sub>s</sub> / V<sub>x</sub> = bc<sub>s</sub> / (mV<sub>x</sub>)</b> → 適用<b>基質複雜、有基質效應（matrix effect）</b>時。<br>
-③ 選擇關鍵與注意事項：兩者皆須在 Beer's law 線性範圍內操作；標準添加法能消除會改變斜率的比例型基質干擾，但每個未知樣品都需配多瓶重做、步驟較繁，且仍需先扣空白（blank）以排除加法型背景訊號。<br>
-<b>English：</b>(a) External standard method: Prepare a series of separate standard solutions of known concentration (including a blank) in the same matrix as the sample. Measure the signal (e.g., absorbance) of each standard, plot signal vs. concentration, and fit a linear calibration curve y = mx + b by least squares. Measure the unknown signal y<sub>c</sub> under identical conditions and interpolate c<sub>x</sub> = (y<sub>c</sub> − b)/m. This works best when the sample matrix is simple and free of interference. (b) Standard addition method: Add equal volumes V<sub>x</sub> of the unknown sample to several flasks, spike with different known volumes V<sub>s</sub> of standard (concentration c<sub>s</sub>), and dilute all flasks to the same total volume V<sub>t</sub> so both standard and analyte share the exact same matrix. Plot signal S vs. V<sub>s</sub> (S = mV<sub>s</sub> + b) and extrapolate to S = 0 to obtain the x-intercept (V<sub>s</sub>)₀ = −b/m, giving c<sub>x</sub> = bc<sub>s</sub>/(mV<sub>x</sub>). This eliminates proportional matrix effects in complex samples, though it is more time-consuming and requires linearity.</div>
+③ 選擇關鍵與注意事項：兩者皆須在 Beer's law 線性範圍內操作；標準添加法能消除會改變斜率的比例型基質干擾，但每個未知樣品都需配多瓶重做、步驟較繁，且仍需先扣空白（blank）以排除加法型背景訊號。</details></div>
 
 <!--short--><div class="short"><b class="lab">簡答版</b>
-<p class="zh"><b>外標準法是「外面另做一把尺來量」，標準添加法是「把已知量直接混進樣品裡自己校正自己」。</b>外標準法另配標準液畫 <span class="m">y = mx + b</span>，再量未知液內插濃度，快又簡單但怕樣品雜質干擾（基質效應）。遇到血液、廢水等複雜基質時，改用標準添加法：取等量未知液 <span class="m">V<sub>x</sub></span> 加不同體積標準液 <span class="m">V<sub>s</sub></span> 定容到 <span class="m">V<sub>t</sub></span>，作圖外插到訊號為零，從截距算出 <span class="m">c<sub>x</sub> = bc<sub>s</sub>/(mV<sub>x</sub>)</span>。</p>
 <p class="en"><b>English：</b>The external standard method builds a calibration curve (y = mx + b) from separate standards for simple matrices. The standard addition method spikes known amounts of standard directly into equal aliquots of the unknown sample and extrapolates S vs. V<sub>s</sub> to S = 0 (c<sub>x</sub> = bc<sub>s</sub>/(mV<sub>x</sub>)) to overcome matrix effects.</p>
+<p class="zh"><b>外標準法是「外面另做一把尺來量」，標準添加法是「把已知量直接混進樣品裡自己校正自己」。</b>外標準法另配標準液畫 <span class="m">y = mx + b</span>，再量未知液內插濃度，快又簡單但怕樣品雜質干擾（基質效應）。遇到血液、廢水等複雜基質時，改用標準添加法：取等量未知液 <span class="m">V<sub>x</sub></span> 加不同體積標準液 <span class="m">V<sub>s</sub></span> 定容到 <span class="m">V<sub>t</sub></span>，作圖外插到訊號為零，從截距算出 <span class="m">c<sub>x</sub> = bc<sub>s</sub>/(mV<sub>x</sub>)</span>。</p>
 </div><!--/short-->
 
 <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -2820,21 +2849,21 @@ body.mode-teach #past-compare{display:none}
   </article>
   <article class="q" id="q20" data-lv="2" data-tier="past" data-day="5" data-past="single">
     <div class="qhead"><span class="qno">Q20</span><span class="badge tier-past">考古題</span><span class="star">★★ 懂一個觀念</span><span class="qsrc">有機鑑定筆記 p.1（一）20%</span><label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q20"><span>已掌握</span></label>
-      <div class="qen">Please carefully describe Beer's law and state what effects would induce deviations of Beer's law. (20%)</div></div>
+      <div class="qen" lang="en">Please carefully describe Beer's law and state what effects would induce deviations of Beer's law. (20%)</div>
+    <p class="qzh">請仔細描述 Beer 定律，並說明哪些效應會造成 Beer 定律的偏差。(20%)</p></div>
 
     
   <div class="past-hit"><b>📋 考古卷二（一）20% 超級大題：</b><b>考卷二第一大題單題佔 20%</b>（Beer's law 與三大偏差），筆記 p.4 下方另補畫比色槽介面反射損失與溶劑校正公式 <code>A = log(P_solvent/P_solution)</code>，寫上更穩滿分！</div>
   <div class="xlink"><b>生醫 §8</b> 同一條式子，光強符號不同。生醫寫法：I₀ 與 I，b 是火焰長度。<a href="bio.html#s8">看生醫筆記</a></div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：Beer's law 描述單色光通過稀溶液時吸光度與濃度成正比（<b>A = −log T = log(P₀/P) = εbc</b>）；但高濃度、化學平衡移動、多色光與雜散光都會導致線性偏差。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① Beer's law states that absorbance is proportional to path length b and concentration c for monochromatic light in dilute solutions: A = −log T = log(P₀/P) = εbc (experimentally corrected for interface reflection losses using A = log(P<sub>solvent</sub>/P<sub>solution</sub>)).</p><p>Deviations arise from three sources:</p><p>② Real (concentration) deviation: above ~0.01 M, closely spaced molecules perturb each other's electron distribution and change ε and the refractive index n.</p><p>③ Chemical deviation: the analyte dissociates, associates, or reacts with the solvent (e.g., HIn ⇌ H⁺ + In⁻), changing the absorbing species ratio.</p><p>④ Instrumental deviation: (a) Polychromatic radiation from imperfect filters/gratings makes the detector read an average absorbance across wavelengths with different ε, curving downward; (b) Stray radiation (P<sub>s</sub>) from internal reflections/scattering is mistaken for transmitted light, giving A' = log[(P₀+P<sub>s</sub>)/(P+P<sub>s</sub>)], which overrates transmittance and lowers A at high absorbance.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：Beer's law 描述單色光通過稀溶液時吸光度與濃度成正比（<b>A = −log T = log(P₀/P) = εbc</b>）；但高濃度、化學平衡移動、多色光與雜散光都會導致線性偏差。<br>
 ① Beer's law 與溶劑校正：透光率 T = P/P₀，吸光度 <b>A = −log T = log(P₀/P) = εbc</b>（ε 為莫耳吸收係數、b 為光徑、c 為濃度）。實務上為抵銷樣品槽玻璃／石英介面的反射損失（reflection losses at interface），會用裝純溶劑的空白槽校正，故 <b>A = log(P<sub>solvent</sub> / P<sub>solution</sub>)</b>（筆記 p.4）。<br>
 ② Real / Concentration deviation（真實／濃度偏差）：Beer's law 只適用稀溶液（<b>&lt; 0.01 M</b>）；濃度過高時分子距離太近，彼此影響電子分布（或產生氫鍵），改變 ε 與溶液折射率 n（實際變成 εn/(n²+2)²）。<br>
 ③ Chemical deviation（化學偏差）：分析物隨濃度改變或溶劑變化而發生<b>解離（dissociation）、締合（association）或與溶劑反應</b>，使不同吸光係數的物種比例改變（例：酸鹼指示劑 HIn ⇌ H⁺ + In⁻）。<br>
-④ Instrumental deviation（儀器偏差）：(a) <b>Polychromatic radiation（多色光）</b>：濾光片或光柵無法給絕對單色光，偵測器讀到不同 ε 的「平均吸光度（average absorbance）」，造成檢量線向下彎曲（負偏差）；(b) <b>Stray radiation（雜散光 P<sub>s</sub>）</b>：儀器內部反射、散射產生的不想要光，偵測器誤把 P<sub>s</sub> 當成穿透光，量得 <b>A' = log[(P₀ + P<sub>s</sub>)/(P + P<sub>s</sub>)]</b>，高估穿透率（overrate transmittance），高吸光度時嚴重低估 A。<br>
-<b>English：</b>① Beer's law states that absorbance is proportional to path length b and concentration c for monochromatic light in dilute solutions: A = −log T = log(P₀/P) = εbc (experimentally corrected for interface reflection losses using A = log(P<sub>solvent</sub>/P<sub>solution</sub>)). Deviations arise from three sources: ② Real (concentration) deviation: above ~0.01 M, closely spaced molecules perturb each other's electron distribution and change ε and the refractive index n. ③ Chemical deviation: the analyte dissociates, associates, or reacts with the solvent (e.g., HIn ⇌ H⁺ + In⁻), changing the absorbing species ratio. ④ Instrumental deviation: (a) Polychromatic radiation from imperfect filters/gratings makes the detector read an average absorbance across wavelengths with different ε, curving downward; (b) Stray radiation (P<sub>s</sub>) from internal reflections/scattering is mistaken for transmitted light, giving A' = log[(P₀+P<sub>s</sub>)/(P+P<sub>s</sub>)], which overrates transmittance and lowers A at high absorbance.</div>
+④ Instrumental deviation（儀器偏差）：(a) <b>Polychromatic radiation（多色光）</b>：濾光片或光柵無法給絕對單色光，偵測器讀到不同 ε 的「平均吸光度（average absorbance）」，造成檢量線向下彎曲（負偏差）；(b) <b>Stray radiation（雜散光 P<sub>s</sub>）</b>：儀器內部反射、散射產生的不想要光，偵測器誤把 P<sub>s</sub> 當成穿透光，量得 <b>A' = log[(P₀ + P<sub>s</sub>)/(P + P<sub>s</sub>)]</b>，高估穿透率（overrate transmittance），高吸光度時嚴重低估 A。</details></div>
 
 <!--short--><div class="short"><b class="lab">簡答版</b>
-<p class="zh"><b>Beer's law 公式是 <span class="m">A = −log T = log(P₀/P) = εbc</span>，前提是「稀溶液＋絕對單色光＋沒有雜散光」。</b>只要打破任何一個前提就會偏離直線：① 濃度超過 <span class="m">0.01 M</span> 分子靠太近互擠改變電子分布與折射率（濃度偏差）；② 分析物解離、締合或與溶劑反應改變物種比例（化學偏差）；③ 儀器不是純單色光（讀到平均吸光度）或內部有雜散光 <span class="m">P<sub>s</sub></span> 被誤算為穿透光（儀器偏差，兩者皆使高濃度曲線向下彎）。</p>
 <p class="en"><b>English：</b>Beer's law (A = −log T = log(P₀/P) = εbc) holds only for dilute solutions (&lt; 0.01 M) and monochromatic light. Deviations come from high concentration (electronic interactions and refractive index changes), chemical equilibria (dissociation/association/solvent reaction), polychromatic light (averaging different ε values), and stray radiation (A' = log[(P₀+P<sub>s</sub>)/(P+P<sub>s</sub>)], underestimating high absorbance).</p>
+<p class="zh"><b>Beer's law 公式是 <span class="m">A = −log T = log(P₀/P) = εbc</span>，前提是「稀溶液＋絕對單色光＋沒有雜散光」。</b>只要打破任何一個前提就會偏離直線：① 濃度超過 <span class="m">0.01 M</span> 分子靠太近互擠改變電子分布與折射率（濃度偏差）；② 分析物解離、締合或與溶劑反應改變物種比例（化學偏差）；③ 儀器不是純單色光（讀到平均吸光度）或內部有雜散光 <span class="m">P<sub>s</sub></span> 被誤算為穿透光（儀器偏差，兩者皆使高濃度曲線向下彎）。</p>
 </div><!--/short-->
 
 <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -2902,21 +2931,21 @@ body.mode-teach #past-compare{display:none}
   </article>
   <article class="q" id="q21" data-lv="2" data-tier="past" data-day="5" data-past="both">
     <div class="qhead"><span class="qno">Q21</span><span class="badge tier-past">考古題</span><span class="star">★★ 懂一個觀念</span><span class="qsrc">考古卷一（三）10% ＋ 筆記 p.1（二）15%</span><label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q21"><span>已掌握</span></label>
-      <div class="qen">(A) Please plot and describe the mechanism of grating and prism monochromators. (10%)<br>(B) Please compare the wavelength splitting effect of these two different monochromators. (5%)</div></div>
+      <div class="qen" lang="en">(A) Please plot and describe the mechanism of grating and prism monochromators. (10%)<br>(B) Please compare the wavelength splitting effect of these two different monochromators. (5%)</div>
+    <p class="qzh">(A) 請畫出並描述光柵與稜鏡單光器的機制。(10%)<br>(B) 請比較這兩種單光器分開波長的效果。(5%)</p></div>
 
     
   <div class="past-hit hot"><b>🔥 兩份考卷都考！（卷一 10% ＋ 卷二 15%）：</b><b>考卷一（三）10%</b> 只考畫圖；<b>考卷二（二）15%</b> 加問 (B) 比較兩種分光效果（5%：光柵線性均勻 vs 稜鏡非線性、玻璃吸收 200–350 nm UV）。兩版一起準備直接通吃！</div>
   <div class="xlink"><b>生醫 §6</b> 都是路徑差等於整數個波長，角度起點不同。生醫寫法：nλ = 2d sinθ，θ 從<b>晶面</b>量。<a href="bio.html#s6">看生醫筆記</a></div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：(A) 兩者都遵循「<b>入射狹縫 → 準直 → 分光元件 → 聚焦 → 出射狹縫</b>」，但光柵靠<b>繞射與建設性干涉</b>、稜鏡靠<b>折射率差異色散</b>；(B) 光柵是<b>線性（均勻）色散</b>，稜鏡是<b>非線性（不均勻）色散</b>。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>(A) Both monochromators share five parts: entrance slit → collimator → disperser → focusing element → exit slit.</p><p>① Grating monochromator (Czerny-Turner): polychromatic light enters the slit, is made parallel by a concave collimating mirror, and strikes a grooved reflection grating, which separates wavelengths by diffraction and constructive interference (nλ = d(sin i + sin r)). A second concave mirror focuses each wavelength onto the focal plane so the exit slit passes only one narrow band.</p><p>② Prism monochromator: a collimating lens produces a parallel beam, and the prism disperses wavelengths by refraction because refractive index varies with λ (shorter λ bends more). A focusing lens directs a single λ through the exit slit.</p><p>(B) Comparison: A grating provides linear dispersion (wavelengths split evenly across 200–800 nm). A prism gives nonlinear dispersion (uneven splitting: spread out in the UV, crowded at long/IR wavelengths; furthermore, a glass prism absorbs 200–350 nm UV light and must be replaced by quartz).</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：(A) 兩者都遵循「<b>入射狹縫 → 準直 → 分光元件 → 聚焦 → 出射狹縫</b>」，但光柵靠<b>繞射與建設性干涉</b>、稜鏡靠<b>折射率差異色散</b>；(B) 光柵是<b>線性（均勻）色散</b>，稜鏡是<b>非線性（不均勻）色散</b>。<br>
 ① (A) Grating monochromator（光柵單光器，畫圖）：多色光（λ₁ + λ₂）經<b>入射狹縫（entrance slit）</b>進入 → <b>凹面準直鏡（concave collimating mirror）</b>轉為平行光 → 照射反射式刻紋光柵，藉<b>繞射與建設性干涉（diffraction &amp; constructive interference, nλ = d(sin i + sin r)）</b>使不同波長以不同角度射出 → <b>凹面聚焦鏡</b>將各波長聚在焦平面不同位置 → <b>出射狹縫（exit slit）</b>只選出單一波長（如 λ₁）。<br>
 ② (A) Prism monochromator（稜鏡單光器，畫圖）：光經<b>入射狹縫</b>進入 → <b>準直透鏡（collimating lens）</b>變平行光 → 通過三角稜鏡，因不同波長的<b>折射率（refractive index）</b>不同而產生色散（refraction/dispersion，短波長彎折大、長波長彎折小）→ <b>聚焦透鏡（focusing lens）</b>將各波長聚在不同位置 → <b>出射狹縫</b>選出單一波長。<br>
-③ (B) 分光效果比較：<b>Grating</b> 屬<b>線性色散（linear dispersion）</b>，波長在整個光譜區均勻展開（200–800 nm 等距）；<b>Prism</b> 屬<b>非線性色散（nonlinear dispersion）</b>，波長展開不均勻（UV 短波長分得開，IR／長波長擠在一起；且玻璃稜鏡會吸收 200–350 nm 紫外光，UV 區需改用石英材質）。<br>
-<b>English：</b>(A) Both monochromators share five parts: entrance slit → collimator → disperser → focusing element → exit slit. ① Grating monochromator (Czerny-Turner): polychromatic light enters the slit, is made parallel by a concave collimating mirror, and strikes a grooved reflection grating, which separates wavelengths by diffraction and constructive interference (nλ = d(sin i + sin r)). A second concave mirror focuses each wavelength onto the focal plane so the exit slit passes only one narrow band. ② Prism monochromator: a collimating lens produces a parallel beam, and the prism disperses wavelengths by refraction because refractive index varies with λ (shorter λ bends more). A focusing lens directs a single λ through the exit slit. (B) Comparison: A grating provides linear dispersion (wavelengths split evenly across 200–800 nm). A prism gives nonlinear dispersion (uneven splitting: spread out in the UV, crowded at long/IR wavelengths; furthermore, a glass prism absorbs 200–350 nm UV light and must be replaced by quartz).</div>
+③ (B) 分光效果比較：<b>Grating</b> 屬<b>線性色散（linear dispersion）</b>，波長在整個光譜區均勻展開（200–800 nm 等距）；<b>Prism</b> 屬<b>非線性色散（nonlinear dispersion）</b>，波長展開不均勻（UV 短波長分得開，IR／長波長擠在一起；且玻璃稜鏡會吸收 200–350 nm 紫外光，UV 區需改用石英材質）。</details></div>
 
 <!--short--><div class="short"><b class="lab">簡答版</b>
 <div class="drawmini" data-def="q21"></div>
-<p class="zh"><b>兩種單光器都是「進狹縫 → 變平行 → 分色 → 聚焦 → 出狹縫」，只差在分色原理和波長間隔。</b>光柵用凹面鏡配刻紋反射板，靠 <span class="m">繞射與建設性干涉</span> 分光，結果是 <span class="m">線性色散</span>（200–800 nm 每一段間隔一樣寬）。稜鏡用透鏡配三角稜鏡，靠不同波長 <span class="m">折射率不同</span> 偏折分光，結果是 <span class="m">非線性色散</span>（UV 分很開、長波長擠在一起，且玻璃稜鏡會吸收 200–350 nm）。</p>
 <p class="en"><b>English：</b>A grating monochromator uses concave mirrors and separates wavelengths via diffraction and constructive interference, producing linear dispersion (even spacing from 200 to 800 nm). A prism monochromator uses lenses and separates light via wavelength-dependent refraction, giving nonlinear dispersion (wide in UV, crowded in IR, with glass absorbing 200–350 nm).</p>
+<p class="zh"><b>兩種單光器都是「進狹縫 → 變平行 → 分色 → 聚焦 → 出狹縫」，只差在分色原理和波長間隔。</b>光柵用凹面鏡配刻紋反射板，靠 <span class="m">繞射與建設性干涉</span> 分光，結果是 <span class="m">線性色散</span>（200–800 nm 每一段間隔一樣寬）。稜鏡用透鏡配三角稜鏡，靠不同波長 <span class="m">折射率不同</span> 偏折分光，結果是 <span class="m">非線性色散</span>（UV 分很開、長波長擠在一起，且玻璃稜鏡會吸收 200–350 nm）。</p>
 </div><!--/short-->
 
 <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -2982,21 +3011,21 @@ body.mode-teach #past-compare{display:none}
   </article>
   <article class="q" id="q22" data-lv="1" data-tier="past" data-day="5" data-past="single">
     <div class="qhead"><span class="qno">Q22</span><span class="badge tier-past">考古題</span><span class="star">★ 記結論</span><span class="qsrc">有機鑑定筆記 p.3（五）10%</span><label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q22"><span>已掌握</span></label>
-      <div class="qen">Please carefully describe how the slit width affect the resolution of optical spectrum. (10%)</div></div>
+      <div class="qen" lang="en">Please carefully describe how the slit width affect the resolution of optical spectrum. (10%)</div>
+    <p class="qzh">請仔細描述狹縫寬度如何影響光譜的解析度。(10%)</p></div>
 
     
   <div class="past-hit"><b>📋 考古卷二（五）10% 原題：</b><b>考卷二（五）10% 原題</b>，筆記 p.3 附「窄縫三尖峰分開 vs 寬縫三峰重疊」簡圖；補上有效頻寬 <code>Δλ_eff = w·D⁻¹</code> 與 S/N 權衡最易拿滿分。</div>
   <div class="xlink"><b>生醫 §11</b> 都叫解析度，公式不能互換。生醫寫法：質譜：R = m/Δm，越大越好。<a href="bio.html#s11">看生醫筆記</a> <a href="bio.html#resolution">看動圖</a></div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：狹縫寬度（slit width, <b>w</b>）與光譜解析度（resolution）呈<b>反比</b>——狹縫越寬，解析度越差；狹縫越窄，解析度越好，但需與訊雜比（S/N）取折衷。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① The slit width (w) is inversely related to spectral resolution through the effective bandwidth Δλ<sub>eff</sub> = w·D⁻¹ (where D is linear dispersion).</p><p>② When the slit is narrow (w ↓), Δλ<sub>eff</sub> is small, so adjacent wavelengths (λ₁, λ₂, λ₃) are separated into sharp, well-resolved peaks. When the slit is wide (w ↑), several adjacent wavelengths pass through simultaneously, causing peaks to overlap and merge into a broad, poorly resolved band.</p><p>③ In practice, a trade-off is required because narrowing the slit reduces radiant power and lowers the signal-to-noise ratio (S/N); the slit is narrowed until absorbance stops increasing.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：狹縫寬度（slit width, <b>w</b>）與光譜解析度（resolution）呈<b>反比</b>——狹縫越寬，解析度越差；狹縫越窄，解析度越好，但需與訊雜比（S/N）取折衷。<br>
 ① 核心關係（反比）：出射狹縫寬度 w 越大，有效頻寬（effective bandwidth）<b>Δλ<sub>eff</sub> = w · D⁻¹</b>（D 為線性色散）越大，通過的波長範圍越寬 → <b>光譜解析度（resolution）越差</b>；反之 w 越小，Δλ<sub>eff</sub> 越窄，解析度越好。<br>
 ② 圖示原因（筆記 p.3）：狹縫窄（w ↓）時，一次只通過極窄波長帶，相鄰波長 λ₁、λ₂、λ₃ 可在光譜上解析出彼此分開的獨立尖峰；狹縫過寬（w ↑）時，λ₁、λ₂、λ₃ 多個相鄰波長同時通過出射狹縫進入偵測器，使吸收峰彼此重疊、變寬融成單一寬峰，無法分辨細節。<br>
-③ 實務權衡（Trade-off）：狹縫不能無限縮小，因為 w 越窄，抵達偵測器的光強度（輻射功率）會急遽下降，導致訊雜比（S/N）變差；實務上應在解析度與 S/N 間取折衷（將狹縫逐步縮窄直到吸光度不再升高為止）。<br>
-<b>English：</b>① The slit width (w) is inversely related to spectral resolution through the effective bandwidth Δλ<sub>eff</sub> = w·D⁻¹ (where D is linear dispersion). ② When the slit is narrow (w ↓), Δλ<sub>eff</sub> is small, so adjacent wavelengths (λ₁, λ₂, λ₃) are separated into sharp, well-resolved peaks. When the slit is wide (w ↑), several adjacent wavelengths pass through simultaneously, causing peaks to overlap and merge into a broad, poorly resolved band. ③ In practice, a trade-off is required because narrowing the slit reduces radiant power and lowers the signal-to-noise ratio (S/N); the slit is narrowed until absorbance stops increasing.</div>
+③ 實務權衡（Trade-off）：狹縫不能無限縮小，因為 w 越窄，抵達偵測器的光強度（輻射功率）會急遽下降，導致訊雜比（S/N）變差；實務上應在解析度與 S/N 間取折衷（將狹縫逐步縮窄直到吸光度不再升高為止）。</details></div>
 
 <!--short--><div class="short"><b class="lab">簡答版</b>
 <div class="drawmini" data-def="q22"></div>
-<p class="zh"><b>狹縫越寬，解析度越差；狹縫越窄，解析度越好。</b>單色器的有效頻寬滿足 <span class="m">Δλ<sub>eff</sub> = w·D⁻¹</span>。窄狹縫一次只放行極窄波長，能把相鄰吸收峰分得清清楚楚；寬狹縫讓 λ₁、λ₂、λ₃ 同時擠進偵測器，吸收峰就重疊融成一團寬峰。但狹縫太窄會讓進光量變少、雜訊變明顯，所以要在「解析度」和「訊雜比（S/N）」之間取平衡。</p>
 <p class="en"><b>English：</b>Increasing slit width w enlarges the effective bandwidth (Δλ<sub>eff</sub> = w·D⁻¹), allowing multiple adjacent wavelengths to pass together so peaks overlap and resolution drops. Narrowing the slit improves resolution but lowers light throughput and S/N, requiring a practical compromise.</p>
+<p class="zh"><b>狹縫越寬，解析度越差；狹縫越窄，解析度越好。</b>單色器的有效頻寬滿足 <span class="m">Δλ<sub>eff</sub> = w·D⁻¹</span>。窄狹縫一次只放行極窄波長，能把相鄰吸收峰分得清清楚楚；寬狹縫讓 λ₁、λ₂、λ₃ 同時擠進偵測器，吸收峰就重疊融成一團寬峰。但狹縫太窄會讓進光量變少、雜訊變明顯，所以要在「解析度」和「訊雜比（S/N）」之間取平衡。</p>
 </div><!--/short-->
 
 <!--slidebox--><div class="slidebox"><h3>講義依據（含老師星號標記）</h3>
@@ -3046,13 +3075,14 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★ 懂一個觀念</span>
     <span class="qsrc">考古卷一（四）20% ＋ 筆記 p.2（三）20%</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q23"><span>已掌握</span></label>
-    <div class="qen">(A) Please plot energy level diagram in photoluminescent spectroscopy (Jablonski diagram). (10%/20%)<br>(B) Please describe the six mechanisms of deactivation in fluorescence spectroscopy. (10%)</div>
+    <div class="qen" lang="en">(A) Please plot energy level diagram in photoluminescent spectroscopy (Jablonski diagram). (10%/20%)<br>(B) Please describe the six mechanisms of deactivation in fluorescence spectroscopy. (10%)</div>
+    <p class="qzh">(A) 請畫出光致發光光譜的能階圖（Jablonski 圖）。(10%／20%)<br>(B) 請描述螢光光譜中的六種去活化機制。(10%)</p>
   </div>
 
   
   <div class="past-hit hot"><b>🔥 兩份考卷都考！20% 超級大題：</b><b>考卷一（四）20%</b> 考畫 Jablonski 能階圖；<b>考卷二（三）20%</b> 拆成 (A) 畫 Jablonski 圖（10%）＋ (B) 6 種去活化機制（10%）。兩卷皆佔 20%，必拿送分大題！</div>
   <div class="xlink"><b>生醫 §7</b> 有機把生醫的那一支向下箭頭畫細。生醫寫法：原子窄線、分子寬帶，放光是能階往下掉。<a href="bio.html#s7">看生醫筆記</a></div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：Jablonski 能階圖用<b>直線表示吸光／放光（輻射）</b>、<b>波浪線表示不放光散熱（非輻射）</b>；螢光激發態共有 <b>6 種非輻射／去活化機制</b>與放光競爭。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① Draw the Jablonski diagram with singlet states (S<sub>0</sub>, S<sub>1</sub>, S<sub>2</sub>), the lower triplet state (T<sub>1</sub>), vibrational sublevels, straight arrows (absorption, fluorescence S<sub>1</sub> → S<sub>0</sub>, phosphorescence T<sub>1</sub> → S<sub>0</sub>), and wavy arrows (vibrational relaxation, internal conversion, intersystem crossing, external conversion).</p><p>② The six non-radiative deactivation mechanisms are:</p><p>(1) <b>Vibrational relaxation</b>: rapid non-radiative decay from high to low vibrational levels within the same electronic state (~10<sup>−12</sup> s).</p><p>(2) <b>Internal conversion</b>: non-radiative transition between electronic states of the same spin multiplicity (e.g., S<sub>2</sub> → S<sub>1</sub>).</p><p>(3) <b>External conversion</b>: energy transfer as heat to solvent or solute molecules via collisions (quenching).</p><p>(4) <b>Intersystem crossing</b>: non-radiative transition between states of different spin multiplicity with spin flip (e.g., S<sub>1</sub> → T<sub>1</sub>).</p><p>(5) <b>Dissociation</b>: absorption of energy exceeding bond strength causes direct bond cleavage.</p><p>(6) <b>Predissociation</b>: a stable excited state overlaps with an unstable dissociative state, leading to bond cleavage.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：Jablonski 能階圖用<b>直線表示吸光／放光（輻射）</b>、<b>波浪線表示不放光散熱（非輻射）</b>；螢光激發態共有 <b>6 種非輻射／去活化機制</b>與放光競爭。<br>
   ① <b>(A) Jablonski 能階圖</b>：畫出基態單重態 S<sub>0</sub>、激發單重態 S<sub>1</sub>、S<sub>2</sub>（在左），以及能量較低的激發三重態 T<sub>1</sub>（在右），每態畫數條細線代表振動能階。標出直箭頭向上 <b>Absorption</b>；波浪箭頭 <b>Vibrational relaxation</b>（同態內往下）、<b>Internal conversion</b>（S<sub>2</sub> → S<sub>1</sub>）、<b>Intersystem crossing</b>（S<sub>1</sub> → T<sub>1</sub>）、<b>Internal &amp; External conversion</b>（S<sub>1</sub> / T<sub>1</sub> → S<sub>0</sub>）；直箭頭向下 <b>Fluorescence</b>（S<sub>1</sub> → S<sub>0</sub>）與 <b>Phosphorescence</b>（T<sub>1</sub> → S<sub>0</sub>）。<br>
   ② <b>(B) 六種去活化機制（對照筆記 p.2）</b>：<br>
   　(1) <b>Vibrational relaxation（振動鬆弛）</b>：同一電子態內由高振動能階降至最低振動能階（非輻射，撞溶劑散熱，約 10<sup>−12</sup> s）。<br>
@@ -3060,13 +3090,12 @@ body.mode-teach #past-compare{display:none}
   　(3) <b>External conversion（外轉換，EC）</b>：激發分子與溶劑或其他溶質碰撞，將能量以熱形式轉出（碰撞淬滅 collisional quenching）。<br>
   　(4) <b>Intersystem crossing（系間跨越，ISC）</b>：兩個<b>不同自旋多重度</b>電子態間的非輻射躍遷（如 S<sub>1</sub> → T<sub>1</sub>，涉及自旋反轉，使螢光轉向磷光）。<br>
   　(5) <b>Dissociation（解離）</b>：分子吸收過高能量躍遷至高能階，能量大於鍵能而直接斷鍵。<br>
-  　(6) <b>Predissociation（預解離）</b>：分子先處於穩定激發態，經由與不穩定解離態能階重疊而躍過去斷鍵。<br>
-  <b>English：</b>① Draw the Jablonski diagram with singlet states (S<sub>0</sub>, S<sub>1</sub>, S<sub>2</sub>), the lower triplet state (T<sub>1</sub>), vibrational sublevels, straight arrows (absorption, fluorescence S<sub>1</sub> → S<sub>0</sub>, phosphorescence T<sub>1</sub> → S<sub>0</sub>), and wavy arrows (vibrational relaxation, internal conversion, intersystem crossing, external conversion). ② The six non-radiative deactivation mechanisms are: (1) <b>Vibrational relaxation</b>: rapid non-radiative decay from high to low vibrational levels within the same electronic state (~10<sup>−12</sup> s). (2) <b>Internal conversion</b>: non-radiative transition between electronic states of the same spin multiplicity (e.g., S<sub>2</sub> → S<sub>1</sub>). (3) <b>External conversion</b>: energy transfer as heat to solvent or solute molecules via collisions (quenching). (4) <b>Intersystem crossing</b>: non-radiative transition between states of different spin multiplicity with spin flip (e.g., S<sub>1</sub> → T<sub>1</sub>). (5) <b>Dissociation</b>: absorption of energy exceeding bond strength causes direct bond cleavage. (6) <b>Predissociation</b>: a stable excited state overlaps with an unstable dissociative state, leading to bond cleavage.</div>
+  　(6) <b>Predissociation（預解離）</b>：分子先處於穩定激發態，經由與不穩定解離態能階重疊而躍過去斷鍵。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
   <div class="drawmini" data-def="q23"></div>
-  <p class="zh"><b>Jablonski 圖把「放光（直線）」和「散熱（波浪線）」畫在同一張能階階梯上。</b>分子吸光上到高態後，先靠極快的振動鬆弛與內轉換落到 S<sub>1</sub> 底部，接著只有一部分能放出螢光回 S<sub>0</sub>，其餘則走系間跨越（變磷光）、外轉換（碰撞淬滅）或直接解離／預解離。核心關係是所有途徑共同決定發光效率。</p>
   <p class="en"><b>English：</b>① Plot S<sub>0</sub>, S<sub>1</sub>, S<sub>2</sub>, and T<sub>1</sub> with straight arrows for absorption, fluorescence, and phosphorescence, and wavy arrows for non-radiative processes. ② Six deactivation paths—vibrational relaxation, internal conversion, external conversion, intersystem crossing, dissociation, and predissociation—compete with fluorescence.</p>
+  <p class="zh"><b>Jablonski 圖把「放光（直線）」和「散熱（波浪線）」畫在同一張能階階梯上。</b>分子吸光上到高態後，先靠極快的振動鬆弛與內轉換落到 S<sub>1</sub> 底部，接著只有一部分能放出螢光回 S<sub>0</sub>，其餘則走系間跨越（變磷光）、外轉換（碰撞淬滅）或直接解離／預解離。核心關係是所有途徑共同決定發光效率。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含筆記對照）</h3>
@@ -3127,12 +3156,13 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★★ 懂一個觀念</span>
     <span class="qsrc">考古卷一（七）10%</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q24"><span>已掌握</span></label>
-    <div class="qen">Please write the equation of fluorescence quantum efficiency and the definition of each item. (10%)</div>
+    <div class="qen" lang="en">Please write the equation of fluorescence quantum efficiency and the definition of each item. (10%)</div>
+    <p class="qzh">請寫出螢光量子效率的公式，以及每一項的定義。(10%)</p>
   </div>
 
   
   <div class="past-hit"><b>📋 考古卷一（七）10% 原題：</b><b>考卷一（七）10% 原題</b>，常與 Jablonski（Q23）搭配出題——記住 6 個去活化速率常數剛好對應 Q23 的去活化途徑！</div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：螢光量子效率（quantum efficiency / quantum yield）代表<b>放出螢光光子數佔吸收光子數的比例</b>，介於 0 到 1 之間。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① The fluorescence quantum efficiency (yield) is <b>Φ = k<sub>f</sub> / (k<sub>f</sub> + k<sub>i</sub> + k<sub>ec</sub> + k<sub>ic</sub> + k<sub>pd</sub> + k<sub>d</sub>)</b>, which equals the ratio of photons emitted to photons absorbed (0 ≤ Φ ≤ 1).</p><p>② Each term is a first-order rate constant for a deactivation process from the excited state: <b>k<sub>f</sub></b> = fluorescence, <b>k<sub>i</sub></b> = intersystem crossing, <b>k<sub>ec</sub></b> = external conversion, <b>k<sub>ic</sub></b> = internal conversion, <b>k<sub>pd</sub></b> = predissociation, and <b>k<sub>d</sub></b> = dissociation.</p><p>③ Because these pathways compete, increasing molecular rigidity or lowering temperature suppresses non-radiative rate constants and raises Φ.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：螢光量子效率（quantum efficiency / quantum yield）代表<b>放出螢光光子數佔吸收光子數的比例</b>，介於 0 到 1 之間。<br>
   ① <b>公式（Skoog 標準式）</b>：<span class="m">Φ = k<sub>f</sub> / (k<sub>f</sub> + k<sub>i</sub> + k<sub>ec</sub> + k<sub>ic</sub> + k<sub>pd</sub> + k<sub>d</sub>)</span>（分子為螢光發射速率常數，分母為所有去活化途徑速率常數的總和）。<br>
   ② <b>逐項定義（各途徑的一階速率常數 rate constant）</b>：<br>
   　• <b>k<sub>f</sub></b>：fluorescence（螢光發射）<br>
@@ -3141,12 +3171,11 @@ body.mode-teach #past-compare{display:none}
   　• <b>k<sub>ic</sub></b>：internal conversion（內轉換）<br>
   　• <b>k<sub>pd</sub></b>：predissociation（預解離）<br>
   　• <b>k<sub>d</sub></b>：dissociation（解離）<br>
-  ③ <b>物理意義</b>：各種去活化途徑互相競爭——哪一條路的速率常數越大，激發分子就越容易走那一條。想提高 Φ，必須增加 k<sub>f</sub> 或壓低其餘非輻射項（例如增加分子結構剛性、降低溫度、減少溶劑碰撞）。<br>
-  <b>English：</b>① The fluorescence quantum efficiency (yield) is <b>Φ = k<sub>f</sub> / (k<sub>f</sub> + k<sub>i</sub> + k<sub>ec</sub> + k<sub>ic</sub> + k<sub>pd</sub> + k<sub>d</sub>)</b>, which equals the ratio of photons emitted to photons absorbed (0 ≤ Φ ≤ 1). ② Each term is a first-order rate constant for a deactivation process from the excited state: <b>k<sub>f</sub></b> = fluorescence, <b>k<sub>i</sub></b> = intersystem crossing, <b>k<sub>ec</sub></b> = external conversion, <b>k<sub>ic</sub></b> = internal conversion, <b>k<sub>pd</sub></b> = predissociation, and <b>k<sub>d</sub></b> = dissociation. ③ Because these pathways compete, increasing molecular rigidity or lowering temperature suppresses non-radiative rate constants and raises Φ.</div>
+  ③ <b>物理意義</b>：各種去活化途徑互相競爭——哪一條路的速率常數越大，激發分子就越容易走那一條。想提高 Φ，必須增加 k<sub>f</sub> 或壓低其餘非輻射項（例如增加分子結構剛性、降低溫度、減少溶劑碰撞）。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
-  <p class="zh"><b>量子效率就是「發光那一條路的速度，除以所有離開激發態的總速度」。</b>分子永遠放 <span class="m">k<sub>f</sub></span>，分母把 6 種途徑的速率常數 <span class="m">k<sub>f</sub> + k<sub>i</sub> + k<sub>ec</sub> + k<sub>ic</sub> + k<sub>pd</sub> + k<sub>d</sub></span> 全部加起來，所以 Φ 一定介於 0 和 1 之間。非輻射途徑越慢，Φ 就越高。</p>
   <p class="en"><b>English：</b>Φ = k<sub>f</sub> / (k<sub>f</sub> + k<sub>i</sub> + k<sub>ec</sub> + k<sub>ic</sub> + k<sub>pd</sub> + k<sub>d</sub>), where k<sub>f</sub> is for fluorescence and k<sub>i</sub>, k<sub>ec</sub>, k<sub>ic</sub>, k<sub>pd</sub>, k<sub>d</sub> are the rate constants for intersystem crossing, external conversion, internal conversion, predissociation, and dissociation.</p>
+  <p class="zh"><b>量子效率就是「發光那一條路的速度，除以所有離開激發態的總速度」。</b>分子永遠放 <span class="m">k<sub>f</sub></span>，分母把 6 種途徑的速率常數 <span class="m">k<sub>f</sub> + k<sub>i</sub> + k<sub>ec</sub> + k<sub>ic</sub> + k<sub>pd</sub> + k<sub>d</sub></span> 全部加起來，所以 Φ 一定介於 0 和 1 之間。非輻射途徑越慢，Φ 就越高。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據</h3>
@@ -3201,20 +3230,20 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★ 記結論</span>
     <span class="qsrc">有機鑑定筆記 p.3（四）5% ＋ p.7–8</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q25"><span>已掌握</span></label>
-    <div class="qen">Please describe what condition is suitable for phosphorescence spectroscopy and explain the reason. (5%)</div>
+    <div class="qen" lang="en">Please describe what condition is suitable for phosphorescence spectroscopy and explain the reason. (5%)</div>
+    <p class="qzh">請描述什麼條件適合做磷光光譜，並解釋原因。(5%)</p>
   </div>
 
   
   <div class="past-hit hot"><b>🔥 筆記重複出現 3 次（p.3、p.7、p.8）！：</b><b>考卷二（四）5% 原題</b>：筆記 p.3 寫經典低溫 77 K＋剛性介質；<b>筆記 p.7 與 p.8 又連續補充兩項室溫磷光法（固體載體 solid support ＋ 微胞核心 core of micelle）</b>，老師課堂極可能特別強調過，四點全寫最穩！</div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：磷光必須在<b>抑制分子運動與碰撞</b>的環境下量測——經典條件為<b>低溫＋剛性介質</b>，室溫替代方案則為<b>固定在固體載體或包埋於微胞中</b>。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① Suitable conditions for phosphorescence spectroscopy are <b>low temperature</b> (typically 77 K with liquid nitrogen) and a <b>rigid medium</b> (frozen glass solvent).</p><p>② Because phosphorescence (T<sub>1</sub> → S<sub>0</sub>) is a spin-forbidden, slow transition with a long lifetime (10<sup>−4</sup>–10 s), excited triplet molecules are easily deactivated by solvent collisions or oxygen quenching; cooling and rigidity suppress collisions and quenching so phosphorescence can be observed.</p><p>③ For room-temperature phosphorescence, the analyte can be (1) <b>bound to a solid support</b> (e.g., filter paper or silica gel) or (2) <b>incorporated into the core of a micelle</b> to restrict motion and prevent collisional quenching.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：磷光必須在<b>抑制分子運動與碰撞</b>的環境下量測——經典條件為<b>低溫＋剛性介質</b>，室溫替代方案則為<b>固定在固體載體或包埋於微胞中</b>。<br>
   ① <b>經典條件（筆記 p.3）</b>：<b>低溫（low temperature，常用液態氮 77 K）與剛性介質（rigid medium，如冷凍成玻璃態的溶劑）</b>。<br>
   ② <b>原因</b>：磷光是自旋禁制的 T<sub>1</sub> → S<sub>0</sub> 躍遷，壽命極長（約 10<sup>−4</sup>–10 s），因此在常溫液體中還沒放光前，能量就會先被溶劑分子碰撞或溶氧淬滅（external conversion / collisional quenching）帶走。低溫與剛性介質能大幅減少分子碰撞與淬滅，讓磷光順利被觀測。<br>
-  ③ <b>室溫磷光替代方法（筆記 p.7–8 老師補充）</b>：(1) 將分析物<b>鍵結或吸附在固體載體上（analyte bound to solid support</b>，如濾紙、矽膠）；(2) 將分析物<b>包埋在微胞核心中（analyte incorporated into core of micelle）</b>——同樣透過限制分子移動來阻隔碰撞淬滅。<br>
-  <b>English：</b>① Suitable conditions for phosphorescence spectroscopy are <b>low temperature</b> (typically 77 K with liquid nitrogen) and a <b>rigid medium</b> (frozen glass solvent). ② Because phosphorescence (T<sub>1</sub> → S<sub>0</sub>) is a spin-forbidden, slow transition with a long lifetime (10<sup>−4</sup>–10 s), excited triplet molecules are easily deactivated by solvent collisions or oxygen quenching; cooling and rigidity suppress collisions and quenching so phosphorescence can be observed. ③ For room-temperature phosphorescence, the analyte can be (1) <b>bound to a solid support</b> (e.g., filter paper or silica gel) or (2) <b>incorporated into the core of a micelle</b> to restrict motion and prevent collisional quenching.</div>
+  ③ <b>室溫磷光替代方法（筆記 p.7–8 老師補充）</b>：(1) 將分析物<b>鍵結或吸附在固體載體上（analyte bound to solid support</b>，如濾紙、矽膠）；(2) 將分析物<b>包埋在微胞核心中（analyte incorporated into core of micelle）</b>——同樣透過限制分子移動來阻隔碰撞淬滅。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
-  <p class="zh"><b>磷光壽命太長，最怕還沒發光就被撞掉，所以要把分子「凍住或關起來」。</b>傳統做法是<b>低溫（77 K）加剛性介質</b>減少碰撞與淬滅；筆記第 7–8 頁特別補充室溫兩招：把分析物<b>固定在固體載體上</b>，或<b>包埋進微胞（micelle）核心</b>，核心道理都是阻止碰撞帶走 T<sub>1</sub> 能量。</p>
   <p class="en"><b>English：</b>Phosphorescence requires low temperature and a rigid medium because the T<sub>1</sub> → S<sub>0</sub> transition is slow and easily quenched by collisions. At room temperature, binding the analyte to a solid support or incorporating it into a micelle core similarly suppresses quenching.</p>
+  <p class="zh"><b>磷光壽命太長，最怕還沒發光就被撞掉，所以要把分子「凍住或關起來」。</b>傳統做法是<b>低溫（77 K）加剛性介質</b>減少碰撞與淬滅；筆記第 7–8 頁特別補充室溫兩招：把分析物<b>固定在固體載體上</b>，或<b>包埋進微胞（micelle）核心</b>，核心道理都是阻止碰撞帶走 T<sub>1</sub> 能量。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含筆記補充）</h3>
@@ -3272,24 +3301,24 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★ 記結論</span>
     <span class="qsrc">考古卷一（五）10% ＋ 筆記 p.4（八）10%</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q26"><span>已掌握</span></label>
-    <div class="qen"><b>（考卷一・五）</b>Please write the mechanism of chemiluminescence and give an example to illustrate the detection application of chemiluminescence (10%)<br><b>（考卷二・八）</b>[Multiple choice] Please select the correct item: (a) It' more easier to obtain a smooth absorption signal by using a non-polar solvent (b) Chemiluminescence mechanism can be used to measure pollutants in the atmosphere (c) When the organic ligand chelate with a metal ion chelate to form a complex, it will increase the structural rigidity and enhance the fluorescence intensity (d) Förster energy transfer follows the Stern-Volmer behavior. (10%)</div>
+    <div class="qen" lang="en"><b>（考卷一・五）</b>Please write the mechanism of chemiluminescence and give an example to illustrate the detection application of chemiluminescence (10%)<br><b>（考卷二・八）</b>[Multiple choice] Please select the correct item: (a) It' more easier to obtain a smooth absorption signal by using a non-polar solvent (b) Chemiluminescence mechanism can be used to measure pollutants in the atmosphere (c) When the organic ligand chelate with a metal ion chelate to form a complex, it will increase the structural rigidity and enhance the fluorescence intensity (d) Förster energy transfer follows the Stern-Volmer behavior. (10%)</div>
+    <p class="qzh"><b>考卷一（五）</b>請寫出化學發光的機制，並舉一個例子說明它在偵測上的應用。(10%)<br><b>考卷二（八）</b>［選擇］選出正確的敘述：(a) 使用非極性溶劑較容易得到平滑的吸收訊號 (b) 化學發光機制可用來測量大氣中的汙染物 (c) 有機配體與金屬離子螯合形成錯合物時，會提高結構剛性並增強螢光強度 (d) Förster 能量轉移遵循 Stern-Volmer 行為。(10%)</p>
   </div>
 
   
   <div class="past-hit hot"><b>🔥 兩份考卷都考到化學發光（10%＋10%）：</b><b>考卷一（五）10%</b> 考化學發光機制與大氣偵測範例（NO + O₃）；<b>考卷二（八）10%</b> 多選題再次考化學發光測大氣污染物 (b) ＋ 配體螯合增剛性 (c)！</div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：化學發光是<b>靠化學反應直接產生激發態產物再放光</b>，不需外部光源、極靈敏；考卷二選擇題答案為 <b>(b)(c)</b>。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① <b>Mechanism:</b> A chemical reaction produces an electronically excited product (A + B → C* + D), which emits light upon returning to the ground state (C* → C + hν). Since no external light source is needed, background noise is extremely low and sensitivity is high.</p><p>② <b>Application example:</b> Atmospheric NO is determined via reaction with ozone: <b>NO + O<sub>3</sub> → NO<sub>2</sub>* + O<sub>2</sub></b>, followed by <b>NO<sub>2</sub>* → NO<sub>2</sub> + hν</b> (600–2800 nm), where emission intensity is proportional to [NO].</p><p>③ <b>Multiple choice:</b> <b>(b) and (c)</b> are correct; (a) should be a polar solvent, and (d) Stern–Volmer describes collisional quenching rather than Förster energy transfer.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：化學發光是<b>靠化學反應直接產生激發態產物再放光</b>，不需外部光源、極靈敏；考卷二選擇題答案為 <b>(b)(c)</b>。<br>
   ① <b>化學發光機制（考卷一・五）</b>：化學反應直接生成處於<b>電子激發態</b>的產物（<span class="m">A + B → C* + D</span>），當 C* 回到基態時放出光子（<span class="m">C* → C + hν</span>）。因為<b>不需要外部激發光源</b>（沒有散射光與光源背景干擾），背景雜訊極低、偵測極限極佳。<br>
   ② <b>大氣污染物偵測範例（必背反應式！）</b>：測定空氣中的<b>一氧化氮（NO）</b>：<span class="m">NO + O<sub>3</sub> → NO<sub>2</sub>* + O<sub>2</sub></span>，接著 <span class="m">NO<sub>2</sub>* → NO<sub>2</sub> + hν</span>（發射 600–2800 nm 光）。光強度正比於 NO 濃度（線性範圍極寬，可達 1 ppb–10,000 ppm）；同理亦可測臭氧 O<sub>3</sub> 或含硫氣體。<br>
   ③ <b>考卷二（八）逐項判斷</b>：選 <b>(b)(c)</b>。<br>
   　• <b>(a) ✗</b>：<b>極性溶劑（polar solvent）</b>與溶質作用強才會將振動精細峰抹平變平滑（smooth）；非極性溶劑反而是保留尖銳細微結構。<br>
   　• <b>(b) ✓</b>：化學發光常用於監測大氣污染物（如 NO、NO<sub>x</sub>、O<sub>3</sub>）。<br>
   　• <b>(c) ✓</b>：有機配體與金屬離子螯合（chelation）會提高結構剛性（rigidity），壓低非輻射內轉換而增強螢光。<br>
-  　• <b>(d) ✗</b>：Stern–Volmer 方程式描述的是<b>動態碰撞淬滅（collisional quenching）</b>，而非 Förster 共振能量轉移（FRET，靠偶極－偶極作用且與距離 r<sup>−6</sup> 成正比）。<br>
-  <b>English：</b>① <b>Mechanism:</b> A chemical reaction produces an electronically excited product (A + B → C* + D), which emits light upon returning to the ground state (C* → C + hν). Since no external light source is needed, background noise is extremely low and sensitivity is high. ② <b>Application example:</b> Atmospheric NO is determined via reaction with ozone: <b>NO + O<sub>3</sub> → NO<sub>2</sub>* + O<sub>2</sub></b>, followed by <b>NO<sub>2</sub>* → NO<sub>2</sub> + hν</b> (600–2800 nm), where emission intensity is proportional to [NO]. ③ <b>Multiple choice:</b> <b>(b) and (c)</b> are correct; (a) should be a polar solvent, and (d) Stern–Volmer describes collisional quenching rather than Förster energy transfer.</div>
+  　• <b>(d) ✗</b>：Stern–Volmer 方程式描述的是<b>動態碰撞淬滅（collisional quenching）</b>，而非 Förster 共振能量轉移（FRET，靠偶極－偶極作用且與距離 r<sup>−6</sup> 成正比）。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
-  <p class="zh"><b>化學發光不用燈泡照，靠化學反應自己生出激發態分子來發光，代表範例就是用臭氧測空氣中的 NO。</b>兩條核心式子是 <span class="m">A + B → C* + D → C + hν</span>，以及 <span class="m">NO + O<sub>3</sub> → NO<sub>2</sub>* + O<sub>2</sub></span> 放光測污染；選擇題記住「極性溶劑才平滑、螯合變剛硬螢光強、Stern–Volmer 管碰撞不管 FRET」，答案選 <b>(b)(c)</b>。</p>
   <p class="en"><b>English：</b>Chemiluminescence generates an excited state directly from a chemical reaction (A + B → C* + D; C* → C + hν) without a light source, enabling sensitive atmospheric NO detection via NO + O<sub>3</sub> → NO<sub>2</sub>* + O<sub>2</sub>. Correct choices are (b) and (c).</p>
+  <p class="zh"><b>化學發光不用燈泡照，靠化學反應自己生出激發態分子來發光，代表範例就是用臭氧測空氣中的 NO。</b>兩條核心式子是 <span class="m">A + B → C* + D → C + hν</span>，以及 <span class="m">NO + O<sub>3</sub> → NO<sub>2</sub>* + O<sub>2</sub></span> 放光測污染；選擇題記住「極性溶劑才平滑、螯合變剛硬螢光強、Stern–Volmer 管碰撞不管 FRET」，答案選 <b>(b)(c)</b>。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（含筆記核對）</h3>
@@ -3364,20 +3393,20 @@ body.mode-teach #past-compare{display:none}
     <span class="star">★ 記結論</span>
     <span class="qsrc">有機鑑定筆記 p.3 下方（Type of Instruments · Slide 5）</span>
     <label class="done-toggle" title="標記已掌握"><input type="checkbox" class="done-cb" data-q="q27"><span>已掌握</span></label>
-    <div class="qen">Compare the optical configurations, operating principles, and pros/cons of (a) Single-beam, (b) Double-beam (in space), and (c) Double-beam (in time / Alternate beam) spectrophotometers.</div>
+    <div class="qen" lang="en">Compare the optical configurations, operating principles, and pros/cons of (a) Single-beam, (b) Double-beam (in space), and (c) Double-beam (in time / Alternate beam) spectrophotometers.</div>
+    <p class="qzh">比較三種分光光度計的光路配置、運作原理與優缺點：(a) 單光束、(b) 空間雙光束、(c) 時間雙光束（交替光束）。</p>
   </div>
   <div class="past-hit"><b>📋 筆記比對標記：</b>《有機鑑定筆記.pdf》第 3 頁下方特別貼上課堂投影片 Slide 5《Type of Instruments》（Single beam / Double beam / Alternate beam），常搭配 Beer's law（Q20）與單色器（Q21）考儀器架構比較。</div>
 
   <div class="xlink"><b>生醫 §9</b> 同一個詞指不同的機器，最容易寫錯。生醫寫法：Double beam：chopper 輪流切光，一個 PMT，配 lock-in amplifier。<a href="bio.html#s9">看生醫筆記</a> <a href="bio.html#double">看動圖</a></div>
-  <div class="ans"><b class="lab">考卷寫法</b>結論：三種分光光度計的差別在於<b>「怎麼同時或輪流比較參考槽（P₀）與樣品槽（P）」</b>，核心目標是補償光源強度波動與偵測器漂移。<br>
+  <div class="ans" lang="en"><b class="lab">Exam answer</b><p>① <b>Single beam:</b> one light path and one detector; reference (P₀) and sample (P) are measured sequentially. It is simple and has high throughput, but cannot automatically compensate for source intensity fluctuations.</p><p>② <b>Double beam (in space):</b> a beam splitter divides the beam simultaneously through reference and sample cells onto two separate detectors connected to a difference amplifier; it compensates for source drift, but matching two detectors is difficult.</p><p>③ <b>Alternate beam (double beam in time):</b> a rotating sector mirror (chopper) alternates the beam between reference and sample cells and recombines it onto a single detector, compensating for both source fluctuations and detector mismatch.</p><details class="zhref" lang="zh-Hant"><summary>中文對照</summary>結論：三種分光光度計的差別在於<b>「怎麼同時或輪流比較參考槽（P₀）與樣品槽（P）」</b>，核心目標是補償光源強度波動與偵測器漂移。<br>
   ① <b>Single beam（單光束）</b>：光源 → 單色器 → 只有一條光路，需手動輪流放參考槽（測 P₀）再換樣品槽（測 P）→ 單一偵測器。優點：光路簡單、光通量高、便宜；缺點：無法即時補償光源強度隨時間波動，不適合快速全波長掃描。<br>
   ② <b>Double beam（空間雙光束，double-beam in space）</b>：光經過單色器後由 <b>beam splitter（分光鏡）</b>分成兩條空間光路，同時穿過 Reference cell（P₀）與 Sample cell（P），由<b>兩個獨立光電偵測器</b>同步量測並送入差動放大器（difference amplifier）。優點：可即時補償光源波動；缺點：兩個偵測器靈敏度特性難以完全一致，且分光使光強減半。<br>
-  ③ <b>Alternate beam（時間雙光束／交替光束，double-beam in time）</b>：用馬達驅動的旋轉<b>扇形反射鏡（sector mirror / chopper）</b>交替把光切往 Reference cell（P₀）與 Sample cell（P），再由反射鏡匯回<b>同一個光電偵測器</b>。優點：同時補償光源波動<b>且消除雙偵測器差異</b>（單一偵測器輪流看 P₀ 與 P），為現代掃描式 UV-Vis 最常用架構。<br>
-  <b>English：</b>① <b>Single beam:</b> one light path and one detector; reference (P₀) and sample (P) are measured sequentially. It is simple and has high throughput, but cannot automatically compensate for source intensity fluctuations. ② <b>Double beam (in space):</b> a beam splitter divides the beam simultaneously through reference and sample cells onto two separate detectors connected to a difference amplifier; it compensates for source drift, but matching two detectors is difficult. ③ <b>Alternate beam (double beam in time):</b> a rotating sector mirror (chopper) alternates the beam between reference and sample cells and recombines it onto a single detector, compensating for both source fluctuations and detector mismatch.</div>
+  ③ <b>Alternate beam（時間雙光束／交替光束，double-beam in time）</b>：用馬達驅動的旋轉<b>扇形反射鏡（sector mirror / chopper）</b>交替把光切往 Reference cell（P₀）與 Sample cell（P），再由反射鏡匯回<b>同一個光電偵測器</b>。優點：同時補償光源波動<b>且消除雙偵測器差異</b>（單一偵測器輪流看 P₀ 與 P），為現代掃描式 UV-Vis 最常用架構。</details></div>
 
   <!--short--><div class="short"><b class="lab">簡答版</b>
-  <p class="zh"><b>三種儀器都在比 P₀ 與 P，差別在「單光路輪流換槽」還是「分光同步／交替量測」。</b>Single beam 最簡單便宜，但要手動換槽、怕光源飄移；Double beam 用分光鏡同時照兩槽再交給兩個偵測器，解決光源飄移卻怕兩顆偵測器不一致；Alternate beam 用旋轉扇形鏡（sector mirror）快速切換兩槽並送回<b>同一顆偵測器</b>，同時滿足 <span class="m">補償光源波動 ＋ 消除偵測器差異</span>，最適合全光譜掃描。</p>
   <p class="en"><b>English：</b>Single-beam instruments measure P₀ and P sequentially with one path and one detector (simple, sensitive to source drift). Double-beam (in space) splits light onto two detectors simultaneously (compensates source drift, risks detector mismatch). Alternate-beam (in time) uses a rotating sector mirror to send P₀ and P alternately to a single detector, eliminating both source drift and detector mismatch.</p>
+  <p class="zh"><b>三種儀器都在比 P₀ 與 P，差別在「單光路輪流換槽」還是「分光同步／交替量測」。</b>Single beam 最簡單便宜，但要手動換槽、怕光源飄移；Double beam 用分光鏡同時照兩槽再交給兩個偵測器，解決光源飄移卻怕兩顆偵測器不一致；Alternate beam 用旋轉扇形鏡（sector mirror）快速切換兩槽並送回<b>同一顆偵測器</b>，同時滿足 <span class="m">補償光源波動 ＋ 消除偵測器差異</span>，最適合全光譜掃描。</p>
   </div><!--/short-->
 
   <!--slidebox--><div class="slidebox"><h3>講義依據（筆記 p.3 課堂貼圖）</h3>
@@ -4293,4 +4322,70 @@ document.querySelectorAll('.drawq[data-def]').forEach(b=>{try{const d=D[b.datase
 })();
 </script>
 
+<a id="backp" href="#practice">回練習區</a>
+<script>
+// 練習區：網址是 #practice 時只留題目。答案就地展開，或跳到筆記再按「回練習區」。
+(function(){
+  const KEY='org_practice_v1',cards=[...document.querySelectorAll('article.q')].filter(c=>!c.closest('dialog'));
+  const panel=document.getElementById('ppanel'),body=document.body,back=document.getElementById('backp');
+  let res={},y=0,filter='all',t0=0,tick=0;
+  try{res=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+  const out=panel.querySelector('.pdone'),clock=panel.querySelector('.pclock');
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(res))}catch(e){}};
+  function paint(){
+    cards.forEach(c=>{
+      const v=res[c.id]||'';c.dataset.p=v;
+      c.querySelectorAll('.pbar .rate').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+    });
+    out.textContent='寫得出來 '+cards.filter(c=>res[c.id]==='y').length+' / '+cards.length;
+  }
+  function apply(){
+    cards.forEach(c=>c.classList.toggle('pskip',filter==='new'?!!res[c.id]:filter==='n'?res[c.id]!=='n':false));
+    panel.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
+    panel.querySelector('.pnone').hidden=cards.some(c=>!c.classList.contains('pskip'));
+  }
+  function open(c,on){
+    c.classList.toggle('open',on);
+    c.querySelector('.show').textContent=on?'收起答案，回到題目':'顯示答案與解析';
+    c.querySelector('.show').setAttribute('aria-expanded',on);
+  }
+  const top=c=>window.scrollTo({top:c.getBoundingClientRect().top+scrollY-12,behavior:'instant'});
+  cards.forEach(c=>{
+    const bar=document.createElement('div');bar.className='pbar';
+    bar.innerHTML='<button type="button" class="show" aria-expanded="false">顯示答案與解析</button><button type="button" class="rate y" data-v="y">寫得出來</button><button type="button" class="rate n" data-v="n">寫不出來</button><a href="#'+c.id+'">到筆記看</a>';
+    bar.querySelector('.show').onclick=()=>{open(c,!c.classList.contains('open'));if(!c.classList.contains('open'))top(c)};
+    bar.querySelectorAll('.rate').forEach(b=>b.onclick=()=>{res[c.id]=res[c.id]===b.dataset.v?'':b.dataset.v;save();paint()});
+    c.append(bar);
+  });
+  panel.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;apply()});
+  panel.querySelector('.prand').onclick=()=>{
+    const all=cards.filter(c=>!c.classList.contains('pskip')),pool=all.filter(c=>!res[c.id]),from=pool.length?pool:all;
+    if(from.length){const c=from[Math.floor(Math.random()*from.length)];open(c,false);top(c)}
+  };
+  panel.querySelector('.ptime').onclick=e=>{
+    if(tick){clearInterval(tick);tick=0;e.target.textContent='重新計時';return}
+    t0=Date.now();e.target.textContent='停止計時';
+    const show=()=>{const s=Math.floor((Date.now()-t0)/1000);clock.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+    show();tick=setInterval(show,1000);
+  };
+  addEventListener('scroll',()=>{if(body.classList.contains('practice')&&location.hash==='#practice')y=scrollY},{passive:true});
+  document.addEventListener('click',()=>{if(body.classList.contains('practice'))y=scrollY},true);
+  function route(first){
+    const on=location.hash==='#practice',was=body.classList.contains('practice');
+    document.querySelectorAll('.sitebar [data-k]').forEach(a=>{if((a.dataset.k==='p')===on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    if(on===was)return;
+    const keep=y;
+    body.classList.toggle('practice',on);
+    if(on){document.querySelectorAll('#cram[aria-pressed=true],#btn-cram[aria-pressed=true],[data-smode=all][aria-pressed=false]').forEach(b=>b.click());apply();paint();window.scrollTo({top:first?0:keep,behavior:'instant'})}
+    else{
+      back.classList.add('on');
+      const el=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if(el){el.scrollIntoView({behavior:'instant'});window.scrollBy({top:-12,behavior:'instant'})}
+    }
+    dispatchEvent(new Event('resize'));
+  }
+  addEventListener('hashchange',()=>route(false));
+  paint();route(true);
+})();
+</script>
 </body></html>

@@ -10,7 +10,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans","Noto Sans TC",system-ui,sans-serif}
 
 .sitebar{display:flex;gap:4px;justify-content:center;padding:8px max(12px,env(safe-area-inset-left,0px));padding-top:max(8px,env(safe-area-inset-top,0px));background:#14233f}
-.sitebar a{color:#dbe4f7;text-decoration:none;font:600 15px/1 system-ui,"Noto Sans TC",sans-serif;padding:13px 16px;border-radius:8px}
+.sitebar a{color:#dbe4f7;text-decoration:none;font:600 15px/1 system-ui,"Noto Sans TC",sans-serif;padding:13px 14px;border-radius:8px;white-space:nowrap}
+@media(max-width:520px){.sitebar{gap:0;padding-left:4px;padding-right:4px}.sitebar a{font-size:14px;padding:13px 7px}}
 .sitebar a:hover{background:#243a63}.sitebar a[aria-current]{background:#fff;color:#14233f}
 .sitebar a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 
@@ -19,9 +20,10 @@ h1{font:700 clamp(30px,5vw,44px)/1.2 "Noto Serif TC",serif;margin:0 0 20px}
 h2{font:700 25px/1.3 "Noto Serif TC",serif;margin:46px 0 12px}
 a{color:var(--blue);text-underline-offset:3px}
 .exam{display:grid;grid-template-columns:3fr 2fr;gap:14px}
-.exam a{display:block;padding:20px 22px;border-radius:12px;text-decoration:none;color:#fff;background:#2346a8}
-.exam a+a{background:#0d6b6b}
-.exam strong{display:block;font:700 25px/1.3 "Noto Serif TC",serif}.exam span{display:block}
+.exam section{padding:20px 22px;border-radius:12px;color:#fff;background:#2346a8}
+.exam section+section{background:#0d6b6b}.exam h2{margin:0}.exam p{margin:0}
+.exam a{display:inline-block;margin:14px 10px 0 0;padding:9px 16px;border-radius:8px;border:1px solid #fff;color:#fff;text-decoration:none;font-weight:600}
+.exam a:first-of-type{background:#fff;color:#18233a}
 ol{margin:0;padding-left:26px}ol li{padding:7px 0}ol li::marker{font-weight:700;color:var(--red)}
 .ov{display:grid;gap:0}
 .ov article{padding:16px 0;border-top:1px solid var(--line)}
@@ -34,19 +36,19 @@ ol{margin:0;padding-left:26px}ol li{padding:7px 0}ol li::marker{font-weight:700;
 .two a{display:block;font-weight:600;text-decoration:none}.two p+p a{color:var(--teal)}
 @media(max-width:640px){.exam,.two{grid-template-columns:1fr}.two{gap:8px}}
 </style></head><body>
-<div class="sitebar"><a href="index.html" aria-current="page">總覽</a><a href="bio.html">生醫材料</a><a href="organic.html">有機分析</a></div>
+<div class="sitebar" id="top"><a href="index.html" aria-current="page">總覽</a><a href="bio.html">生醫筆記</a><a href="bio.html#practice">生醫練習</a><a href="organic.html">有機筆記</a><a href="organic.html#practice">有機練習</a></div>
 <main>
 <h1>期末複習</h1>
 <div class="exam">
-<a href="bio.html"><strong>生醫材料</strong><span>12/23（三）10:00–12:00</span><span id="pb">25 題</span></a>
-<a href="organic.html"><strong>有機分析</strong><span>CH5–CH7 與考古題</span><span id="po">27 題</span></a>
+<section><h2>生醫材料</h2><p>12/23（三）10:00–12:00　可用中文作答</p><p id="pb">25 題</p><a href="bio.html#practice">開始練習</a><a href="bio.html">看筆記</a></section>
+<section><h2>有機分析</h2><p>CH5–CH7 與考古題　全英文作答</p><p id="po">27 題</p><a href="organic.html#practice">開始練習</a><a href="organic.html">看筆記</a></section>
 </div>
 <h2>生醫考前順序</h2>
 <ol>
 <li><a href="bio.html#s14">看同學答案對照表</a>，先改掉會扣分的三題：<a href="bio.html#pq-ta">鉭</a>、<a href="bio.html#pq-part">微粒系統</a>、<a href="bio.html#pq-te-chal">組織工程挑戰</a>。</li>
 <li>練板書推導與計算：<a href="bio.html#ex-cal">校正曲線</a>、<a href="bio.html#pq-std-add">標準添加法</a>、<a href="bio.html#bragg-guide">Bragg</a>、<a href="bio.html#sim-s11-tof-mag">TOF 與磁扇</a>。</li>
 <li>背儀器流程：<a href="bio.html#sim-s8-atom">四種霧化</a>、<a href="bio.html#sim-s9">單／雙光束</a>、<a href="bio.html#sim-s10">ICP-MS</a>、<a href="bio.html#sim-s11-sum">四法比較</a>。</li>
-<li>按「背誦」只看題目與簡答，再按「自測」走一輪。</li>
+<li>到<a href="bio.html#practice">生醫練習區</a>拿紙寫一輪，寫不出來的再練一次。</li>
 </ol>
 <h2>兩科重疊的 11 個主題</h2>
 <div class="ov"><article class="diff"><h3>單光束與雙光束<span>意思不同</span></h3><p class="say">同一個詞指不同的機器，最容易寫錯</p>
@@ -63,8 +65,8 @@ ol{margin:0;padding-left:26px}ol li{padding:7px 0}ol li::marker{font-weight:700;
 <div class="two"><p><a href="bio.html#s4">生醫 §4</a>光譜表裡的兩列，對應振動與轉動</p><p><a href="organic.html#q04">有機 Q4</a>機制與選擇律：偶極矩變化對極化率變化</p></div></article></div>
 </main>
 <script>
-{const n=(k)=>{try{return JSON.parse(localStorage.getItem(k)||'[]').length}catch(e){return 0}};
-const s=(i,k,t)=>{const d=n(k);if(d)document.getElementById(i).textContent=`已掌握 ${d} / ${t} 題`};
-s('pb','bio_final_done_v1',25);s('po','org_final_done_v1',27)}
+{const n=(k)=>{try{return Object.values(JSON.parse(localStorage.getItem(k)||'{}')).filter(v=>v==='y').length}catch(e){return 0}};
+const s=(i,k,t)=>{const d=n(k);if(d)document.getElementById(i).textContent=`寫得出來 ${d} / ${t} 題`};
+s('pb','bio_practice_v1',25);s('po','org_practice_v1',27)}
 </script>
 </body></html>
