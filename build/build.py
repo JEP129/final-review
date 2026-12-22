@@ -41,7 +41,7 @@ def practice(pfx,top,note):
     f=[('all','全部'),('past','考古題'),('new','還沒練'),('n','寫不出來的')]
     panel='<section id="ppanel" class="added"><h2>練習區</h2><p>'+note+'</p><div class="pctl">'+''.join(f'<button type="button" data-f="{k}" aria-pressed="false">{t}</button>' for k,t in f)+'<button type="button" class="prand">隨機一題</button><button type="button" class="ptime">開始計時</button><output class="pclock"></output><output class="pdone"></output></div><p class="pnone" hidden>這一類目前沒有題目。</p></section>'
     js=(B/'practice.js').read_text(encoding='utf-8').replace('__PFX__',pfx).replace('__TOP__',str(top)).replace('__ORDER__',json.dumps(PORDER[pfx],ensure_ascii=False)).replace('__HOST__',"document.getElementById('sec14')" if pfx=='bio' else "document.querySelector('.wrap')")
-    return panel,'<a id="backp" href="#practice">回練習區</a>\n<script>\n'+js+'</script>\n'
+    return panel,'<a id="backp" href="#practice">回練習區</a>\n<script>\n'+js+(B/'pad.js').read_text(encoding='utf-8').replace('__PFX__',pfx)+'</script>\n'
 PCSS=(B/'practice.css').read_text(encoding='utf-8')
 BAR='''
 .sitebar{display:flex;gap:4px;justify-content:center;padding:8px max(12px,env(safe-area-inset-left,0px));padding-top:max(8px,env(safe-area-inset-top,0px));background:#14233f}
@@ -57,7 +57,7 @@ XL='''
 # ---------- 生醫 ----------
 bio=sub(bio,'</style>\n</head>',BAR+XL+PCSS+'''
 body.practice :is(#ink-canvas,#gn-bar,#study),body.practice .wrap>:not(article.q,#sec14,#ppanel),body.practice #sec14>:not(article.q,.phead){display:none!important}
-body.practice article.q:not(.open)>:not(.qtag,.qen,.qzh,.ins,.pfig,.pbar),body.practice article.q:not(.open) .ins>:not(.qzh),body.practice :is(.help-key,.lv,.done){display:none!important}
+body.practice article.q:not(.open)>:not(.qtag,.qen,.qzh,.ins,.pfig,.pbar,.pad),body.practice article.q:not(.open) .ins>:not(.qzh),body.practice :is(.help-key,.lv,.done){display:none!important}
 body.practice article.q.open .pfig{display:none!important}
 body.practice article.q .qtag::before{content:attr(data-n);color:var(--ink);font:700 16px var(--body)}
 .ins{overflow:hidden}.oldwrap{position:relative;height:0;margin:0}.oldwrap .oldans{position:absolute;left:0;right:0;visibility:hidden;margin:0;pointer-events:none}
@@ -105,7 +105,7 @@ src0=bio
 for i,at,c in [('bd-class','s2',STAR)]+[(b[0],b[1],as_card(src0,b)) for b in BD]:
     mark='<div class="part-div" id="final-part">' if at=='s7' else f'<h2 id="{at}">'
     bio=sub(bio,mark,card(c).replace('<article class="q"','<article class="q added"')+'\n'+mark)
-pp,pj=practice('bio',12,'生醫可用中文作答。先拿紙寫，再看答案。<br>今年範圍：11/25、12/02、12/16 的板書，加上參考書 Ch12、Ch13。')
+pp,pj=practice('bio',12,'生醫可用中文作答。直接寫在題目下方，寫完再看答案。<br>今年範圍：11/25、12/02、12/16 的板書，加上參考書 Ch12、Ch13。')
 bio=sub(bio,'<h1>',pp+'\n<h1>')
 # 題目中譯與中文作答放進 .ins；原本的中英夾雜答案收進 .oldwrap（上面有舊筆跡時才顯示）
 for k,zh in BQ.items():
@@ -122,7 +122,7 @@ for k,zh in BQ.items():
 assert bio.count('class="qzh"')==39
 # 自測也要看得到題目中譯
 bio=sub(bio,"card.querySelector('.qen').cloneNode(true),reveal,answer","card.querySelector('.qen').cloneNode(true),card.querySelector('.qzh').cloneNode(true),...[...card.querySelectorAll('.pfig')].map(x=>x.cloneNode(true)),reveal,answer")
-bio=sub(bio,"if(!child.matches('.qtag,.qen'))","if(!child.matches('.qtag,.qen,.qzh,.pfig,.pbar'))")
+bio=sub(bio,"if(!child.matches('.qtag,.qen'))","if(!child.matches('.qtag,.qen,.qzh,.pfig,.pbar,.pad'))")
 # 自測只抽今年範圍內的題目
 bio=sub(bio,"  let index=0;\n  function question(i){","  {const gone="+json.dumps(OUT)+";cards.splice(0,cards.length,...cards.filter(c=>!gone.includes(c.id)))}\n  let index=0;\n  function question(i){")
 # 手寫筆跡：位置一律換算成舊版面的座標存放，插入新內容後舊筆跡仍落在原本的字上
@@ -165,6 +165,8 @@ bio=sub(bio,"    activeAnchorRect=anchors[aIdx].getBoundingClientRect();",'''   
       if(y>=mv.insTop&&y<mv.insBottom)onNew=1;
       else if(y>=mv.insBottom){const d=mv.keep&&y<mv.oldBottom?mv.dOld:mv.dShort;activeAnchorRect={left:activeAnchorRect.left,top:activeAnchorRect.top+d}}
     }''')
+# 練習與背誦模式不攔筆的點擊，按鈕才按得動
+bio=sub(bio,"if(e.pointerType==='pen'&&state.tool!=='scroll'){","if(e.pointerType==='pen'&&state.tool!=='scroll'&&!document.body.matches('.practice,.cram')){")
 bio=sub(bio,"p:[[dx,dy,pr]]};","p:[[dx,dy,pr]]};\n    if(onNew)activeStroke.z=1;")
 bio=sub(bio,"    if(state.tool==='scroll')return false;","    if(state.tool==='scroll'||document.body.matches('.practice,.cram'))return false;")
 c=bio.count("    if(state.tool==='scroll')return;\n"); assert c==1,c
@@ -190,7 +192,7 @@ bio=bio.replace('</body>','''<script>
 org=sub(org,'</style></head><body>',BAR+XL+PCSS+'''
 body.practice aside,body.practice .wrap>:not(section.ch,#ppanel,.phead),body.practice section.ch:not(#ch5,#ch6,#ch7,#past),body.practice section.ch>:not(article.q){display:none!important}
 body.practice .app{display:block}
-body.practice article.q:not(.open)>:not(.qhead,.pbar),body.practice :is(.done-toggle,.badge,.star){display:none!important}
+body.practice article.q:not(.open)>:not(.qhead,.pbar,.pad),body.practice :is(.done-toggle,.badge,.star){display:none!important}
 .ans p{margin:5px 0}.zhref{margin-top:10px}.zhref summary{cursor:pointer;font-weight:600;padding:6px 0}.short .en{color:var(--ink);font-size:1em}.short .zh{color:var(--muted);font-size:.94em}
 .qhead .qzh{flex-basis:100%;margin:4px 0 0;font-family:var(--body)}
 '''+'</style></head><body>\n'+bar('organic.html'))
@@ -225,7 +227,7 @@ for q in cards:
     c=c[:m.start()]+new+c[m.end():]
     c,n=re.subn(r'(<p class="zh">[\s\S]*?</p>)(\s*)(<p class="en">[\s\S]*?</p>)',r'\3\2\1',c,count=1); assert n==1,q
     org=org[:a]+c+org[e:]
-op,oj=practice('org',12,'有機要用全英文作答。先拿紙寫，再看答案。<br>今年期末講義是 CH5 Raman、CH6 熱分析、CH7 質譜。')
+op,oj=practice('org',12,'有機要用全英文作答。直接寫在題目下方，寫完再看答案。<br>今年期末講義是 CH5 Raman、CH6 熱分析、CH7 質譜。')
 org=sub(org,'<main><div class="wrap">','<main><div class="wrap">\n'+op)
 i=org.rindex('</body>'); org=org[:i]+oj+org[i:]
 # ---------- 首頁 ----------

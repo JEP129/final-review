@@ -22,3 +22,19 @@ body.practice .pfig{display:block!important;margin:10px 0;overflow-x:auto}.pfig 
 body.practice .src{display:none}
 #backp.on{display:inline-flex;position:fixed;left:14px;bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:70;background:#14233f;color:#fff;border-color:#fff}
 body.practice #backp{display:none}
+/* 手寫作答區：題目 → 作答區 → 答案，展開答案後字還在 */
+.pad{display:none}
+body.practice article.q:not(.pskip){display:flex!important;flex-direction:column}
+body.practice article.q>*,body.practice article.q .ins>*{order:5;min-width:0}
+body.practice article.q>:is(.qtag,.qhead,.qen){order:1}body.practice article.q .ins{display:contents}
+body.practice article.q>.qzh,body.practice article.q .ins>.qzh{order:2}body.practice article.q>.pfig{order:3}
+body.practice article.q>.pad{display:block!important;order:4;margin:8px 0 14px;color:var(--ink)}
+body.practice article.q>.pbar{order:9}
+.pad canvas{display:block;width:100%;height:280px;border:1px solid var(--rule);border-radius:8px;cursor:crosshair;background:linear-gradient(var(--rule) 1px,transparent 1px) 0 39px/100% 40px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.padbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;-webkit-user-select:none;user-select:none}
+.padbar button{font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;min-height:40px;padding:8px 11px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);cursor:pointer}
+.padbar button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}.padbar button:disabled{opacity:.4;cursor:default}
+.padbar [data-t=blue]:not([aria-pressed=true]){color:#2f6fe0}.padbar [data-t=red]:not([aria-pressed=true]){color:#e0453a}
+.padbar [data-t=blue][aria-pressed=true]{background:#2f6fe0;color:#fff}.padbar [data-t=red][aria-pressed=true]{background:#c93329;color:#fff}
+.padbar [data-a=undo]{margin-left:auto}
+@media(max-width:520px){.padbar [data-a=undo]{margin-left:0}}
