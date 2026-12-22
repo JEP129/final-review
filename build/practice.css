@@ -6,7 +6,10 @@ body.practice #ppanel{display:block!important}
 .pctl button,.pbar button,.pbar a,#backp{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;min-height:44px;padding:9px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .pctl button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
 .pctl output{font-weight:700;font-variant-numeric:tabular-nums;margin-left:auto}
-body.practice article.q{display:block!important;margin:16px 0}
+body.practice .wrap{display:flex;flex-direction:column}
+body.practice #sec14,body.practice section.ch{display:contents!important}
+.phead{display:none}body.practice .phead.on{display:block!important;margin:22px 0 6px;font-size:20px;font-weight:700;border:0;padding:0}
+body.practice article.q{display:block!important;margin:8px 0;width:100%}
 body.practice article.q.pskip{display:none!important}
 body.practice article.q .pbar{display:flex!important;flex-wrap:wrap;gap:8px;margin-top:14px;padding:10px 0;background:var(--sheet)}
 body.practice article.q.open .pbar{position:sticky;bottom:0;border-top:1px solid var(--rule);z-index:5}

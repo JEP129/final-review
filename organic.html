@@ -338,7 +338,10 @@ body.practice #ppanel{display:block!important}
 .pctl button,.pbar button,.pbar a,#backp{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;min-height:44px;padding:9px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .pctl button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
 .pctl output{font-weight:700;font-variant-numeric:tabular-nums;margin-left:auto}
-body.practice article.q{display:block!important;margin:16px 0}
+body.practice .wrap{display:flex;flex-direction:column}
+body.practice #sec14,body.practice section.ch{display:contents!important}
+.phead{display:none}body.practice .phead.on{display:block!important;margin:22px 0 6px;font-size:20px;font-weight:700;border:0;padding:0}
+body.practice article.q{display:block!important;margin:8px 0;width:100%}
 body.practice article.q.pskip{display:none!important}
 body.practice article.q .pbar{display:flex!important;flex-wrap:wrap;gap:8px;margin-top:14px;padding:10px 0;background:var(--sheet)}
 body.practice article.q.open .pbar{position:sticky;bottom:0;border-top:1px solid var(--rule);z-index:5}
@@ -352,8 +355,8 @@ body.practice .src{display:none}
 #backp.on{display:inline-flex;position:fixed;left:14px;bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:70;background:#14233f;color:#fff;border-color:#fff}
 body.practice #backp{display:none}
 
-body.practice aside,body.practice .wrap>:not(section.ch,#ppanel),body.practice section.ch:not(#ch5,#ch6,#ch7,#past),body.practice section.ch>:not(article.q){display:none!important}
-body.practice .app{display:block}body.practice section.ch{margin:0;padding:0;border:0}
+body.practice aside,body.practice .wrap>:not(section.ch,#ppanel,.phead),body.practice section.ch:not(#ch5,#ch6,#ch7,#past),body.practice section.ch>:not(article.q){display:none!important}
+body.practice .app{display:block}
 body.practice article.q:not(.open)>:not(.qhead,.pbar),body.practice :is(.done-toggle,.badge,.star){display:none!important}
 .ans p{margin:5px 0}.zhref{margin-top:10px}.zhref summary{cursor:pointer;font-weight:600;padding:6px 0}.short .en{color:var(--ink);font-size:1em}.short .zh{color:var(--muted);font-size:.94em}
 .qhead .qzh{flex-basis:100%;margin:4px 0 0;font-family:var(--body)}
@@ -379,7 +382,7 @@ body.practice article.q:not(.open)>:not(.qhead,.pbar),body.practice :is(.done-to
 </aside>
 
 <main><div class="wrap">
-<section id="ppanel" class="added"><h2>練習區</h2><p>有機要用全英文作答。先拿紙寫，再看答案。</p><div class="pctl"><button type="button" data-f="all" aria-pressed="false">全部</button><button type="button" data-f="new" aria-pressed="false">還沒練</button><button type="button" data-f="n" aria-pressed="false">寫不出來的</button><button type="button" class="prand">隨機一題</button><button type="button" class="ptime">開始計時</button><output class="pclock"></output><output class="pdone"></output></div><p class="pnone" hidden>這一類目前沒有題目。</p></section>
+<section id="ppanel" class="added"><h2>練習區</h2><p>有機要用全英文作答。先拿紙寫，再看答案。</p><div class="pctl"><button type="button" data-f="all" aria-pressed="false">全部</button><button type="button" data-f="past" aria-pressed="false">考古題</button><button type="button" data-f="new" aria-pressed="false">還沒練</button><button type="button" data-f="n" aria-pressed="false">寫不出來的</button><button type="button" class="prand">隨機一題</button><button type="button" class="ptime">開始計時</button><output class="pclock"></output><output class="pdone"></output></div><p class="pnone" hidden>這一類目前沒有題目。</p></section>
 <h1>有機分析期末考 7 天衝刺讀書網站</h1>
 <p class="lede">針對「約剩 1 週＋同時準備另一科」設計：優先鎖定老師親點<b>打星號（☆ / ☆☆☆）</b>與<b>CH7 只考紅框</b>內容，再高效收割歷屆考古題。每張卡皆可直接點開你原始標記紅星的投影片與手寫筆記放大複習。</p>
 
@@ -4328,6 +4331,14 @@ document.querySelectorAll('.drawq[data-def]').forEach(b=>{try{const d=D[b.datase
 (function(){
   const KEY='org_practice_v1',cards=[...document.querySelectorAll('article.q')].filter(c=>!c.closest('dialog'));
   const panel=document.getElementById('ppanel'),body=document.body,back=document.getElementById('backp');
+  // 練習順序：考古題在前。只改顯示順序，不搬動頁面內容，手寫筆跡的定位才不會變
+  const groups=[["考古題：兩份考卷都考", ["q23", "q21", "q05", "q26"]], ["考古題：考過一次", ["q19", "q20", "q04", "q11", "q24", "q22", "q25"]], ["老師星號與筆記重點", []]],host=document.querySelector('.wrap'),past=new Set(groups.slice(0,2).flatMap(g=>g[1]));
+  const rest=cards.map(c=>c.id).filter(id=>!past.has(id)&&!groups[2][1].includes(id));groups[2][1].push(...rest);
+  let pos=1,num=0;
+  groups.forEach(g=>{
+    const h=document.createElement('h3');h.className='phead';h.textContent=g[0];h.style.order=pos++;host.append(h);g[2]=h;
+    g[1].forEach(id=>{const c=document.getElementById(id);c.style.order=pos++;const t=c.querySelector('.qtag');if(t)t.dataset.n='第 '+(++num)+' 題'});
+  });
   let res={},y=0,filter='all',t0=0,tick=0;
   try{res=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
   const out=panel.querySelector('.pdone'),clock=panel.querySelector('.pclock');
@@ -4340,8 +4351,9 @@ document.querySelectorAll('.drawq[data-def]').forEach(b=>{try{const d=D[b.datase
     out.textContent='寫得出來 '+cards.filter(c=>res[c.id]==='y').length+' / '+cards.length;
   }
   function apply(){
-    cards.forEach(c=>c.classList.toggle('pskip',filter==='new'?!!res[c.id]:filter==='n'?res[c.id]!=='n':false));
+    cards.forEach(c=>c.classList.toggle('pskip',filter==='past'?!past.has(c.id):filter==='new'?!!res[c.id]:filter==='n'?res[c.id]!=='n':false));
     panel.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
+    groups.forEach(g=>g[2].classList.toggle('on',g[1].some(id=>!document.getElementById(id).classList.contains('pskip'))));
     panel.querySelector('.pnone').hidden=cards.some(c=>!c.classList.contains('pskip'));
   }
   function open(c,on){

@@ -22,10 +22,18 @@ def bar(cur):
         # 同頁切換只改 #，不重新載入
         out+=f'<a href="{("#practice" if p else "#top") if same else h}"{k}'+(' aria-current="page"' if f==cur and not p else '')+f'>{t}</a>'
     return '<div class="sitebar" id="top">'+out+'</div>'
+PORDER={'bio':[
+  ['考古題：兩屆期末都考',['pq-te-chal','pq-cd','pq-pnipam','pq-ta','pq-nat','pq-metal','pq-tact','pq-plga']],
+  ['考古題：考過一次',['pq-part','pq-fig1','pq-mn','pq-cvd','pq-learn']],
+  ['板書題',['pq-std-add']]],
+ 'org':[
+  ['考古題：兩份考卷都考',['q23','q21','q05','q26']],
+  ['考古題：考過一次',['q19','q20','q04','q11','q24','q22','q25']],
+  ['老師星號與筆記重點',[]]]}
 def practice(pfx,top,note):
-    f=[('all','全部'),('new','還沒練'),('n','寫不出來的')]
+    f=[('all','全部'),('past','考古題'),('new','還沒練'),('n','寫不出來的')]
     panel='<section id="ppanel" class="added"><h2>練習區</h2><p>'+note+'</p><div class="pctl">'+''.join(f'<button type="button" data-f="{k}" aria-pressed="false">{t}</button>' for k,t in f)+'<button type="button" class="prand">隨機一題</button><button type="button" class="ptime">開始計時</button><output class="pclock"></output><output class="pdone"></output></div><p class="pnone" hidden>這一類目前沒有題目。</p></section>'
-    js=(B/'practice.js').read_text(encoding='utf-8').replace('__PFX__',pfx).replace('__TOP__',str(top))
+    js=(B/'practice.js').read_text(encoding='utf-8').replace('__PFX__',pfx).replace('__TOP__',str(top)).replace('__ORDER__',json.dumps(PORDER[pfx],ensure_ascii=False)).replace('__HOST__',"document.getElementById('sec14')" if pfx=='bio' else "document.querySelector('.wrap')")
     return panel,'<a id="backp" href="#practice">回練習區</a>\n<script>\n'+js+'</script>\n'
 PCSS=(B/'practice.css').read_text(encoding='utf-8')
 BAR='''
@@ -41,10 +49,10 @@ XL='''
 '''
 # ---------- 生醫 ----------
 bio=sub(bio,'</style>\n</head>',BAR+XL+PCSS+'''
-body.practice :is(#ink-canvas,#gn-bar,#study),body.practice .wrap>:not(article.q,#sec14,#ppanel),body.practice #sec14>:not(article.q){display:none!important}
+body.practice :is(#ink-canvas,#gn-bar,#study),body.practice .wrap>:not(article.q,#sec14,#ppanel),body.practice #sec14>:not(article.q,.phead){display:none!important}
 body.practice article.q:not(.open)>:not(.qtag,.qen,.qzh,.ins,.pfig,.pbar),body.practice article.q:not(.open) .ins>:not(.qzh),body.practice :is(.help-key,.lv,.done){display:none!important}
 body.practice article.q.open .pfig{display:none!important}
-body.practice{counter-reset:pq}body.practice article.q:not(.pskip){counter-increment:pq}body.practice article.q .qtag::before{content:'第 ' counter(pq) ' 題';color:var(--ink);font:700 16px var(--body)}
+body.practice article.q .qtag::before{content:attr(data-n);color:var(--ink);font:700 16px var(--body)}
 .ins{overflow:hidden}.oldwrap{position:relative;height:0;margin:0}.oldwrap .oldans{position:absolute;left:0;right:0;visibility:hidden;margin:0;pointer-events:none}
 .oldwrap.keep{height:auto;margin:10px 0}.oldwrap.keep .oldans{position:static;visibility:visible;pointer-events:auto}
 #reader .oldwrap,body.cram .oldwrap,body.practice .oldwrap,#content .ins .qzh{display:none!important}
@@ -161,8 +169,8 @@ bio=bio.replace('</body>','''<script>
 </body>''')
 # ---------- 有機 ----------
 org=sub(org,'</style></head><body>',BAR+XL+PCSS+'''
-body.practice aside,body.practice .wrap>:not(section.ch,#ppanel),body.practice section.ch:not(#ch5,#ch6,#ch7,#past),body.practice section.ch>:not(article.q){display:none!important}
-body.practice .app{display:block}body.practice section.ch{margin:0;padding:0;border:0}
+body.practice aside,body.practice .wrap>:not(section.ch,#ppanel,.phead),body.practice section.ch:not(#ch5,#ch6,#ch7,#past),body.practice section.ch>:not(article.q){display:none!important}
+body.practice .app{display:block}
 body.practice article.q:not(.open)>:not(.qhead,.pbar),body.practice :is(.done-toggle,.badge,.star){display:none!important}
 .ans p{margin:5px 0}.zhref{margin-top:10px}.zhref summary{cursor:pointer;font-weight:600;padding:6px 0}.short .en{color:var(--ink);font-size:1em}.short .zh{color:var(--muted);font-size:.94em}
 .qhead .qzh{flex-basis:100%;margin:4px 0 0;font-family:var(--body)}

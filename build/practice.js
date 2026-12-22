@@ -2,6 +2,14 @@
 (function(){
   const KEY='__PFX___practice_v1',cards=[...document.querySelectorAll('article.q')].filter(c=>!c.closest('dialog'));
   const panel=document.getElementById('ppanel'),body=document.body,back=document.getElementById('backp');
+  // 練習順序：考古題在前。只改顯示順序，不搬動頁面內容，手寫筆跡的定位才不會變
+  const groups=__ORDER__,host=__HOST__,past=new Set(groups.slice(0,2).flatMap(g=>g[1]));
+  const rest=cards.map(c=>c.id).filter(id=>!past.has(id)&&!groups[2][1].includes(id));groups[2][1].push(...rest);
+  let pos=1,num=0;
+  groups.forEach(g=>{
+    const h=document.createElement('h3');h.className='phead';h.textContent=g[0];h.style.order=pos++;host.append(h);g[2]=h;
+    g[1].forEach(id=>{const c=document.getElementById(id);c.style.order=pos++;const t=c.querySelector('.qtag');if(t)t.dataset.n='第 '+(++num)+' 題'});
+  });
   let res={},y=0,filter='all',t0=0,tick=0;
   try{res=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
   const out=panel.querySelector('.pdone'),clock=panel.querySelector('.pclock');
@@ -14,8 +22,9 @@
     out.textContent='寫得出來 '+cards.filter(c=>res[c.id]==='y').length+' / '+cards.length;
   }
   function apply(){
-    cards.forEach(c=>c.classList.toggle('pskip',filter==='new'?!!res[c.id]:filter==='n'?res[c.id]!=='n':false));
+    cards.forEach(c=>c.classList.toggle('pskip',filter==='past'?!past.has(c.id):filter==='new'?!!res[c.id]:filter==='n'?res[c.id]!=='n':false));
     panel.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
+    groups.forEach(g=>g[2].classList.toggle('on',g[1].some(id=>!document.getElementById(id).classList.contains('pskip'))));
     panel.querySelector('.pnone').hidden=cards.some(c=>!c.classList.contains('pskip'));
   }
   function open(c,on){
