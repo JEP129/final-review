@@ -54,7 +54,7 @@ dict(id='g04',ch='ch5',tag='past star',src='考古卷二（七）(c)(d)・CH5 �
 <p>分光式儀器用光柵或稜鏡把波長分開，再一個一個量。FTIR 改用<b>干涉儀</b>（interferometer），沒有把波長分開，所以是 non-dispersive（非分光式），(c) 對。</p>
 [[anim:ftir]]
 <h4>(d) 去偏振比看對稱性</h4>
-<p>雷射是偏振光。散射光裡，和原來方向平行的叫 I<sub>∥</sub>，垂直的叫 I<sub>⊥</sub>，兩者相除就是<b>去偏振比</b>（depolarization ratio）p。切換兩種振動，看 I<sub>⊥</sub> 差多少。</p>
+<p>雷射是偏振光。散射光裡，偏振方向和原來平行的叫 I<sub>∥</sub>，垂直的叫 I<sub>⊥</sub>。I<sub>⊥</sub> 除以 I<sub>∥</sub> 就是<b>去偏振比</b>（depolarization ratio）p。切換兩種振動，看 I<sub>⊥</sub> 差多少。</p>
 [[anim:depol]]
 <p>量 p 就能知道這條線來自對稱還是非對稱的振動，(d) 對。第三題答案是 <b>(c)(d)</b>。</p>''',
  ans=['The depolarization ratio is <b>p = I<sub>⊥</sub> / I<sub>∥</sub></b>. It depends on the <b>symmetry of the vibration</b>.','For CCl₄, the 459 cm⁻¹ line is a <b>symmetric</b> breathing vibration, so p is very small (<b>0.005</b>). The 218 and 314 cm⁻¹ lines are <b>nonsymmetric</b>, so p is about <b>0.75</b>.','FTIR is <b>non-dispersive</b>, because it uses an <b>interferometer</b> instead of a grating or prism.'],
