@@ -27,8 +27,8 @@ body.practice article.q>.pbar{order:9}
 @media(max-width:520px){.padbar [data-a=undo]{margin-left:0}}
 :root{--paper:#fff;--sheet:#fff;--ink:#17222b;--muted:#56656f;--rule:#d5dde1;--teal:#0d6b6b;--red:#b4232c;--amber:#a86a00;--blue:#2346a8;--soft:#eef3fb;--warm:#fff3d6;--fig:#f7f9fa;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--paper:#0f1518;--sheet:#172024;--ink:#e3eaee;--muted:#a3b1ba;--rule:#334249;--teal:#5cc8c2;--red:#ff8a8d;--amber:#f5b942;--blue:#9db3ff;--soft:#1a2436;--warm:#3a2c0e;--fig:#141c20;color-scheme:dark}}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:14px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:14px}
+
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
 main{max-width:760px;margin:auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 90px}
 h1,h2{font-family:"Noto Serif TC",serif;line-height:1.35;text-wrap:balance}.top{font-size:clamp(29px,6vw,40px);margin:0 0 8px}.lead{margin:0 0 22px}
@@ -65,15 +65,24 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 .wr>:not(header,.ask,.act,.slot),.wr .act label{display:none}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media print{.gctl,.gopt,.act,.pad,.src,.more,.sitebar{display:none!important}.bl{color:inherit}article.q{break-inside:auto}}
+.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;margin:0 0 20px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#14233f;cursor:pointer}
+.vid img{display:block;width:100%;height:100%;object-fit:cover}
+.vid span{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;background:#14233f;color:#fff;font:600 17px/1 "Noto Sans TC",system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:14px 18px;border-radius:8px}
+.vid span::before{content:"";border:8px solid transparent;border-left:13px solid #fff;border-right:0}
+video.vid{cursor:default;object-fit:contain}
+.ov{margin:30px 0 0}.ov h2{font-size:clamp(21px,5vw,26px);margin:0 0 12px}
+@media print{.vid{display:none}}
 </style></head><body>
 <div class="sitebar" id="top"><a href="index.html">總覽</a><a href="bio.html">生醫筆記</a><a href="bio.html#practice">生醫練習</a><a href="#top" data-k="n" aria-current="page">有機教學</a><a href="organic.html">有機筆記</a><a href="exam.html">有機練習</a></div>
 <main>
 <h1 class="top">有機分析教學</h1>
-<p class="lead">每課從題目開始，看動畫、讀解說，最後用英文寫一次。時間不夠就先讀標「考古」的九課，再讀打星號的。</p>
+<p class="lead">每課從題目開始，看影片或讀解說，最後用英文寫一次。時間不夠就先讀標「考古」的九課，再讀打星號的。</p>
 <nav class="toc" aria-label="課程目錄"><div><h3>CH5 Raman</h3><ol><li value="1"><a href="#g01" data-g="g01">IR 和 Raman 差在哪</a><b class="past">考古</b></li><li value="2"><a href="#g02" data-g="g02">哪些振動 Raman 看不到</a><b class="past">考古</b></li><li value="3"><a href="#g03" data-g="g03">Stokes、Rayleigh、anti-Stokes</a><b class="past">考古</b></li><li value="4"><a href="#g04" data-g="g04">FTIR 和去偏振比</a><b class="past">考古</b></li><li value="5"><a href="#g05" data-g="g05">波動模型：一個光怎麼變三個頻率</a><b class="star">★</b></li><li value="6"><a href="#g06" data-g="g06">振動的彈簧模型：理想和真實</a><b class="star">★</b></li></ol></div><div><h3>CH6 熱分析</h3><ol><li value="7"><a href="#g07" data-g="g07">熱天平回到水平，怎麼知道少了多少質量</a><b class="star">★</b></li><li value="8"><a href="#g08" data-g="g08">DTA 怎麼看樣品比參考物熱還是冷</a><b class="star">★</b></li><li value="9"><a href="#g09" data-g="g09">三顆星必畫的高分子熱分析圖</a><b class="past">考古</b></li><li value="10"><a href="#g10" data-g="g10">DSC 怎麼用兩種方法量熱流</a><b class="star">★</b></li><li value="11"><a href="#g11" data-g="g11">用銦校正 DSC，怎麼算出 PET 的結晶度</a><b class="star">★</b></li><li value="12"><a href="#g12" data-g="g12">MDSC 比 DSC 多了什麼</a><b class="past">考古</b></li></ol></div><div><h3>CH7 質譜</h3><ol><li value="13"><a href="#g13" data-g="g13">EI 怎麼把分子打成離子</a><b class="star">★</b></li><li value="14"><a href="#g14" data-g="g14">CI、FI、FD 怎麼讓分子少碎一點</a><b class="star">★</b></li><li value="15"><a href="#g15" data-g="g15">MALDI 和 FAB 怎麼保住大分子</a><b class="star">★</b></li><li value="16"><a href="#g16" data-g="g16">四極柱為什麼只放中間的離子過去</a><b class="star">★</b></li><li value="17"><a href="#g17" data-g="g17">TOF 怎麼用抵達時間算出質荷比</a><b class="star">★</b></li><li value="18"><a href="#g18" data-g="g18">磁場怎麼選質量，雙聚焦又多做了什麼</a><b class="past">考古</b></li><li value="19"><a href="#g19" data-g="g19">質譜選擇題：六個選項一次判斷</a><b class="past">考古</b></li><li value="20"><a href="#g20" data-g="g20">畫出雙聚焦質量分析器</a><b class="past">考古</b></li></ol></div></nav>
+<section class="ov"><h2>先看總覽：六台儀器一次看懂</h2><button type="button" class="vid" data-v="videos/g00.mp4?a3f6dc" aria-label="播放影片：六台儀器一次看懂"><img src="videos/g00.jpg?a3f6dc" loading="lazy" alt="" width="960" height="540"><span>播放影片　4:18</span></button></section>
 <h1 class="cht" id="ch5">CH5 Raman</h1><article class="q" id="g01">
 <header><p class="meta"><b>第 1 課</b><span class="chip past">考古題</span><span>考古卷一（二）10%</span></p><h2>IR 和 Raman 差在哪</h2></header>
 <div class="ask"><p lang="en">Please describe the difference in mechanism between infrared spectroscopy and Raman spectroscopy in detail.</p><p>請詳細說明紅外光光譜和 Raman 光譜在機制上的差異。</p></div>
+<button type="button" class="vid" data-v="videos/g01.mp4?ff894a" aria-label="播放影片：IR 和 Raman 差在哪"><img src="videos/g01.jpg?ff894a" loading="lazy" alt="" width="960" height="540"><span>播放影片　6:25</span></button>
 <div class="teach"><p>分子裡的鍵像彈簧，一直在振動。IR 和 Raman 都在量這個振動，差別在光用什麼方式碰到它。圖中 v = 0 是平常的振動狀態，v = 1 是高一階，兩階差 ΔE。</p>
 <div class="ga" data-anim="irraman"></div>
 <h4>① 光被吃掉，還是被彈開</h4>
@@ -94,6 +103,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g02">
 <header><p class="meta"><b>第 2 課</b><span class="chip past">考古題</span><span>考古卷一（八）、卷二（六）各 10%</span></p><h2>哪些振動 Raman 看不到</h2></header>
 <div class="ask"><p lang="en">[Multiple choice] Which signals belong to Raman inactive: (a) H₂ stretching vibration (b) SO₂ asymmetric stretching (c) CO₂ symmetric stretching (d) H₂O symmetric stretching (e) CO₂ asymmetric stretching</p><p>哪些 Raman 看不到：(a) H₂ 伸縮 (b) SO₂ 非對稱伸縮 (c) CO₂ 對稱伸縮 (d) H₂O 對稱伸縮 (e) CO₂ 非對稱伸縮</p></div>
+<button type="button" class="vid" data-v="videos/g02.mp4?e90b7d" aria-label="播放影片：哪些振動 Raman 看不到"><img src="videos/g02.jpg?e90b7d" loading="lazy" alt="" width="960" height="540"><span>播放影片　5:47</span></button>
 <div class="teach"><p>inactive 是「沒有訊號」。每種振動都點一次，看兩件事：<b class="cg">電子雲</b>整體有沒有變得更好拉或更難拉？<b>紅色箭頭</b>（偶極矩）有沒有改變？</p>
 <div class="ga" data-anim="modes"></div>
 <h4>考場上問自己兩句話</h4>
@@ -110,6 +120,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g03">
 <header><p class="meta"><b>第 3 課</b><span class="chip past">考古題</span><span class="chip star">★ 老師標記</span><span>考古卷二（七）10%・CH5 星號 p.5、7、9、10</span></p><h2>Stokes、Rayleigh、anti-Stokes</h2></header>
 <div class="ask"><p lang="en">[Multiple choice] Please select the correct item: (a) the energy of Stokes line is larger than that of Anti-Stokes line (b) Rayleigh scattering belongs to inelastic scattering (c) FTIR belongs to non-dispersive IR (d) depolarization ratio can be used to verify the symmetry of molecular structure</p><p>選出正確的項目：(a) Stokes 線的能量比 anti-Stokes 線大 (b) Rayleigh 散射屬於非彈性散射 (c) FTIR 屬於非分光式 IR (d) 去偏振比可用來確認分子結構的對稱性</p></div>
+<button type="button" class="vid" data-v="videos/g03.mp4?c37060" aria-label="播放影片：Stokes、Rayleigh、anti-Stokes"><img src="videos/g03.jpg?c37060" loading="lazy" alt="" width="960" height="540"><span>播放影片　5:55</span></button>
 <div class="teach"><p>這一課解決 (a)(b)，下一課解決 (c)(d)。把放出來的光和射進去的光比能量，只有三種結果。</p>
 <div class="ga" data-anim="scatter"></div>
 <h4>① 能量</h4>
@@ -129,6 +140,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g04">
 <header><p class="meta"><b>第 4 課</b><span class="chip past">考古題</span><span class="chip star">★ 老師標記</span><span>考古卷二（七）(c)(d)・CH5 星號 p.20–22</span></p><h2>FTIR 和去偏振比</h2></header>
 <div class="ask"><p lang="en">What is the depolarization ratio in Raman spectroscopy, and how is it used to verify molecular symmetry?</p><p>什麼是 Raman 的去偏振比？怎麼用它判斷對稱性？（上一題的 (c)(d)）</p></div>
+<button type="button" class="vid" data-v="videos/g04.mp4?102196a" aria-label="播放影片：FTIR 和去偏振比"><img src="videos/g04.jpg?102196a" loading="lazy" alt="" width="960" height="540"><span>播放影片　5:32</span></button>
 <div class="teach"><h4>(c) FTIR 為什麼是 non-dispersive</h4>
 <p>分光式儀器用光柵或稜鏡把波長分開，再一個一個量。FTIR 改用<b>干涉儀</b>（interferometer），沒有把波長分開，所以是 non-dispersive（非分光式），(c) 對。</p>
 <div class="ga" data-anim="ftir"></div>
@@ -146,6 +158,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g05">
 <header><p class="meta"><b>第 5 課</b><span class="chip star">★ 老師標記</span><span>CH5 星號 p.11–13（老師寫：不導，考概念）</span></p><h2>波動模型：一個光怎麼變三個頻率</h2></header>
 <div class="ask"><p lang="en">Explain the physical concept of the wave model of Raman and Rayleigh scattering, and state the selection rule for Raman activity.</p><p>說明 Raman 與 Rayleigh 散射波動模型的物理概念，並寫出 Raman 的選擇律。</p></div>
+<button type="button" class="vid" data-v="videos/g05.mp4?e36af4" aria-label="播放影片：波動模型：一個光怎麼變三個頻率"><img src="videos/g05.jpg?e36af4" loading="lazy" alt="" width="960" height="540"><span>播放影片　5:52</span></button>
 <div class="teach"><p>老師在這頁寫「不導，考概念」。不用背三角函數，看懂這個動畫就能寫。</p>
 <div class="ga" data-anim="wavemod"></div>
 <h4>① 光拉電子雲，產生誘導偶極</h4>
@@ -164,6 +177,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g06">
 <header><p class="meta"><b>第 6 課</b><span class="chip star">★ 老師標記</span><span>課堂筆記打星號（*Different）</span></p><h2>振動的彈簧模型：理想和真實</h2></header>
 <div class="ask"><p lang="en">Give the vibrational frequency of a harmonic oscillator, and compare harmonic and anharmonic oscillators. State the vibrational degrees of freedom.</p><p>寫出簡諧振子的振動頻率，比較簡諧與非簡諧振子，並寫出振動自由度。</p></div>
+<button type="button" class="vid" data-v="videos/g06.mp4?cfefc1" aria-label="播放影片：振動的彈簧模型：理想和真實"><img src="videos/g06.jpg?cfefc1" loading="lazy" alt="" width="960" height="540"><span>播放影片　5:38</span></button>
 <div class="teach"><p>兩個原子中間當成一根彈簧。k 是彈簧多硬（鍵多強），m 是質量。</p>
 <div class="ga" data-anim="osc"></div>
 <h4>① 頻率</h4>
@@ -182,6 +196,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><h1 class="cht" id="ch6">CH6 熱分析</h1><article class="q" id="g07">
 <header><p class="meta"><b>第 7 課</b><span class="chip star">★ 老師標記</span><span>CH6 星號 p.5–7</span></p><h2>熱天平回到水平，怎麼知道少了多少質量</h2></header>
 <div class="ask"><p lang="en">Explain the mechanism and function of a thermobalance in thermogravimetric analysis (TGA), including its null-balance feedback system and design requirements.</p><p>說明熱重分析中熱天平的功能、歸零回授機制與設計要求。</p></div>
+<button type="button" class="vid" data-v="videos/g07.mp4?c2bb15" aria-label="播放影片：熱天平回到水平，怎麼知道少了多少質量"><img src="videos/g07.jpg?c2bb15" loading="lazy" alt="" width="960" height="540"><span>播放影片　5:25</span></button>
 <div class="teach"><p>熱重分析（TGA）用熱天平（thermobalance）在控制氣氛下邊加熱邊秤重，看樣品在哪個溫度開始變輕。</p>
 <div class="ga" data-anim="tga"></div>
 <h4>① 哪裡要隔熱</h4>
@@ -201,6 +216,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g08">
 <header><p class="meta"><b>第 8 課</b><span class="chip star">★ 老師標記</span><span>CH6 星號 p.18–20</span></p><h2>DTA 怎麼看樣品比參考物熱還是冷</h2></header>
 <div class="ask"><p lang="en">Describe the principle and apparatus of differential thermal analysis (DTA), including ΔT = Ts − Tr and the roles of the sample and reference thermocouples (Es and ΔE).</p><p>說明示差熱分析的原理與裝置，並解釋溫差的定義和兩側熱電偶訊號的用途。</p></div>
+<button type="button" class="vid" data-v="videos/g08.mp4?e6a152" aria-label="播放影片：DTA 怎麼看樣品比參考物熱還是冷"><img src="videos/g08.jpg?e6a152" loading="lazy" alt="" width="960" height="540"><span>播放影片　6:32</span></button>
 <div class="teach"><p>示差熱分析（DTA）把樣品和惰性參考物（inert reference）放在同一座爐裡升溫，比較兩邊的溫度。</p>
 <div class="ga" data-anim="dta"></div>
 <h4>① 誰減誰</h4>
@@ -219,6 +235,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g09">
 <header><p class="meta"><b>第 9 課</b><span class="chip past">考古題</span><span class="chip star">★★★ 老師標記</span><span>考古題 (6) 10%・CH6 三顆星 p.21、原理 p.22</span></p><h2>三顆星必畫的高分子熱分析圖</h2></header>
 <div class="ask"><p lang="en">Sketch a typical differential thermogram (DTA curve) of a polymer heated from room temperature to decomposition. Label Tg, Tc, Tm, oxidation, and decomposition, and explain each feature.</p><p>畫出高分子從室溫加熱到分解的典型 DTA 曲線，標出並解釋五個特徵。</p></div>
+<button type="button" class="vid" data-v="videos/g09.mp4?10812f1" aria-label="播放影片：三顆星必畫的高分子熱分析圖"><img src="videos/g09.jpg?10812f1" loading="lazy" alt="" width="960" height="540"><span>播放影片　6:49</span></button>
 <div class="teach"><p>畫 p.21 時，橫軸往右升溫，縱軸是樣品減參考物的溫差 ΔT。先標好<b>放熱（exothermic）向上，吸熱（endothermic）向下</b>。</p>
 <div class="ga" data-anim="thermogram"></div>
 <h4>① 玻璃轉移溫度 T<sub>g</sub> 為什麼只有階梯</h4>
@@ -239,6 +256,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g10">
 <header><p class="meta"><b>第 10 課</b><span class="chip star">★ 老師標記</span><span>CH6 星號 p.26–27</span></p><h2>DSC 怎麼用兩種方法量熱流</h2></header>
 <div class="ask"><p lang="en">Explain the principle and instrumentation of power-compensated DSC, and compare it with DTA and heat-flux DSC.</p><p>說明功率補償式 DSC 的原理與構造，並和 DTA、熱通量式 DSC 比較。</p></div>
+<button type="button" class="vid" data-v="videos/g10.mp4?ef4f4b" aria-label="播放影片：DSC 怎麼用兩種方法量熱流"><img src="videos/g10.jpg?ef4f4b" loading="lazy" alt="" width="960" height="540"><span>播放影片　6:24</span></button>
 <div class="teach"><p>示差掃描熱量法（DSC）量樣品和參考物的熱流（heat flow）差。切換兩種儀器，看樣品熔化時，哪一種能讓兩邊維持同溫。</p>
 <div class="ga" data-anim="dsc"></div>
 <h4>① 功率補償式怎麼維持同溫</h4>
@@ -258,6 +276,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g11">
 <header><p class="meta"><b>第 11 課</b><span class="chip star">★ 老師標記</span><span>CH6 星號 p.37、結晶度 p.39</span></p><h2>用銦校正 DSC，怎麼算出 PET 的結晶度</h2></header>
 <div class="ask"><p lang="en">How is a DSC instrument calibrated for baseline, heat flow, and temperature? How is the cell constant used to calculate enthalpy of fusion (ΔHf) and polymer crystallinity?</p><p>DSC 如何校正基線、熱流和溫度？如何用儀器常數計算熔化焓和高分子結晶度？</p></div>
+<button type="button" class="vid" data-v="videos/g11.mp4?ecc42c" aria-label="播放影片：用銦校正 DSC，怎麼算出 PET 的結晶度"><img src="videos/g11.jpg?ecc42c" loading="lazy" alt="" width="960" height="540"><span>播放影片　6:39</span></button>
 <div class="teach"><p>DSC 用熔化峰的<b>面積</b>算吸了多少熱，再和完全結晶的同種材料比較，就能算出樣品有幾成是晶體。</p>
 <div class="ga" data-anim="calib"></div>
 <h4>① 校正基線，兩邊都不放盤</h4>
@@ -279,6 +298,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g12">
 <header><p class="meta"><b>第 12 課</b><span class="chip past">考古題</span><span>考古卷一（六）、另一份 (5) 各 10%</span></p><h2>MDSC 比 DSC 多了什麼</h2></header>
 <div class="ask"><p lang="en">Please write the mechanism of modulated DSC (MDSC) and explain the difference in MDSC signal compared to that of traditional DSC.</p><p>請寫出調變式 DSC（MDSC）的機制，並說明它的訊號和傳統 DSC 有什麼不同。</p></div>
+<button type="button" class="vid" data-v="videos/g12.mp4?f74271" aria-label="播放影片：MDSC 比 DSC 多了什麼"><img src="videos/g12.jpg?f74271" loading="lazy" alt="" width="960" height="540"><span>播放影片　6:48</span></button>
 <div class="teach"><p>DSC 量到的<b>熱流</b>（heat flow）其實是兩件事加在一起：</p>
 <p class="eq">dH/dt = C<sub>p</sub> (dT/dt) + f(T, t)</p>
 <p>前項是<b>熱容</b> C<sub>p</sub> 乘上升溫速率，讓樣品升溫本來就要給的熱。後項是<b>動力學</b>（kinetic），樣品自己在變化，例如結晶、硬化。</p>
@@ -302,6 +322,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><h1 class="cht" id="ch7">CH7 質譜</h1><article class="q" id="g13">
 <header><p class="meta"><b>第 13 課</b><span class="chip star">★ 老師標記</span><span>CH7-1 星號 p.11、12、15、20 ＋ 筆記 p.7</span></p><h2>EI 怎麼把分子打成離子</h2></header>
 <div class="ask"><p lang="en">Explain the mechanism, typical reactions, advantages, and disadvantages of electron ionization (EI), and distinguish between a collision product peak and an isotope peak.</p><p>說明電子游離的機制、典型反應與優缺點，並區分碰撞產物峰和同位素峰。</p></div>
+<button type="button" class="vid" data-v="videos/g13.mp4?ef6a94" aria-label="播放影片：EI 怎麼把分子打成離子"><img src="videos/g13.jpg?ef6a94" loading="lazy" alt="" width="960" height="540"><span>播放影片　6:59</span></button>
 <div class="teach"><p>質譜法（mass spectrometry）先讓分子帶電，這一步叫游離（ionization）。分析器依<b>質荷比（mass-to-charge ratio）</b>把離子分開，再由偵測器量出各組的訊號強度。質荷比寫成 m/z，就是離子的質量 m 除以電荷數 z，帶兩個正電就除以 2。</p>
 <div class="ga" data-anim="ei"></div>
 <h4>① 電子從哪裡來</h4>
@@ -323,6 +344,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g14">
 <header><p class="meta"><b>第 14 課</b><span class="chip star">★ 老師標記</span><span>CH7-1 星號 p.21–26（p.22 手寫「尖端放電」）</span></p><h2>CI、FI、FD 怎麼讓分子少碎一點</h2></header>
 <div class="ask"><p lang="en">Compare chemical ionization (CI), field ionization (FI), and field desorption (FD), and explain the differences among the EI, FI, and FD mass spectra of glutamic acid (M = 147).</p><p>比較化學游離、場游離和場脫附，並解釋麩胺酸（M = 147）的 EI、FI、FD 質譜有何差異。</p></div>
+<button type="button" class="vid" data-v="videos/g14.mp4?f9d4cb" aria-label="播放影片：CI、FI、FD 怎麼讓分子少碎一點"><img src="videos/g14.jpg?f9d4cb" loading="lazy" alt="" width="960" height="540"><span>播放影片　7:28</span></button>
 <div class="teach"><p>軟游離（soft ionization）讓分子帶電時少斷幾個鍵，方便找出分子量。切換麩胺酸（glutamic acid）的三張譜，看看最高的峰，也就是基峰（base peak），落在哪裡。</p>
 <div class="ga" data-anim="soft"></div>
 <h4>① CI 先讓試劑氣體帶電</h4>
@@ -343,6 +365,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g15">
 <header><p class="meta"><b>第 15 課</b><span class="chip star">★ 老師標記</span><span>CH7-1 星號 p.27–31、33 ＋ 筆記 p.8</span></p><h2>MALDI 和 FAB 怎麼保住大分子</h2></header>
 <div class="ask"><p lang="en">Describe the mechanisms, matrices, and applications of MALDI and fast atom bombardment (FAB), and explain why both are soft ionization methods suitable for large polar biomolecules.</p><p>說明 MALDI 和快速原子撞擊的機制、基質與應用。為什麼這兩種軟游離法適合大型極性生物分子？</p></div>
+<button type="button" class="vid" data-v="videos/g15.mp4?dd49d3" aria-label="播放影片：MALDI 和 FAB 怎麼保住大分子"><img src="videos/g15.jpg?dd49d3" loading="lazy" alt="" width="960" height="540"><span>播放影片　5:56</span></button>
 <div class="teach"><p>這兩種方法都把少量分析物（analyte）分散在大量基質（matrix）裡，讓分子從表面離開並帶電。看圖時先找 M，再看打到基質的是光還是原子。</p>
 <div class="ga" data-anim="maldi"></div>
 <h4>① MALDI 用光打基質</h4>
@@ -362,6 +385,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g16">
 <header><p class="meta"><b>第 16 課</b><span class="chip star">★ 老師標記</span><span>CH7-1 紅框 p.3、33 ＋ p.34–40、筆記星號 p.6</span></p><h2>四極柱為什麼只放中間的離子過去</h2></header>
 <div class="ask"><p lang="en">Explain how a quadrupole mass analyzer separates ions by m/z using high-pass, low-pass, and band-pass mass filters, and list its advantages.</p><p>說明四極柱如何用高通、低通和帶通濾波依 m/z 分離離子，並列出優點。</p></div>
+<button type="button" class="vid" data-v="videos/g16.mp4?ced928" aria-label="播放影片：四極柱為什麼只放中間的離子過去"><img src="videos/g16.jpg?ced928" loading="lazy" alt="" width="960" height="540"><span>播放影片　5:45</span></button>
 <div class="teach"><p>四極柱（quadrupole）讓離子沿四根平行圓柱之間的空隙前進，偏得太遠就會撞柱。圖中三種正離子的電荷數相同，所以越重，m/z 越大。</p>
 <div class="ga" data-anim="quad"></div>
 <h4>① 四根柱，兩組電壓</h4>
@@ -381,6 +405,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g17">
 <header><p class="meta"><b>第 17 課</b><span class="chip star">★ 老師標記</span><span>CH7-1 紅框 p.3、33 ＋ p.41–45</span></p><h2>TOF 怎麼用抵達時間算出質荷比</h2></header>
 <div class="ask"><p lang="en">Explain the principle of a time-of-flight (TOF) mass analyzer, derive the flight-time equation, and explain why a reflectron improves resolution.</p><p>說明飛行時間分析器的原理，推導飛行時間公式，並解釋離子反射鏡如何提高解析度。</p></div>
+<button type="button" class="vid" data-v="videos/g17.mp4?d44b26" aria-label="播放影片：TOF 怎麼用抵達時間算出質荷比"><img src="videos/g17.jpg?d44b26" loading="lazy" alt="" width="960" height="540"><span>播放影片　6:18</span></button>
 <div class="teach"><p>飛行時間（time-of-flight，TOF）分析器讓一批離子一起出發，量它們多久到達偵測器。直線式比較<b>不同 m/z</b>，切到反射式，改看<b>同一 m/z</b> 卻快慢不同的兩顆離子。</p>
 <div class="ga" data-anim="tof"></div>
 <h4>① 用電壓算出速率</h4>
@@ -402,6 +427,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g18">
 <header><p class="meta"><b>第 18 課</b><span class="chip past">考古題</span><span class="chip star">★ 老師標記</span><span>考古題 (3) 10%（畫圖見第 20 課）・CH7-1 紅框 p.3、33 ＋ CH7-2 p.62–68</span></p><h2>磁場怎麼選質量，雙聚焦又多做了什麼</h2></header>
 <div class="ask"><p lang="en">Derive m/z = B²r²e/(2V) for a magnetic sector analyzer. Explain how an electrostatic analyzer (ESA) enables double focusing and compare the four mass analyzers.</p><p>推導磁扇形分析器的質荷比公式，說明靜電分析器如何達成雙聚焦，並比較四種分析器。</p></div>
+<button type="button" class="vid" data-v="videos/g18.mp4?1046efd" aria-label="播放影片：磁場怎麼選質量，雙聚焦又多做了什麼"><img src="videos/g18.jpg?1046efd" loading="lazy" alt="" width="960" height="540"><span>播放影片　7:15</span></button>
 <div class="teach"><p>磁扇形分析器（magnetic sector analyzer）讓離子在磁場裡轉彎，只有半徑 r 剛好的離子能穿過出口。試著改變磁場強度 B 或加速電壓 V，看看哪種離子會通過。</p>
 <div class="ga" data-anim="sector"></div>
 <h4>① 用兩個式子消去速率</h4>
@@ -429,6 +455,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g19">
 <header><p class="meta"><b>第 19 課</b><span class="chip past">考古題</span><span>考古題 (9) 10%・CH7-1 p.43、CH7-2 p.48–53</span></p><h2>質譜選擇題：六個選項一次判斷</h2></header>
 <div class="ask"><p lang="en">[Multiple choice] Please select the correct item: (a) Electrospray ionization is easy to induce serious sample degradations. (b) Field ionization belongs to hard source. (c) The resolution of quadrupole mass analyzer is higher than that of time-of-flight mass analyzer. (d) Atmospheric pressure photoionization (APPI) uses low energy electrons to ionize samples. (e) MALDI is easy to obtain multiple-charged ions. (f) Field desorption method is easy to obtain multiple-charged ions.</p><p>選出正確的項目：(a) 電灑游離容易造成樣品嚴重降解 (b) 場游離屬於硬游離 (c) 四極柱的解析度比飛行時間高 (d) APPI 用低能電子游離樣品 (e) MALDI 容易得到多價離子 (f) 場脫附容易得到多價離子</p></div>
+<button type="button" class="vid" data-v="videos/g19.mp4?b8710b" aria-label="播放影片：質譜選擇題：六個選項一次判斷"><img src="videos/g19.jpg?b8710b" loading="lazy" alt="" width="960" height="540"><span>播放影片　4:12</span></button>
 <div class="teach"><p>裡面有兩個前面沒教過的方法：ESI 和 APPI。先認識它們，再判斷六個選項。</p>
 <p class="nt">講義 CH7 第一頁手寫「只考紅框」，紅框是六種低壓離子源和四種分析器，ESI、APPI 不在裡面。時間不夠先看 (b)(c)(e)(f)。</p>
 <h4>① ESI：很溫和，帶很多電荷</h4>
@@ -452,6 +479,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 </article><article class="q" id="g20">
 <header><p class="meta"><b>第 20 課</b><span class="chip past">考古題</span><span>考古題 (3) 10%・CH7-2 p.66–68</span></p><h2>畫出雙聚焦質量分析器</h2></header>
 <div class="ask"><p lang="en">Please draw and carefully describe the mechanism for double focusing mass analyzer.</p><p>請畫出雙聚焦質量分析器，並仔細說明它的機制。</p></div>
+<button type="button" class="vid" data-v="videos/g20.mp4?f4aef1" aria-label="播放影片：畫出雙聚焦質量分析器"><img src="videos/g20.jpg?f4aef1" loading="lazy" alt="" width="960" height="540"><span>播放影片　7:54</span></button>
 <div class="teach"><p>同一種離子離開離子源時，方向有點不同，動能也有點不同，峰就會變寬。雙聚焦把這兩個問題一次解決。</p>
 <div class="ga" data-anim="dfm"></div>
 <p>拖動拉桿，一筆一筆跟著畫。圖上有兩次轉彎、兩次交叉，下面一個一個講。</p>
@@ -1603,13 +1631,19 @@ document.querySelectorAll('.ga').forEach(GA.mount);
   document.querySelectorAll('article.q').forEach(c=>{
     c.querySelector('.slot').append(c.querySelector('.pad'));
     const w=c.querySelector('.wbtn'),ok=c.querySelector('.ok');
-    w.onclick=()=>{const on=c.classList.toggle('wr');c.classList.add('wrote');w.textContent=on?'寫完了，對答案':'不看答案，寫一次';(on?c:c.querySelector('.ans')).scrollIntoView({block:'start'})};
+    w.onclick=()=>{const on=c.classList.toggle('wr');if(on)c.querySelector('video.vid')?.pause();c.classList.add('wrote');w.textContent=on?'寫完了，對答案':'不看答案，寫一次';(on?c:c.querySelector('.ans')).scrollIntoView({block:'start'})};
     ok.checked=done.includes(c.id);
     ok.onchange=()=>{done=done.filter(x=>x!==c.id);if(ok.checked)done.push(c.id);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}mark()};
     c.querySelectorAll('.bl').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.setAttribute('aria-label',b.classList.contains('on')?b.textContent:'顯示答案')});
     c.querySelectorAll('.mc button').forEach(b=>b.onclick=()=>{b.classList.add(b.dataset.ok==='1'?'y':'n');b.querySelector('i').hidden=false});
   });
   mark();
+  // 影片：點了才下載；一次只播一支
+  document.querySelectorAll('button.vid').forEach(b=>b.onclick=()=>{
+    const v=document.createElement('video');v.className='vid';v.controls=true;v.playsInline=true;v.preload='metadata';v.poster=b.querySelector('img').src;v.src=b.dataset.v;v.setAttribute('aria-label',b.getAttribute('aria-label'));
+    v.onplay=()=>document.querySelectorAll('video.vid').forEach(o=>{if(o!==v)o.pause()});
+    b.replaceWith(v);v.play().catch(()=>{});v.focus();
+  });
 })();
 
 </script>

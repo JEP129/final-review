@@ -12,3 +12,4 @@
 - 板書補充題（14 題）：`build/board.py` 與 `s14.py` 的 `STAR`；題幹照板書擬，圖從同一節筆記複製。
 - 練習區手寫：`build/pad.js`，筆跡以「科目:題號」為鍵存在瀏覽器 IndexedDB（`final-review-practice`），和筆記頁的筆跡分開。
 - 有機教學：`build/course.py` 組頁；內容在 `build/guide/raman.py`、`thermal.py`、`mass.py`，動畫在同名 `.js`，引擎是 `engine.js`（draw 只由進度 p 和選項決定畫面）。組建時會檢查動畫名稱、講義圖和填空答案。手寫筆跡鍵是 `guide:gNN`。
+- 教學影片：`videos/`（21 支，g00 是總覽，其餘對應同編號的課）。影片有更新時先跑 `python build/videos.py`（從 `../有機教學影片` 複製、做封面和長度表），再跑 `build.py`。

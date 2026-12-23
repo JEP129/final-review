@@ -1,7 +1,7 @@
 :root{--paper:#fff;--sheet:#fff;--ink:#17222b;--muted:#56656f;--rule:#d5dde1;--teal:#0d6b6b;--red:#b4232c;--amber:#a86a00;--blue:#2346a8;--soft:#eef3fb;--warm:#fff3d6;--fig:#f7f9fa;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--paper:#0f1518;--sheet:#172024;--ink:#e3eaee;--muted:#a3b1ba;--rule:#334249;--teal:#5cc8c2;--red:#ff8a8d;--amber:#f5b942;--blue:#9db3ff;--soft:#1a2436;--warm:#3a2c0e;--fig:#141c20;color-scheme:dark}}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:14px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:14px}
+
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
 main{max-width:760px;margin:auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 90px}
 h1,h2{font-family:"Noto Serif TC",serif;line-height:1.35;text-wrap:balance}.top{font-size:clamp(29px,6vw,40px);margin:0 0 8px}.lead{margin:0 0 22px}
@@ -38,3 +38,10 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 .wr>:not(header,.ask,.act,.slot),.wr .act label{display:none}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media print{.gctl,.gopt,.act,.pad,.src,.more,.sitebar{display:none!important}.bl{color:inherit}article.q{break-inside:auto}}
+.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;margin:0 0 20px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#14233f;cursor:pointer}
+.vid img{display:block;width:100%;height:100%;object-fit:cover}
+.vid span{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;background:#14233f;color:#fff;font:600 17px/1 "Noto Sans TC",system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:14px 18px;border-radius:8px}
+.vid span::before{content:"";border:8px solid transparent;border-left:13px solid #fff;border-right:0}
+video.vid{cursor:default;object-fit:contain}
+.ov{margin:30px 0 0}.ov h2{font-size:clamp(21px,5vw,26px);margin:0 0 12px}
+@media print{.vid{display:none}}

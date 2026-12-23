@@ -1,5 +1,5 @@
 # 有機教學頁：build.py 呼叫 page(bar)。內容在 guide/raman.py、thermal.py、mass.py，動畫在同名 .js
-import re, pathlib, runpy
+import re, pathlib, runpy, json
 G=pathlib.Path(__file__).parent/'guide'
 _r,_t,_m=(runpy.run_path(str(G/f'{n}.py')) for n in ('raman','thermal','mass'))
 L=_r['L']+_t['L']+[_r['MDSC']]+_m['L']
@@ -14,6 +14,10 @@ def check(site):
         plain=re.sub(r'<[^>]+>','',' '.join(l['ans'])).lower().replace('&gt;','>')
         for f in l['fill']:
             for w in re.findall(r'\{\{(.+?)\}\}',f): assert w.lower() in plain,(l['id'],w)
+VDIR=pathlib.Path(__file__).parent.parent/'videos'; VID=json.loads((VDIR/'list.json').read_text(encoding='utf-8'))
+def video(k,t):
+    s=VID[k][1]; f=VDIR/f'{k}.mp4'; v=f'{f.stat().st_size:x}'  # 換新片時網址跟著變，不會看到舊的暫存
+    return f'<button type="button" class="vid" data-v="videos/{k}.mp4?{v}" aria-label="播放影片：{t}"><img src="videos/{k}.jpg?{v}" loading="lazy" alt="" width="960" height="540"><span>播放影片　{s//60}:{s%60:02d}</span></button>'
 def PRACTICE(l):
     import exam
     q=exam.CARD.get(l['id']); return f'　<a href="exam.html#{q}">去練習這一題</a>' if q else ''
@@ -29,6 +33,7 @@ def lesson(l,n):
     return f'''<article class="q" id="{l['id']}">
 <header><p class="meta"><b>第 {n} 課</b>{chip}<span>{l['src']}</span></p><h2>{l['t']}</h2></header>
 <div class="ask"><p lang="en">{l['en']}</p><p>{l['zh']}</p></div>
+{video(l['id'],l['t'])}
 <div class="teach">{body}</div>
 <div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3>{''.join(f'<p>{x}</p>' for x in l['ans'])}</div>
 <p class="mem"><b>記法</b>{l['mem']}</p>
@@ -56,8 +61,9 @@ def page(bar,barcss,padcss,padjs,site):
 {bar}
 <main>
 <h1 class="top">有機分析教學</h1>
-<p class="lead">每課從題目開始，看動畫、讀解說，最後用英文寫一次。時間不夠就先讀標「考古」的九課，再讀打星號的。</p>
+<p class="lead">每課從題目開始，看影片或讀解說，最後用英文寫一次。時間不夠就先讀標「考古」的九課，再讀打星號的。</p>
 <nav class="toc" aria-label="課程目錄">{toc}</nav>
+<section class="ov"><h2>先看總覽：六台儀器一次看懂</h2>{video('g00','六台儀器一次看懂')}</section>
 {main}
 </main>
 <script>
