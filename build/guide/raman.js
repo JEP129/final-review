@@ -2,13 +2,13 @@
 (function(){const S=Math.sin,PI=Math.PI;
 GA.add('irraman',{label:'左邊紅外光被分子吸收，右邊雷射拉歪電子雲後散射',vb:[480,330],dur:7,still:.8,
   steps:[[0,'兩道光射向正在振動的分子。'],[.32,'<b>IR</b>：光子被吸收。<b>Raman</b>：電子雲被拉歪，分子到了虛態。'],[.58,'<b>IR</b>：分子留在 v = 1，振動變大。<b>Raman</b>：光又放出來，少了一階能量。']],
-  draw(p,s,h){let o='';const inn=h.clamp(p/.32),mid=h.seg(p,.32,.45),out=h.seg(p,.58,.9),ph=p*18;
+  draw(p,s,h){let o='';const inn=h.clamp(p/.32),mid=h.seg(p,.32,.45),out=h.seg(p,.58,.9),vt=s.vt??p*9,ph=vt*2;
     o+=h.text(115,22,'IR：吸收','r',18)+h.text(360,22,'Raman：散射','g',18)+h.line(238,8,238,322,'l',1.5);
     // IR
-    const a1=3+8*mid,d1=34+a1*S(p*2*PI*9);if(p<.42)o+=h.wave(10+96*h.seg(p,.2,.42)*.9,95,Math.max(12,Math.min(108,12+96*inn)),95,9,34,ph*.6,'r');
+    const a1=3+8*mid,d1=34+a1*S(vt*2*PI);if(p<.42)o+=h.wave(10+96*h.seg(p,.2,.42)*.9,95,Math.max(12,Math.min(108,12+96*inn)),95,9,34,ph*.6,'r');
     o+=h.spring(140-d1*.7+10,95,140+d1*.7,95,5,7)+h.ball(140-d1*.7,95,'O','b',15)+h.ball(150+d1*.7,95,'C','a',13);
     // Raman
-    const pull=mid*(1-out),d2=22+(3+5*out)*S(p*2*PI*9);o+=h.ell(365-20*pull,95,56+6*pull,34,'g');
+    const pull=mid*(1-out),d2=22+(3+5*out)*S(vt*2*PI);o+=h.ell(365-20*pull,95,56+6*pull,34,'g');
     if(p<.5)o+=h.wave(248,95,248+58*inn,95,8,13,ph,'g');
     if(out>0)o+=h.wave(392,72,392+76*out,72-34*out,8,17,ph*.8,'r');
     o+=h.spring(365-d2+10,95,365+d2-10,95,5,6)+h.ball(365-d2,95,'N','b')+h.ball(365+d2,95,'N','b');

@@ -494,13 +494,13 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 (function(){const S=Math.sin,PI=Math.PI;
 GA.add('irraman',{label:'左邊紅外光被分子吸收，右邊雷射拉歪電子雲後散射',vb:[480,330],dur:7,still:.8,
   steps:[[0,'兩道光射向正在振動的分子。'],[.32,'<b>IR</b>：光子被吸收。<b>Raman</b>：電子雲被拉歪，分子到了虛態。'],[.58,'<b>IR</b>：分子留在 v = 1，振動變大。<b>Raman</b>：光又放出來，少了一階能量。']],
-  draw(p,s,h){let o='';const inn=h.clamp(p/.32),mid=h.seg(p,.32,.45),out=h.seg(p,.58,.9),ph=p*18;
+  draw(p,s,h){let o='';const inn=h.clamp(p/.32),mid=h.seg(p,.32,.45),out=h.seg(p,.58,.9),vt=s.vt??p*9,ph=vt*2;
     o+=h.text(115,22,'IR：吸收','r',18)+h.text(360,22,'Raman：散射','g',18)+h.line(238,8,238,322,'l',1.5);
     // IR
-    const a1=3+8*mid,d1=34+a1*S(p*2*PI*9);if(p<.42)o+=h.wave(10+96*h.seg(p,.2,.42)*.9,95,Math.max(12,Math.min(108,12+96*inn)),95,9,34,ph*.6,'r');
+    const a1=3+8*mid,d1=34+a1*S(vt*2*PI);if(p<.42)o+=h.wave(10+96*h.seg(p,.2,.42)*.9,95,Math.max(12,Math.min(108,12+96*inn)),95,9,34,ph*.6,'r');
     o+=h.spring(140-d1*.7+10,95,140+d1*.7,95,5,7)+h.ball(140-d1*.7,95,'O','b',15)+h.ball(150+d1*.7,95,'C','a',13);
     // Raman
-    const pull=mid*(1-out),d2=22+(3+5*out)*S(p*2*PI*9);o+=h.ell(365-20*pull,95,56+6*pull,34,'g');
+    const pull=mid*(1-out),d2=22+(3+5*out)*S(vt*2*PI);o+=h.ell(365-20*pull,95,56+6*pull,34,'g');
     if(p<.5)o+=h.wave(248,95,248+58*inn,95,8,13,ph,'g');
     if(out>0)o+=h.wave(392,72,392+76*out,72-34*out,8,17,ph*.8,'r');
     o+=h.spring(365-d2+10,95,365+d2-10,95,5,6)+h.ball(365-d2,95,'N','b')+h.ball(365+d2,95,'N','b');
@@ -715,7 +715,7 @@ GA.add('thermogram',{label:'高分子升溫時的 DTA 曲線與鏈段變化，�
       +h.text(25,33,'放熱','r',16)+h.text(25,121,'ΔT','k',18)+h.text(25,203,'吸熱','b',16)
       +h.text(461,238,'溫度','m',16,'end')+h.text(57,238,'室溫','m',15,'start');
     // 氮氣在氧化區只畫虛線，空氣則保留虛線作為對照。
-    if(p>.64)o+=h.line(X(.64),123,X(Math.min(p,.875)),123,'m',2,'6 5');
+    if(p>(air?.84:.64))o+=h.line(X(.64),123,X(Math.min(p,.875)),123,'m',2,'6 5');
     if(air||p<=.64)o+=trace(h,p,X,Y,'k',3);
     else{
       o+=h.curve(x=>Y((x-64)/382),64,X(.64),1,'k',3,156);
@@ -727,7 +727,7 @@ GA.add('thermogram',{label:'高分子升溫時的 DTA 曲線與鏈段變化，�
     if(p>=.39)o+=h.text(238,208,'Tm 熔化','b',16);
     if(p>=.64){
       if(air)o+=h.text(349,20,'氧化','r',17);
-      o+=h.text(349,148,'No oxidation','m',15);
+      if(!air||p>.84)o+=h.text(349,148,'No oxidation','m',15);
     }
     if(p>=.875)o+=h.text(435,110,'分解','b',16);
     const [title,detail,k]=p<.065?['玻璃態','鏈段不易移動','m']:
@@ -897,14 +897,14 @@ GA.add('ei',{label:'電子垂直撞擊氣態分子，正離子穿過加速板。
     }
   }
   // 分開畫兩個來源，兩圖的分母都固定為分子離子峰。
-  o+=h.line(12,228,468,228,'l')+h.text(240,251,'M+1 的兩種來源｜以 M·⁺ 峰高為準','k',17)
+  o+=`<g opacity="${s.dim2?.12:1}">`+h.line(12,228,468,228,'l')+h.text(240,251,'M+1 的兩種來源｜以 M·⁺ 峰高為準','k',17)
     +h.line(240,265,240,360,'l',1.5);
   for(const [a,k,title,H,desc] of [[20,'r','碰撞產物',hi?56:12,hi?'比例升高':'比例低'],[256,'b','同位素',21,'比例固定']]){
     o+=h.text(a,294,title,k,16,'start')+h.text(a,322,desc,'m',15,'start')
       +h.line(a+90,337,a+208,337,'k',1.6)+h.bar(a+109,265,6,72,'m')+h.bar(a+172,337-H,6,H,k)
       +h.text(a+112,359,'M·⁺','m')+h.text(a+175,359,'M+1',k);
   }
-  return o;
+  return o+'</g>';
  }});
 
 // p.24 的代表峰，峰高取圖中概略比例。p.26 另標明 FD 的同位素峰。
@@ -994,8 +994,8 @@ GA.add('maldi',{label:'比較脈衝雷射激發共結晶與高速中性原子撞
   o+=h.text(240,27,'TOF','k',19)+h.path('M179 10 V72 H214 M301 10 V72 H266','k',3)
     +h.line(135,90,214,90,'m',3,'5 5')+h.line(266,90,345,90,'m',3,'5 5')+h.text(359,96,'引出電極','m',16,'start')
     +h.text(70,33,'脈衝雷射','r',17)
-    +h.dot(345,160,7,'g')+h.text(365,166,'基質','g',16,'start')
-    +h.ball(345,200,'M','b',14)+h.text(365,206,'分析物','b',16,'start');
+    +h.dot(345,122,7,'g')+h.text(365,128,'基質','g',16,'start')
+    +h.ball(345,158,'M','b',14)+h.text(365,164,'分析物','b',16,'start');
   const set=h.seg(p,0,.2),up=h.seg(p,.36,.6),out=h.seg(p,.75,.96);
   for(let i=0;i<15;i++)for(let j=0;j<3;j++){
     const x=72+24*i,y=276-21*j;
@@ -1182,6 +1182,7 @@ GA.add('sector',{label:'固定出口，改變磁場或加速電壓選質量，�
   };
   const u=h.clamp((p-.42)/.4),exit=h.clamp((p-.82)/.12);
   for(const [name,k,root] of ions){
+    if(p<.42)continue;
     const r=100*root*Math.sqrt(V)/B,pass=name===chosen;
     const path=R=>Array.from({length:81},(_,i)=>track(R,u*i/80));
     if(pass){

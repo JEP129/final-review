@@ -126,7 +126,7 @@ GA.add('thermogram',{label:'高分子升溫時的 DTA 曲線與鏈段變化，�
       +h.text(25,33,'放熱','r',16)+h.text(25,121,'ΔT','k',18)+h.text(25,203,'吸熱','b',16)
       +h.text(461,238,'溫度','m',16,'end')+h.text(57,238,'室溫','m',15,'start');
     // 氮氣在氧化區只畫虛線，空氣則保留虛線作為對照。
-    if(p>.64)o+=h.line(X(.64),123,X(Math.min(p,.875)),123,'m',2,'6 5');
+    if(p>(air?.84:.64))o+=h.line(X(.64),123,X(Math.min(p,.875)),123,'m',2,'6 5');
     if(air||p<=.64)o+=trace(h,p,X,Y,'k',3);
     else{
       o+=h.curve(x=>Y((x-64)/382),64,X(.64),1,'k',3,156);
@@ -138,7 +138,7 @@ GA.add('thermogram',{label:'高分子升溫時的 DTA 曲線與鏈段變化，�
     if(p>=.39)o+=h.text(238,208,'Tm 熔化','b',16);
     if(p>=.64){
       if(air)o+=h.text(349,20,'氧化','r',17);
-      o+=h.text(349,148,'No oxidation','m',15);
+      if(!air||p>.84)o+=h.text(349,148,'No oxidation','m',15);
     }
     if(p>=.875)o+=h.text(435,110,'分解','b',16);
     const [title,detail,k]=p<.065?['玻璃態','鏈段不易移動','m']:

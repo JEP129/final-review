@@ -41,14 +41,14 @@ GA.add('ei',{label:'電子垂直撞擊氣態分子，正離子穿過加速板。
     }
   }
   // 分開畫兩個來源，兩圖的分母都固定為分子離子峰。
-  o+=h.line(12,228,468,228,'l')+h.text(240,251,'M+1 的兩種來源｜以 M·⁺ 峰高為準','k',17)
+  o+=`<g opacity="${s.dim2?.12:1}">`+h.line(12,228,468,228,'l')+h.text(240,251,'M+1 的兩種來源｜以 M·⁺ 峰高為準','k',17)
     +h.line(240,265,240,360,'l',1.5);
   for(const [a,k,title,H,desc] of [[20,'r','碰撞產物',hi?56:12,hi?'比例升高':'比例低'],[256,'b','同位素',21,'比例固定']]){
     o+=h.text(a,294,title,k,16,'start')+h.text(a,322,desc,'m',15,'start')
       +h.line(a+90,337,a+208,337,'k',1.6)+h.bar(a+109,265,6,72,'m')+h.bar(a+172,337-H,6,H,k)
       +h.text(a+112,359,'M·⁺','m')+h.text(a+175,359,'M+1',k);
   }
-  return o;
+  return o+'</g>';
  }});
 
 // p.24 的代表峰，峰高取圖中概略比例。p.26 另標明 FD 的同位素峰。
@@ -138,8 +138,8 @@ GA.add('maldi',{label:'比較脈衝雷射激發共結晶與高速中性原子撞
   o+=h.text(240,27,'TOF','k',19)+h.path('M179 10 V72 H214 M301 10 V72 H266','k',3)
     +h.line(135,90,214,90,'m',3,'5 5')+h.line(266,90,345,90,'m',3,'5 5')+h.text(359,96,'引出電極','m',16,'start')
     +h.text(70,33,'脈衝雷射','r',17)
-    +h.dot(345,160,7,'g')+h.text(365,166,'基質','g',16,'start')
-    +h.ball(345,200,'M','b',14)+h.text(365,206,'分析物','b',16,'start');
+    +h.dot(345,122,7,'g')+h.text(365,128,'基質','g',16,'start')
+    +h.ball(345,158,'M','b',14)+h.text(365,164,'分析物','b',16,'start');
   const set=h.seg(p,0,.2),up=h.seg(p,.36,.6),out=h.seg(p,.75,.96);
   for(let i=0;i<15;i++)for(let j=0;j<3;j++){
     const x=72+24*i,y=276-21*j;
@@ -326,6 +326,7 @@ GA.add('sector',{label:'固定出口，改變磁場或加速電壓選質量，�
   };
   const u=h.clamp((p-.42)/.4),exit=h.clamp((p-.82)/.12);
   for(const [name,k,root] of ions){
+    if(p<.42)continue;
     const r=100*root*Math.sqrt(V)/B,pass=name===chosen;
     const path=R=>Array.from({length:81},(_,i)=>track(R,u*i/80));
     if(pass){
