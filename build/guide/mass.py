@@ -155,6 +155,7 @@ dict(id='g19', ch='ch7', tag='past', src='考古題 (9) 10%・CH7-1 p.43、CH7-2
  en='[Multiple choice] Please select the correct item: (a) Electrospray ionization is easy to induce serious sample degradations. (b) Field ionization belongs to hard source. (c) The resolution of quadrupole mass analyzer is higher than that of time-of-flight mass analyzer. (d) Atmospheric pressure photoionization (APPI) uses low energy electrons to ionize samples. (e) MALDI is easy to obtain multiple-charged ions. (f) Field desorption method is easy to obtain multiple-charged ions.',
  zh='選出正確的項目：(a) 電灑游離容易造成樣品嚴重降解 (b) 場游離屬於硬游離 (c) 四極柱的解析度比飛行時間高 (d) APPI 用低能電子游離樣品 (e) MALDI 容易得到多價離子 (f) 場脫附容易得到多價離子',
  body='''<p>裡面有兩個前面沒教過的方法：ESI 和 APPI。先認識它們，再判斷六個選項。</p>
+<p class="nt">講義 CH7 第一頁手寫「只考紅框」，紅框是六種低壓離子源和四種分析器，ESI、APPI 不在裡面。時間不夠先看 (b)(c)(e)(f)。</p>
 <h4>① ESI：很溫和，帶很多電荷</h4>
 <p>電灑游離（electrospray ionization）把樣品溶液從帶高電壓的針尖噴出來，變成帶正電的液滴。溶劑蒸發，液滴變小，正電擠到撐不住就裂開。最後只剩分子，身上帶著好幾個正電，叫<b>多價離子</b>（multiply charged ion），而且幾乎不會碎。</p>
 [[anim:esi]]
