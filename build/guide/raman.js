@@ -94,3 +94,19 @@ GA.add('mdsc',{label:'MDSC 升溫疊加正弦波，把總熱流拆成 reversing 
     o+=h.line(X(40+250*u),146,X(40+250*u),398,'a',1.8)+`<text class="fm" font-size="14" text-anchor="middle" transform="rotate(-90 26 270)" x="26" y="270">放熱向上</text>`;
     return o}});
 })();
+
+// 考卷上要畫的能階圖：照講義 CH5 p.9（Fig. 18-3），標籤用英文
+GA.add('ramandraw',{label:'一步一步畫出 Rayleigh、Stokes、anti-Stokes 的能階圖，標籤用英文',vb:[480,326],dur:15,still:.999,
+  steps:[[0,'① 先畫四條橫線，標 0、1、2、3。這是分子平常的振動能階，0 和 1 的差是 ΔE。'],[.2,'② 上面畫兩條虛線，寫 virtual states。虛態不是真正的能階，所以畫虛線。'],
+    [.36,'③ Rayleigh：從 0 上去，回到 0。'],[.54,'④ Stokes：從 0 上去，只回到 1，放出的光少了 ΔE。'],[.72,'⑤ Anti-Stokes：從 1 上去，回到 0，放出的光多了 ΔE。'],[.92,'完成。蓋住圖，自己畫一次。']],
+  draw(p,s,h){
+    const Y=[272,242,216,192],on=(a,b)=>p>=a?(p<b?'r':'k'):'';let o='';
+    const g=h.seg(p,0,.12);Y.forEach((y,i)=>o+=h.line(112,y,112+328*g,y,'k',i?2:3.2)+h.text(104,y+5,i,'k',15,'end'));
+    o+=['Ground','electronic','state'].map((t,i)=>h.text(6,216+18*i,t,'k',15,'start')).join('');
+    if(p>.12)o+=h.arrow(452,257,452,243,'k',1.6)+h.arrow(452,257,452,271,'k',1.6)+h.text(459,262,'ΔE','k',14,'start');
+    if(p>=.2)o+=h.line(112,96,440,96,on(.2,.36),2,'7 6')+h.line(112,66,440,66,on(.2,.36),2,'7 6')+h.text(6,78,'Virtual',on(.2,.36),15,'start')+h.text(6,96,'states',on(.2,.36),15,'start');
+    [[.36,.54,150,0,0,96,'Rayleigh','hν','g'],[.54,.72,262,0,1,96,'Stokes','hν − ΔE','r'],[.72,.92,374,1,0,66,'Anti-Stokes','hν + ΔE','b']].forEach(([a,b,x,f,t,v,n,e,k])=>{
+      if(p<a)return;const u=h.seg(p,a,a+.07),d=h.seg(p,a+.08,a+.15);
+      o+=h.arrow(x,Y[f],x,h.lerp(Y[f],v,u),'k',2.6);if(d>0)o+=h.arrow(x+30,v,x+30,h.lerp(v,Y[t],d),k,3.4);
+      o+=h.text(x+15,297,n,k,16)+h.text(x+15,317,e,k,15)});
+    return o}});
