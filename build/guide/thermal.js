@@ -264,3 +264,24 @@ GA.add('calib',{label:'先無盤測基線，再以銦校正熱流和溫度，從
     return o;
   }});
 })();
+
+// 考卷上要畫的 DTA 圖：標籤全用英文，形狀照講義 CH6 p.21
+GA.add('dtadraw',{label:'一步一步畫出結晶高分子的 DTA 曲線，標籤用英文',vb:[480,282],dur:17,still:.999,
+  steps:[[0,'① 先畫座標軸。縱軸 ΔT，上面寫 Exothermic，下面寫 Endothermic，橫軸寫 Temperature。'],
+    [.145,'② Tg：往下一小階，不要畫成尖峰。'],[.268,'③ 結晶：峰朝上。'],[.436,'④ 熔化：峰朝下。'],
+    [.604,'⑤ 氧化：峰朝上。峰的下面加一條平線，標 No oxidation。'],[.79,'⑥ 分解：最後往下掉。'],[.95,'完成。蓋住圖，自己畫一次。']],
+  draw(p,s,h){
+    const X=t=>60+400*t,t=h.clamp((p-.1)/.84),pk=(u,m,w)=>h.gauss(u,m,w);
+    const Y=x=>{const u=(x-60)/400;return 118+17*h.seg(u,.06,.13)-60*pk(u,.28,.026)+70*pk(u,.48,.026)-93*pk(u,.69,.026)+(u>.84?60*(u-.84)/.16+3*Math.sin((u-.84)*150)*Math.min(1,(u-.84)*30):0)};
+    const sub=(a,b)=>`${a} (T<tspan dy="4" font-size="11">${b}</tspan><tspan dy="-4">)</tspan>`,on=(a,b)=>p>=a?(p<b?'r':'k'):'';
+    const L=(a,b,x,y,q,an='middle')=>on(a,b)?h.text(x,y,q,on(a,b),15,an):'';
+    let o=h.arrow(44,135,44,14)+h.arrow(44,135,44,250)+h.line(44,256,464,256)+h.text(20,140,'ΔT','k',17)
+      +h.text(52,22,'Exothermic','k',15,'start')+h.text(52,246,'Endothermic','k',15,'start')+h.text(464,275,'Temperature','k',15,'end');
+    if(t>0)o+=h.curve(Y,60,X(t),1,'b',3,220);
+    if(p<.94&&t>0)o+=h.dot(X(t),Y(X(t)),5,'r');
+    if(p>=.145)o+=h.arrow(106,152,100,134,on(.145,.268),1.8);
+    o+=L(.145,.268,112,167,'Glass')+L(.145,.268,112,184,sub('transition','g'))
+      +L(.268,.436,172,66,sub('Crystallization','c'))+L(.436,.604,252,226,sub('Melting','m'))+L(.604,.79,336,34,'Oxidation');
+    if(p>=.74)o+=h.line(300,135,374,135,on(.604,.79),2)+h.text(336,155,'No oxidation',on(.604,.79),15);
+    return o+L(.79,.95,470,222,'Decomposition','end');
+  }});

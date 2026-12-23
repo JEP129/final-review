@@ -14,6 +14,9 @@ def check(site):
         plain=re.sub(r'<[^>]+>','',' '.join(l['ans'])).lower().replace('&gt;','>')
         for f in l['fill']:
             for w in re.findall(r'\{\{(.+?)\}\}',f): assert w.lower() in plain,(l['id'],w)
+def PRACTICE(l):
+    import exam
+    q=exam.CARD.get(l['id']); return f'　<a href="exam.html#{q}">去練習這一題</a>' if q else ''
 def lesson(l,n):
     past='past' in l['tag']; star='star3' in l['tag'] and '★★★' or 'star' in l['tag'] and '★' or ''
     chip=('<span class="chip past">考古題</span>' if past else '')+(f'<span class="chip star">{star} 老師標記</span>' if star else '')
@@ -33,7 +36,7 @@ def lesson(l,n):
 <div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
 <div class="slot"></div>
 <details class="src"><summary>講義原圖</summary><div class="sl">{sl}</div></details>
-<p class="more"><a href="organic.html#{l['ref']}">更詳細的解說</a></p>
+<p class="more"><a href="organic.html#{l['ref']}">更詳細的解說</a>{PRACTICE(l)}</p>
 </article>'''
 def page(bar,barcss,padcss,padjs,site):
     check(site); n=0; toc=''; main=''

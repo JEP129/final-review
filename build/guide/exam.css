@@ -1,0 +1,26 @@
+/* 練習頁：左邊寫在考卷上的英文，右邊中文意思與原因 */
+main{max-width:1000px}
+.idx{border-block:1px solid var(--rule);padding:12px 0 16px}.idx h3{margin:8px 0 6px;font-size:16px;color:var(--muted)}.idx div{display:flex;flex-wrap:wrap;gap:6px}
+.idx a{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--rule);border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.idx a[data-p=y]{border-color:var(--teal);box-shadow:inset 0 -3px var(--teal)}.idx a[data-p=n]{border-color:var(--red);box-shadow:inset 0 -3px var(--red)}.idx a.off{opacity:.4}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}.clock{margin-left:auto;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.ctl button,.main,.rate button{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:46px;padding:9px 16px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true],.main{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+article.q.skip,.none[hidden],.sol[hidden],.show[hidden]{display:none}
+article.q header{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;justify-content:space-between}article.q header p{margin:0;font-size:15px;color:var(--muted)}
+article.q h2{margin:0 0 10px}article.q h2 b{display:inline-block;min-width:1.5em;color:var(--red)}article.star h2 b{color:var(--amber)}
+.opts button{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:2px 20px;width:100%;text-align:left;font:inherit;line-height:1.55;padding:11px 14px;margin:7px 0;min-height:48px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);cursor:pointer}
+.oz{color:var(--muted);font-size:16px}.ow{grid-column:1/-1;border-top:1px solid var(--rule);margin-top:6px;padding-top:6px}.ow[hidden]{display:none}
+.opts button[aria-pressed=true]{border-color:var(--blue);background:var(--soft);box-shadow:inset 5px 0 var(--blue)}
+.done .opts button{cursor:default}.done .opts button[data-ok="1"]{border-color:var(--teal);box-shadow:inset 5px 0 var(--teal)}.done .opts button[data-ok="0"][aria-pressed=true]{border-color:var(--red);box-shadow:inset 5px 0 var(--red)}
+.verdict{font-size:19px;font-weight:700;margin:4px 0 14px}
+.pts{list-style:none;margin:6px 0 14px;padding:0;border-top:2px solid var(--ink)}.pts li{border-bottom:1px solid var(--rule);padding:12px 0}
+.pts.full li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}.pts p{margin:0}
+.pts label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;line-height:1.65}.pts label b{color:var(--red)}.pts input{flex:none;width:22px;height:22px;margin:4px 0 0;accent-color:var(--teal)}.pts .n{flex:none;font-weight:700}
+.pts .why{color:var(--muted);font-size:16px;line-height:1.7;margin-top:3px}
+.trap{background:var(--warm);border-radius:8px;padding:10px 14px;margin:0 0 14px}.trap b{color:var(--amber);margin-right:12px}
+.more{display:flex;flex-wrap:wrap;gap:4px 22px}
+.rate{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.rate [data-v=y][aria-pressed=true]{background:#1f7a55;border-color:#1f7a55;color:#fff}.rate [data-v=n][aria-pressed=true]{background:#b4232c;border-color:#b4232c;color:#fff}.rate .hide{margin-left:auto}
+@media(max-width:700px){.pts.full li,.opts button{grid-template-columns:minmax(0,1fr);gap:6px}.pts.full li>div{padding-left:32px}}
+@media print{.ctl,.main,.rate,.idx{display:none!important}}
+sub,sup{line-height:0}

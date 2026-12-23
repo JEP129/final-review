@@ -37,12 +37,12 @@ ol{margin:0;padding-left:26px}ol li{padding:7px 0}ol li::marker{font-weight:700;
 .two a{display:block;font-weight:600;text-decoration:none}.two p+p a{color:var(--teal)}
 @media(max-width:640px){.exam,.two{grid-template-columns:1fr}.two{gap:8px}}
 </style></head><body>
-<div class="sitebar" id="top"><a href="index.html" aria-current="page">總覽</a><a href="bio.html">生醫筆記</a><a href="bio.html#practice">生醫練習</a><a href="guide.html">有機教學</a><a href="organic.html">有機筆記</a><a href="organic.html#practice">有機練習</a></div>
+<div class="sitebar" id="top"><a href="index.html" aria-current="page">總覽</a><a href="bio.html">生醫筆記</a><a href="bio.html#practice">生醫練習</a><a href="guide.html">有機教學</a><a href="organic.html">有機筆記</a><a href="exam.html">有機練習</a></div>
 <main>
 <h1>期末複習</h1>
 <div class="exam">
+<section><h2>有機分析</h2><p>CH5–CH7　全英文作答</p><p id="po">23 題</p><a href="guide.html">看動畫教學</a><a href="exam.html">練習</a><a href="organic.html">筆記</a></section>
 <section><h2>生醫材料</h2><p>12/23（三）10:00–12:00　可用中文作答</p><p id="pb">32 題</p><a href="bio.html#practice">開始練習</a><a href="bio.html">看筆記</a></section>
-<section><h2>有機分析</h2><p>CH5–CH7　全英文作答</p><p id="po">18 題</p><a href="guide.html">看動畫教學</a><a href="organic.html#practice">練習</a><a href="organic.html">筆記</a></section>
 </div>
 <h2>生醫考前順序</h2>
 <p>今年範圍：11/25、12/02、12/16 的板書，加上參考書 Ch12、Ch13。</p>
@@ -68,8 +68,8 @@ ol{margin:0;padding-left:26px}ol li{padding:7px 0}ol li::marker{font-weight:700;
 <div class="two"><p><a href="bio.html#s4">生醫 §4</a>光譜表裡的兩列，對應振動與轉動</p><p><a href="organic.html#q04">有機 Q4</a>機制與選擇律：偶極矩變化對極化率變化</p></div></article></div>
 </main>
 <script>
-{const old=["pq-ta", "pq-nat", "pq-metal", "pq-tact", "pq-plga", "pq-mn", "pq-cvd", "q23", "q21", "q26", "q19", "q20", "q24", "q22", "q25", "q27"];const n=(k)=>{try{return Object.entries(JSON.parse(localStorage.getItem(k)||'{}')).filter(([q,v])=>v==='y'&&!old.includes(q)).length}catch(e){return 0}};
+{const old=["pq-ta", "pq-nat", "pq-metal", "pq-tact", "pq-plga", "pq-mn", "pq-cvd"];const n=(k)=>{try{return Object.entries(JSON.parse(localStorage.getItem(k)||'{}')).filter(([q,v])=>v==='y'&&!old.includes(q)).length}catch(e){return 0}};
 const s=(i,k,t)=>{const d=n(k);if(d)document.getElementById(i).textContent=`寫得出來 ${d} / ${t} 題`};
-s('pb','bio_practice_v1',32);s('po','org_practice_v1',18)}
+s('pb','bio_practice_v1',32);s('po','org_practice_v1',23)}
 </script>
 </body></html>

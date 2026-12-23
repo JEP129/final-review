@@ -5,7 +5,7 @@ import re, shutil, pathlib, json
 from s14 import section, Q, OUT, STAR, card
 from overlap import OV, REL
 from board import B as BD, as_card, figs
-import course
+import course, exam
 from lang import BQ, BA, OQ, FIG1, AFIG
 B=pathlib.Path(__file__).parent; SITE=B.parent; ROOT=SITE.parent
 bio=(ROOT/'biomaterials-final-site/index.html').read_text(encoding='utf-8')
@@ -16,7 +16,7 @@ def sub(s,a,b,n=1):
     return s.replace(a,b)
 
 def bar(cur):
-    it=[('index.html','總覽'),('bio.html','生醫筆記'),('bio.html#practice','生醫練習'),('guide.html','有機教學'),('organic.html','有機筆記'),('organic.html#practice','有機練習')]
+    it=[('index.html','總覽'),('bio.html','生醫筆記'),('bio.html#practice','生醫練習'),('guide.html','有機教學'),('organic.html','有機筆記'),('exam.html','有機練習')]
     out=''
     for h,t in it:
         f,_,p=h.partition('#'); same=f==cur and cur!='index.html'
@@ -32,11 +32,7 @@ PORDER={'bio':[
   ['板書：老師出的例題','',['ex-bcc','ex-cal','ex-ams-mass','ex-res']],
   ['板書：推導與儀器','',['pq-std-add','bd-bragg','sim-s11-tof-mag','sim-s9','sim-s10','bd-flame','bd-furnace','bd-type','bd-emt']],
   ['板書：定義與觀念','',[]],
-  ['期中已考過的舊期末題（Ch5、6、8、9），最後再看','out',OUT]],
- 'org':[
-  ['考古題：今年範圍內（CH5–CH7）','past',['q05','q04','q11']],
-  ['老師星號與筆記重點','',[]],
-  ['期中講過的內容（吸收、螢光、定量法），最後再看','out',['q23','q21','q26','q19','q20','q24','q22','q25','q27']]]}
+  ['期中已考過的舊期末題（Ch5、6、8、9），最後再看','out',OUT]]}
 NOUT={k:sum(len(g[2]) for g in v if g[1]=='out') for k,v in PORDER.items()}
 def practice(pfx,top,note):
     f=[('all','全部'),('past','考古題'),('new','還沒練'),('n','寫不出來的')]
@@ -229,25 +225,25 @@ for q in cards:
     c=c[:m.start()]+new+c[m.end():]
     c,n=re.subn(r'(<p class="zh">[\s\S]*?</p>)(\s*)(<p class="en">[\s\S]*?</p>)',r'\3\2\1',c,count=1); assert n==1,q
     org=org[:a]+c+org[e:]
-op,oj=practice('org',12,'有機要用全英文作答。直接寫在題目下方，寫完再看答案。<br>今年期末講義是 CH5 Raman、CH6 熱分析、CH7 質譜。')
-org=sub(org,'<main><div class="wrap">','<main><div class="wrap">\n'+op)
-i=org.rindex('</body>'); org=org[:i]+oj+org[i:]
+# 有機練習已移到 exam.html，舊網址轉過去
+i=org.rindex('</body>'); org=org[:i]+'''<script>{const f=()=>{if(location.hash==='#practice')location.replace('exam.html')};addEventListener('hashchange',f);f()}</script>\n'''+org[i:]
 for l in course.L:
     a=org.index(f'<article class="q" id="{l["ref"]}"'); e=org.index('<div class="ans"',a)
     org=org[:e]+f'<div class="xlink"><b>第一次讀先看教學</b> <a href="guide.html#{l["id"]}">{l["t"]}（動畫）</a></div>\n  '+org[e:]
 guide=course.page(bar('guide.html'),BAR,PCSS[PCSS.index('/* 手寫作答區'):],(B/'pad.js').read_text(encoding='utf-8').replace('__PFX__','guide'),SITE)
+practice_page=exam.page(bar('exam.html'),BAR,PCSS[PCSS.index('/* 手寫作答區'):],(B/'pad.js').read_text(encoding='utf-8').replace('__PFX__','org'),SITE)
 # ---------- 首頁 ----------
 nb=len(re.findall(r'<article class="q[ "]',bio)); no=len(re.findall(r'<article class="q"',org)); assert (nb,no)==(39,27)
 gone=[q for v in PORDER.values() for g in v if g[1]=='out' for q in g[2]]
 rows=''.join(f'''<article class="{o[6]}"><h3>{o[0]}<span>{REL[o[6]]}</span></h3><p class="say">{o[7]}</p>
 <div class="two"><p><a href="bio.html#{o[1]}">生醫 {o[2]}</a>{o[4]}</p><p><a href="organic.html#{o[3]}">有機 {o[3].upper().replace("Q0","Q")}</a>{o[5]}</p></div></article>''' for o in OV)
 home=(B/'home.html').read_text(encoding='utf-8')
-for k,v in {'{{BAR}}':bar('index.html'),'{{BARCSS}}':BAR,'{{ROWS}}':rows,'{{NB}}':str(nb-NOUT['bio']),'{{NO}}':str(no-NOUT['org']),'{{GONE}}':json.dumps(gone),'{{N}}':str(len(OV))}.items(): home=home.replace(k,v)
+for k,v in {'{{BAR}}':bar('index.html'),'{{BARCSS}}':BAR,'{{ROWS}}':rows,'{{NB}}':str(nb-NOUT['bio']),'{{NO}}':str(len(exam.C)),'{{GONE}}':json.dumps(gone),'{{N}}':str(len(OV))}.items(): home=home.replace(k,v)
 assert '{{' not in home
-for n,s in (('index.html',home),('bio.html',bio),('organic.html',org),('guide.html',guide)): (SITE/n).write_text(s,encoding='utf-8',newline='\n')
+for n,s in (('index.html',home),('bio.html',bio),('organic.html',org),('guide.html',guide),('exam.html',practice_page)): (SITE/n).write_text(s,encoding='utf-8',newline='\n')
 shutil.copytree(ROOT/'organic-analysis-final/slides',SITE/'slides',dirs_exist_ok=True); (SITE/'.nojekyll').touch()
 # ---------- 檢查 ----------
-pages={n:(SITE/n).read_text(encoding='utf-8') for n in ('index.html','bio.html','organic.html','guide.html')}
+pages={n:(SITE/n).read_text(encoding='utf-8') for n in ('index.html','bio.html','organic.html','guide.html','exam.html')}
 ids={n:re.findall(r'\bid="([^"$+\']+)"',re.sub(r'<script[\s\S]*?</script>','',s)) for n,s in pages.items()}
 dyn=set(re.findall(r"add\('[^']+','([^']+)'",pages['bio.html']))
 bad=[]
