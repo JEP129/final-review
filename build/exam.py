@@ -47,7 +47,7 @@ dict(id='n5',s='MDSC 兩種訊號',src='新考古 (5) 10%・CH6 p.31–35',ref='
  ('<b>Reversing:</b> glass transition (<b>T<sub>g</sub></b>) and melting (<b>T<sub>m</sub></b>).','Reversing：玻璃轉移和熔化。','T<sub>g</sub> 就是熱容改變。講義圖中，熔化的大峰也在這條，nonreversing 那條只有一個小峰。'),
  ('<b>Nonreversing:</b> crystallization (<b>T<sub>c</sub></b>).','Nonreversing：結晶。','分子鏈要花時間才排得好，跟不上溫度的快速起伏。')],
  trap='把 T<sub>m</sub> 放到 nonreversing。照講義 p.34，它在 reversing。'),
-dict(id='n3',draw=1,s='畫雙聚焦質量分析器',src='新考古 (3) 10%・CH7-2 p.66–68',ref='g20',
+dict(id='n3',draw=1,anims='dfm dfray focalx',s='畫雙聚焦質量分析器',src='新考古 (3) 10%・CH7-2 p.66–68',ref='g20',
  en='Please draw and carefully describe the mechanism for double focusing mass analyzer.',zh='請畫出雙聚焦質量分析器，並仔細說明它的機制。'),
 dict(id='n9',s='質譜觀念選擇題',src='新考古 (9) 10%',ref='g19',anims='esi restof appi',en='[Multiple choice] Please select the correct item:',zh='選出正確的敘述：',mc=[
  ('(a) Electrospray ionization is easy to induce serious sample degradations.','電灑游離容易造成樣品嚴重降解',0,'ESI 很溫和，碎片很少。'),
