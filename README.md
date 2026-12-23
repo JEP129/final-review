@@ -1,6 +1,6 @@
 # 期末複習：生醫材料＋有機分析（合併網站）
 
-- `index.html` 總覽與重疊主題、`bio.html` 生醫、`organic.html` 有機。這三個檔由程式產生，不要直接改。
+- `index.html` 總覽與重疊主題、`bio.html` 生醫、`organic.html` 有機、`guide.html` 有機教學（18 課，題目→動畫→解說→英文作答→填空→手寫）。這四個檔由程式產生，不要直接改。
 - 重建：`python build/build.py`。來源是 `../biomaterials-final-site/index.html` 和 `../organic-analysis-final/index.html`（只讀）。
 - 新增考古題與同學答案對照：`build/s14.py`。重疊主題：`build/overlap.py`。首頁：`build/home.html`。
 - 生醫頁的手寫筆跡用 `.wrap` 子元素的序號定位。新增區塊要加 class `added`，才會排在序號最後，不會讓舊筆跡錯位。
@@ -10,3 +10,4 @@
 - 今年範圍：生醫＝11/25、12/02、12/16 板書＋參考書 Ch12、Ch13；有機＝期末講義 CH5–CH7。分組寫在 `build/build.py` 的 `PORDER`，種類 `out` 是期中範圍的舊題，排最後、不計入題數與自測。
 - 板書補充題（14 題）：`build/board.py` 與 `s14.py` 的 `STAR`；題幹照板書擬，圖從同一節筆記複製。
 - 練習區手寫：`build/pad.js`，筆跡以「科目:題號」為鍵存在瀏覽器 IndexedDB（`final-review-practice`），和筆記頁的筆跡分開。
+- 有機教學：`build/course.py` 組頁；內容在 `build/guide/raman.py`、`thermal.py`、`mass.py`，動畫在同名 `.js`，引擎是 `engine.js`（draw 只由進度 p 和選項決定畫面）。組建時會檢查動畫名稱、講義圖和填空答案。手寫筆跡鍵是 `guide:gNN`。

@@ -1,0 +1,1369 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>有機分析教學</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+<style>
+.sitebar{display:flex;gap:4px;justify-content:center;padding:8px max(12px,env(safe-area-inset-left,0px));padding-top:max(8px,env(safe-area-inset-top,0px));background:#14233f}
+.sitebar a{color:#dbe4f7;text-decoration:none;font:600 15px/1 system-ui,"Noto Sans TC",sans-serif;padding:13px 14px;border-radius:8px;white-space:nowrap}
+@media(max-width:520px){.sitebar{gap:0;padding-left:4px;padding-right:4px}.sitebar a{font-size:14px;padding:13px 7px}}
+@media(max-width:430px){.sitebar{padding-left:2px;padding-right:2px}.sitebar a{font-size:13px;padding:14px 4px}}
+.sitebar a:hover{background:#243a63}.sitebar a[aria-current]{background:#fff;color:#14233f}
+.sitebar a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+/* 手寫作答區：題目 → 作答區 → 答案，展開答案後字還在 */
+.pad{display:none}
+body.practice article.q:not(.pskip){display:flex!important;flex-direction:column}
+body.practice article.q>*,body.practice article.q .ins>*{order:5;min-width:0}
+body.practice article.q>:is(.qtag,.qhead,.qen){order:1}body.practice article.q .ins{display:contents}
+body.practice article.q>.qzh,body.practice article.q .ins>.qzh{order:2}body.practice article.q>.pfig{order:3}
+body.practice article.q>.pad{display:block!important;order:4;margin:8px 0 14px;color:var(--ink)}
+body.practice article.q>.pbar{order:9}
+.pad canvas{display:block;width:100%;height:280px;border:1px solid var(--rule);border-radius:8px;cursor:crosshair;background:linear-gradient(var(--rule) 1px,transparent 1px) 0 39px/100% 40px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.padbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;-webkit-user-select:none;user-select:none}
+.padbar button{font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;min-height:40px;padding:8px 11px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);cursor:pointer}
+.padbar button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}.padbar button:disabled{opacity:.4;cursor:default}
+.padbar [data-t=blue]:not([aria-pressed=true]){color:#2f6fe0}.padbar [data-t=red]:not([aria-pressed=true]){color:#e0453a}
+.padbar [data-t=blue][aria-pressed=true]{background:#2f6fe0;color:#fff}.padbar [data-t=red][aria-pressed=true]{background:#c93329;color:#fff}
+.padbar [data-a=undo]{margin-left:auto}
+@media(max-width:520px){.padbar [data-a=undo]{margin-left:0}}
+:root{--paper:#fff;--sheet:#fff;--ink:#17222b;--muted:#56656f;--rule:#d5dde1;--teal:#0d6b6b;--red:#b4232c;--amber:#a86a00;--blue:#2346a8;--soft:#eef3fb;--warm:#fff3d6;--fig:#f7f9fa;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--paper:#0f1518;--sheet:#172024;--ink:#e3eaee;--muted:#a3b1ba;--rule:#334249;--teal:#5cc8c2;--red:#ff8a8d;--amber:#f5b942;--blue:#9db3ff;--soft:#1a2436;--warm:#3a2c0e;--fig:#141c20;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 90px}
+h1,h2{font-family:"Noto Serif TC",serif;line-height:1.35;text-wrap:balance}.top{font-size:clamp(29px,6vw,40px);margin:0 0 8px}.lead{margin:0 0 22px}
+a{color:var(--blue);text-underline-offset:3px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px 26px;padding:16px 0;border-block:1px solid var(--rule)}
+.toc h3{margin:0;font-size:16px;color:var(--muted)}.toc ol{margin:0;padding-left:26px}.toc li{padding:4px 0;line-height:1.5;font-size:15.5px}.toc a{text-decoration:none}.toc a.ok{color:var(--muted)}.toc a.ok::after{content:" ✓";color:var(--teal);font-weight:700}
+.toc b{font-size:13px;margin-left:6px;white-space:nowrap}b.past{color:var(--red)}b.star{color:var(--amber)}
+.cht{font-size:26px;margin:54px 0 0;color:var(--teal)}
+article.q{padding:26px 0 34px;border-bottom:1px solid var(--rule)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0;font-size:14px;color:var(--muted)}.meta>b{color:var(--ink)}
+.chip{font-weight:700;font-size:13px;line-height:1;padding:5px 8px;border-radius:5px}.chip.past{color:#fff;background:#b4232c}.chip.star{background:var(--warm);color:var(--amber)}
+article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
+.ask{background:var(--soft);border-radius:10px;padding:13px 16px;margin:0 0 18px}.ask p{margin:0}.ask p[lang=en]{font-weight:500;line-height:1.6}.ask p+p{font-size:15.5px;color:var(--muted);margin-top:6px}
+.teach p{margin:9px 0}.teach h4{font-size:18px;margin:22px 0 2px;color:var(--teal)}.teach b{color:var(--red)}.teach b.cg{color:var(--teal)}mark{background:var(--warm);color:inherit;padding:1px 3px}
+.eq{font-size:18px;text-align:center;background:var(--fig);border-radius:8px;padding:10px;overflow-x:auto}.nt{font-size:15px;color:var(--muted)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}td:first-child{white-space:nowrap;font-weight:500}
+.ga{background:var(--fig);border:1px solid var(--rule);border-radius:12px;padding:10px;margin:16px 0}
+.ga svg{display:block;width:100%;max-width:620px;margin:auto;height:auto;font-family:inherit}
+.gcap{margin:6px 4px!important;min-height:3.4em;line-height:1.65;font-size:16px}
+.gopt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.gctl{display:flex;gap:12px;align-items:center}.gctl input{flex:1;min-height:44px;accent-color:var(--teal);touch-action:pan-y}
+.ga button,.wbtn{font:600 15px/1.2 inherit;font-family:inherit;min-height:44px;padding:9px 13px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);cursor:pointer}.ga button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.gplay{min-width:62px}
+.sk{stroke:var(--ink)}.sm{stroke:var(--muted)}.sr{stroke:var(--red)}.sb{stroke:var(--blue)}.sg{stroke:var(--teal)}.sa{stroke:var(--amber)}.sl{stroke:var(--rule)}
+.ga path{fill:none;stroke-linecap:round;stroke-linejoin:round}.ga .fk{fill:var(--ink)}.ga .fm{fill:var(--muted)}.ga .fr{fill:var(--red)}.ga .fb{fill:var(--blue)}.ga .fg{fill:var(--teal)}.ga .fa{fill:var(--amber)}.ga .fl{fill:var(--rule)}.ga .pp{fill:var(--sheet)}
+.ga .tk{fill:color-mix(in srgb,var(--ink) 14%,transparent)}.ga .tm{fill:color-mix(in srgb,var(--muted) 16%,transparent)}.ga .tr{fill:color-mix(in srgb,var(--red) 16%,transparent)}.ga .tb{fill:color-mix(in srgb,var(--blue) 14%,transparent)}.ga .tg{fill:color-mix(in srgb,var(--teal) 16%,transparent)}.ga .ta{fill:color-mix(in srgb,var(--amber) 24%,transparent)}.ga .tl{fill:var(--rule)}
+.ans{border:2px solid var(--blue);border-radius:12px;padding:12px 18px;margin:22px 0 12px}.ans h3,.fill h3,.mc h3{font-size:16px;margin:0 0 4px}.ans h3{color:var(--blue)}.ans p{margin:8px 0;line-height:1.7;overflow-wrap:anywhere}.ans p b{color:var(--red)}
+.mem{background:var(--warm);border-radius:8px;padding:10px 14px;margin:12px 0}.mem>b:first-child{margin-right:10px;color:var(--amber)}
+.fill,.mc{margin:22px 0}.fill ol{margin:0;padding-left:24px}.fill li{padding:5px 0;line-height:2}
+.bl{font:inherit;font-weight:700;color:transparent;background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:4px 6px;margin:0 2px;cursor:pointer;text-align:left}.bl span{visibility:hidden}.bl.on{color:var(--red)}.bl.on span{visibility:visible}
+.mc button{display:block;width:100%;text-align:left;font:inherit;line-height:1.5;padding:11px 14px;margin:7px 0;min-height:46px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);cursor:pointer}.mc i{font-style:normal;display:block;font-size:15.5px;color:var(--muted)}.mc i[hidden]{display:none}.mc button.y{border-color:var(--teal);box-shadow:inset 5px 0 var(--teal)}.mc button.n{box-shadow:inset 5px 0 var(--rule)}
+.act{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:18px 0 10px}.act label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}.ok{width:21px;height:21px;accent-color:var(--teal)}.wbtn{background:var(--ink);color:var(--paper);border-color:var(--ink);padding-inline:18px}
+.src summary{cursor:pointer;min-height:44px;display:list-item;padding:9px 0;font-weight:500}.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}.sl img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+.more{margin:4px 0 0}
+.wrote .pad{display:block!important}
+.wr>:not(header,.ask,.act,.slot),.wr .act label{display:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media print{.gctl,.gopt,.act,.pad,.src,.more,.sitebar{display:none!important}.bl{color:inherit}article.q{break-inside:auto}}
+</style></head><body>
+<div class="sitebar" id="top"><a href="index.html">總覽</a><a href="bio.html">生醫筆記</a><a href="bio.html#practice">生醫練習</a><a href="#top" data-k="n" aria-current="page">有機教學</a><a href="organic.html">有機筆記</a><a href="organic.html#practice">有機練習</a></div>
+<main>
+<h1 class="top">有機分析教學</h1>
+<p class="lead">每課從題目開始，看動畫、讀解說，最後用英文寫一次。時間不夠就先讀<a href="#g01">五課考古題</a>，再讀<a href="#g09">三顆星的熱分析圖</a>。</p>
+<nav class="toc" aria-label="課程目錄"><div><h3>CH5 Raman</h3><ol><li value="1"><a href="#g01" data-g="g01">IR 和 Raman 差在哪</a><b class="past">考古</b></li><li value="2"><a href="#g02" data-g="g02">哪些振動 Raman 看不到</a><b class="past">考古</b></li><li value="3"><a href="#g03" data-g="g03">Stokes、Rayleigh、anti-Stokes</a><b class="past">考古</b></li><li value="4"><a href="#g04" data-g="g04">FTIR 和去偏振比</a><b class="past">考古</b></li><li value="5"><a href="#g05" data-g="g05">波動模型：一個光怎麼變三個頻率</a><b class="star">★</b></li><li value="6"><a href="#g06" data-g="g06">振動的彈簧模型：理想和真實</a><b class="star">★</b></li></ol></div><div><h3>CH6 熱分析</h3><ol><li value="7"><a href="#g07" data-g="g07">熱天平回到水平，怎麼知道少了多少質量</a><b class="star">★</b></li><li value="8"><a href="#g08" data-g="g08">DTA 怎麼看樣品比參考物熱還是冷</a><b class="star">★</b></li><li value="9"><a href="#g09" data-g="g09">三顆星必畫的高分子熱分析圖</a><b class="star">★★★</b></li><li value="10"><a href="#g10" data-g="g10">DSC 怎麼用兩種方法量熱流</a><b class="star">★</b></li><li value="11"><a href="#g11" data-g="g11">用銦校正 DSC，怎麼算出 PET 的結晶度</a><b class="star">★</b></li><li value="12"><a href="#g12" data-g="g12">MDSC 比 DSC 多了什麼</a><b class="past">考古</b></li></ol></div><div><h3>CH7 質譜</h3><ol><li value="13"><a href="#g13" data-g="g13">EI 怎麼把分子打成離子</a><b class="star">★</b></li><li value="14"><a href="#g14" data-g="g14">CI、FI、FD 怎麼讓分子少碎一點</a><b class="star">★</b></li><li value="15"><a href="#g15" data-g="g15">MALDI 和 FAB 怎麼保住大分子</a><b class="star">★</b></li><li value="16"><a href="#g16" data-g="g16">四極柱為什麼只放中間的離子過去</a><b class="star">★</b></li><li value="17"><a href="#g17" data-g="g17">TOF 怎麼用抵達時間算出質荷比</a><b class="star">★</b></li><li value="18"><a href="#g18" data-g="g18">磁場怎麼選質量，雙聚焦又多做了什麼</a><b class="star">★</b></li></ol></div></nav>
+<h1 class="cht" id="ch5">CH5 Raman</h1><article class="q" id="g01">
+<header><p class="meta"><b>第 1 課</b><span class="chip past">考古題</span><span>考古卷一（二）10%</span></p><h2>IR 和 Raman 差在哪</h2></header>
+<div class="ask"><p lang="en">Please describe the difference in mechanism between infrared spectroscopy and Raman spectroscopy in detail.</p><p>請詳細說明紅外光光譜和 Raman 光譜在機制上的差異。</p></div>
+<div class="teach"><p>分子裡的鍵像彈簧，一直在振動。IR 和 Raman 都在量這個振動，差別在光用什麼方式碰到它。圖中 v = 0 是平常的振動狀態，v = 1 是高一階，兩階差 ΔE。</p>
+<div class="ga" data-anim="irraman"></div>
+<h4>① 光被吃掉，還是被彈開</h4>
+<p>IR 用的紅外光，光子能量剛好等於 v = 0 和 v = 1 的差，分子把整顆光子<b>吸收</b>（absorption），直接跳到 v = 1。</p>
+<p>Raman 用雷射，能量大很多。光的電場把電子雲拉歪，分子暫時到了<b>虛態</b>（virtual state，不是真正的能階），馬上又把光放出來。放出的光能量變了，叫<b>非彈性散射</b>（inelastic scattering）。</p>
+<h4>② 振動時，什麼東西要改變</h4>
+<p>IR 靠分子自己的正負電荷接住光，所以振動時<b>偶極矩</b>（dipole moment）要改變。</p>
+<p>Raman 靠電子雲被拉歪，所以振動時電子雲<b>好不好拉</b>要改變，這叫<b>極化率</b>（polarizability）。鍵拉長時電子抓得鬆，比較好拉。</p>
+<h4>③ 量到的數字一樣</h4>
+<p>同一個振動，Raman 的位移（Raman shift）等於 IR 的吸收頻率，因為都是同一階 ΔE。最後舉 CO₂ 當例子，下一課就會看到為什麼。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① <b>IR</b> is an <b>absorption</b> process. The molecule absorbs an IR photon and goes directly from v = 0 to v = 1. <b>Raman</b> is an <b>inelastic scattering</b> process. The laser <b>distorts the electron cloud</b> and excites the molecule to a <b>virtual state</b>. The scattered light has a different energy (hν ± ΔE).</p><p>② IR active: the <b>dipole moment</b> must change during the vibration. Raman active: the <b>polarizability</b> must change during the vibration.</p><p>③ For the same vibration, the <b>Raman shift equals the IR absorption frequency</b>. Example: CO₂ symmetric stretching is only <b>Raman</b> active. CO₂ asymmetric stretching is only <b>IR</b> active.</p></div>
+<p class="mem"><b>記法</b>背三組對照：absorb ↔ scatter，direct ↔ virtual state，dipole ↔ polarizability</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>IR is an <button type="button" class="bl" aria-label="顯示答案"><span>absorption</span></button> process. The molecule goes directly from v = 0 to <button type="button" class="bl" aria-label="顯示答案"><span>v = 1</span></button>.</li><li>Raman is an <button type="button" class="bl" aria-label="顯示答案"><span>inelastic scattering</span></button> process. The laser distorts the <button type="button" class="bl" aria-label="顯示答案"><span>electron cloud</span></button> and excites the molecule to a <button type="button" class="bl" aria-label="顯示答案"><span>virtual state</span></button>.</li><li>IR active: the <button type="button" class="bl" aria-label="顯示答案"><span>dipole moment</span></button> must change. Raman active: the <button type="button" class="bl" aria-label="顯示答案"><span>polarizability</span></button> must change.</li><li>For the same vibration, the Raman <button type="button" class="bl" aria-label="顯示答案"><span>shift</span></button> equals the IR <button type="button" class="bl" aria-label="顯示答案"><span>absorption</span></button> frequency.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch5_s009.webp" target="_blank"><img src="slides/ch5_s009.webp" loading="lazy" alt="講義圖 ch5_s009" width="900" height="696"></a><a href="slides/ch5_s010.webp" target="_blank"><img src="slides/ch5_s010.webp" loading="lazy" alt="講義圖 ch5_s010" width="900" height="696"></a><a href="slides/ch5_s015.webp" target="_blank"><img src="slides/ch5_s015.webp" loading="lazy" alt="講義圖 ch5_s015" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q04">更詳細的解說</a></p>
+</article><article class="q" id="g02">
+<header><p class="meta"><b>第 2 課</b><span class="chip past">考古題</span><span>考古卷一（八）、卷二（六）各 10%</span></p><h2>哪些振動 Raman 看不到</h2></header>
+<div class="ask"><p lang="en">[Multiple choice] Which signals belong to Raman inactive: (a) H₂ stretching vibration (b) SO₂ asymmetric stretching (c) CO₂ symmetric stretching (d) H₂O symmetric stretching (e) CO₂ asymmetric stretching</p><p>哪些 Raman 看不到：(a) H₂ 伸縮 (b) SO₂ 非對稱伸縮 (c) CO₂ 對稱伸縮 (d) H₂O 對稱伸縮 (e) CO₂ 非對稱伸縮</p></div>
+<div class="teach"><p>inactive 是「沒有訊號」。每種振動都點一次，看兩件事：<b class="cg">電子雲</b>整體有沒有變得更好拉或更難拉？<b>紅色箭頭</b>（偶極矩）有沒有改變？</p>
+<div class="ga" data-anim="modes"></div>
+<h4>考場上問自己兩句話</h4>
+<p><b>1.</b> 分子有對稱中心嗎？<b>沒有</b> → 這題的 H₂O、SO₂ 都是 Raman active，刪掉。</p>
+<p><b>2.</b> 有對稱中心（H₂、CO₂），振動時偶極矩會改變嗎？<b>會</b> → IR 看得到，Raman 就看不到，選它。</p>
+<p>第 2 句叫<b>互斥原理</b>（mutual exclusion principle）：有對稱中心的分子，同一個振動不會兩種光譜都看得到。所以這題選 <b>(e)</b>。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>Answer: <b>(e)</b></p><p>CO₂ asymmetric stretching is <b>Raman inactive</b>. One bond lengthens while the other shortens, so there is <b>no net change in polarizability</b>.</p><p><b>Mutual exclusion principle:</b> for a molecule with a <b>center of symmetry</b>, IR active modes are Raman inactive.</p></div>
+<p class="mem"><b>記法</b>H₂O、SO₂ 沒有對稱中心 → 刪；CO₂ 有對稱中心，偶極矩又會變 → 選</p>
+<div class="mc"><h3>換你：卷二（六）。哪些 Raman 看不到？先選，再看原因。</h3><button type="button" data-ok="0"><span lang="en">(a) H₂O asymmetric stretching</span><i hidden>不選。H₂O 沒有對稱中心，看得到。</i></button><button type="button" data-ok="1"><span lang="en">(b) CO₂ out of plane bending</span><i hidden>選。有對稱中心，偶極矩會上下翻，所以只有 IR 看得到。</i></button><button type="button" data-ok="0"><span lang="en">(c) CO₂ symmetric stretching</span><i hidden>不選。極化率變大變小，看得到。</i></button><button type="button" data-ok="0"><span lang="en">(d) SO₂ symmetric stretching</span><i hidden>不選。SO₂ 沒有對稱中心，看得到。</i></button><button type="button" data-ok="0"><span lang="en">(e) H₂ stretching vibration</span><i hidden>不選。鍵拉長時極化率變大，看得到。</i></button><button type="button" data-ok="1"><span lang="en">(f) CO₂ asymmetric stretching</span><i hidden>選。一長一短，極化率的變化相抵，看不到。</i></button></div><div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>CO₂ asymmetric stretching is Raman inactive, because there is no net change in <button type="button" class="bl" aria-label="顯示答案"><span>polarizability</span></button>.</li><li>For a molecule with a <button type="button" class="bl" aria-label="顯示答案"><span>center of symmetry</span></button>, IR active modes are Raman <button type="button" class="bl" aria-label="顯示答案"><span>inactive</span></button>.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch5_s016.webp" target="_blank"><img src="slides/ch5_s016.webp" loading="lazy" alt="講義圖 ch5_s016" width="900" height="696"></a><a href="slides/ch5_s017.webp" target="_blank"><img src="slides/ch5_s017.webp" loading="lazy" alt="講義圖 ch5_s017" width="900" height="696"></a><a href="slides/ch5_s018.webp" target="_blank"><img src="slides/ch5_s018.webp" loading="lazy" alt="講義圖 ch5_s018" width="900" height="696"></a><a href="slides/ch5_s019.webp" target="_blank"><img src="slides/ch5_s019.webp" loading="lazy" alt="講義圖 ch5_s019" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q05">更詳細的解說</a></p>
+</article><article class="q" id="g03">
+<header><p class="meta"><b>第 3 課</b><span class="chip past">考古題</span><span class="chip star">★ 老師標記</span><span>考古卷二（七）10%・CH5 星號 p.5、7、9、10</span></p><h2>Stokes、Rayleigh、anti-Stokes</h2></header>
+<div class="ask"><p lang="en">[Multiple choice] Please select the correct item: (a) the energy of Stokes line is larger than that of Anti-Stokes line (b) Rayleigh scattering belongs to inelastic scattering (c) FTIR belongs to non-dispersive IR (d) depolarization ratio can be used to verify the symmetry of molecular structure</p><p>選出正確的項目：(a) Stokes 線的能量比 anti-Stokes 線大 (b) Rayleigh 散射屬於非彈性散射 (c) FTIR 屬於非分光式 IR (d) 去偏振比可用來確認分子結構的對稱性</p></div>
+<div class="teach"><p>這一課解決 (a)(b)，下一課解決 (c)(d)。把放出來的光和射進去的光比能量，只有三種結果。</p>
+<div class="ga" data-anim="scatter"></div>
+<h4>① 能量</h4>
+<p>分子回到原位，光的能量不變，是<b>彈性</b>（elastic）散射，叫 <b>Rayleigh</b>。所以 (b) 錯。</p>
+<p>分子留下一階能量，光少了 ΔE，叫 <b>Stokes</b>。分子把一階能量還給光，光多了 ΔE，叫 <b>anti-Stokes</b>。所以 (a) 錯。</p>
+<h4>② 強度</h4>
+<p>室溫下待在 v = 1 的分子很少，所以 anti-Stokes 很弱。<mark>Stokes 強的是訊號，不是能量。</mark>按「高溫」看看：v = 1 的分子變多，anti-Stokes 就變強。</p>
+<h4>③ 什麼時候用 anti-Stokes</h4>
+<p>平常用比較強的 Stokes。樣品自己會發螢光時，螢光會蓋住 Stokes 那一側，這時才改用 anti-Stokes。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① <b>Rayleigh</b> is <b>elastic</b> scattering, E = hν. <b>Stokes:</b> hν − ΔE. <b>Anti-Stokes:</b> hν + ΔE.</p><p>② Stokes lines are stronger, because <b>most molecules are in v = 0</b> at room temperature. When the <b>temperature increases</b>, more molecules are in v = 1, so the anti-Stokes/Stokes ratio increases.</p><p>③ Anti-Stokes lines are used when <b>fluorescence interferes</b> with the Stokes lines.</p></div>
+<p class="mem"><b>記法</b><b>S</b>tokes = <b>S</b>ubtract（減），<b>A</b>nti-Stokes = <b>A</b>dd（加）</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>Rayleigh is <button type="button" class="bl" aria-label="顯示答案"><span>elastic</span></button> scattering.</li><li>Stokes: hν <button type="button" class="bl" aria-label="顯示答案"><span>−</span></button> ΔE. Anti-Stokes: hν <button type="button" class="bl" aria-label="顯示答案"><span>+</span></button> ΔE.</li><li>Stokes lines are stronger, because most molecules are in <button type="button" class="bl" aria-label="顯示答案"><span>v = 0</span></button> at room temperature.</li><li>Anti-Stokes lines are used when <button type="button" class="bl" aria-label="顯示答案"><span>fluorescence</span></button> interferes with the Stokes lines.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch5_s005.webp" target="_blank"><img src="slides/ch5_s005.webp" loading="lazy" alt="講義圖 ch5_s005" width="900" height="696"></a><a href="slides/ch5_s007.webp" target="_blank"><img src="slides/ch5_s007.webp" loading="lazy" alt="講義圖 ch5_s007" width="900" height="696"></a><a href="slides/ch5_s009.webp" target="_blank"><img src="slides/ch5_s009.webp" loading="lazy" alt="講義圖 ch5_s009" width="900" height="696"></a><a href="slides/ch5_s010.webp" target="_blank"><img src="slides/ch5_s010.webp" loading="lazy" alt="講義圖 ch5_s010" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q01">更詳細的解說</a></p>
+</article><article class="q" id="g04">
+<header><p class="meta"><b>第 4 課</b><span class="chip past">考古題</span><span class="chip star">★ 老師標記</span><span>考古卷二（七）(c)(d)・CH5 星號 p.20–22</span></p><h2>FTIR 和去偏振比</h2></header>
+<div class="ask"><p lang="en">What is the depolarization ratio in Raman spectroscopy, and how is it used to verify molecular symmetry?</p><p>什麼是 Raman 的去偏振比？怎麼用它判斷對稱性？（上一題的 (c)(d)）</p></div>
+<div class="teach"><h4>(c) FTIR 為什麼是 non-dispersive</h4>
+<p>分光式儀器用光柵或稜鏡把波長分開，再一個一個量。FTIR 改用<b>干涉儀</b>（interferometer），沒有把波長分開，所以是 non-dispersive（非分光式），(c) 對。</p>
+<div class="ga" data-anim="ftir"></div>
+<h4>(d) 去偏振比看對稱性</h4>
+<p>雷射是偏振光。散射光裡，和原來方向平行的叫 I<sub>∥</sub>，垂直的叫 I<sub>⊥</sub>，兩者相除就是<b>去偏振比</b>（depolarization ratio）p。切換兩種振動，看 I<sub>⊥</sub> 差多少。</p>
+<div class="ga" data-anim="depol"></div>
+<p>量 p 就能知道這條線來自對稱還是非對稱的振動，(d) 對。第三題答案是 <b>(c)(d)</b>。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>The depolarization ratio is <b>p = I<sub>⊥</sub> / I<sub>∥</sub></b>. It depends on the <b>symmetry of the vibration</b>.</p><p>For CCl₄, the 459 cm⁻¹ line is a <b>symmetric</b> breathing vibration, so p is very small (<b>0.005</b>). The 218 and 314 cm⁻¹ lines are <b>nonsymmetric</b>, so p is about <b>0.75</b>.</p><p>FTIR is <b>non-dispersive</b>, because it uses an <b>interferometer</b> instead of a grating or prism.</p></div>
+<p class="mem"><b>記法</b>CCl₄：對稱振動 p = 0.005，非對稱振動 p ≈ 0.75</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>The depolarization ratio p = <button type="button" class="bl" aria-label="顯示答案"><span>I⊥ / I∥</span></button> depends on the <button type="button" class="bl" aria-label="顯示答案"><span>symmetry</span></button> of the vibration.</li><li>For the symmetric vibration of CCl₄, p is <button type="button" class="bl" aria-label="顯示答案"><span>0.005</span></button>.</li><li>FTIR is non-dispersive, because it uses an <button type="button" class="bl" aria-label="顯示答案"><span>interferometer</span></button>.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch5_s020.webp" target="_blank"><img src="slides/ch5_s020.webp" loading="lazy" alt="講義圖 ch5_s020" width="900" height="696"></a><a href="slides/ch5_s021.webp" target="_blank"><img src="slides/ch5_s021.webp" loading="lazy" alt="講義圖 ch5_s021" width="900" height="696"></a><a href="slides/ch5_s022.webp" target="_blank"><img src="slides/ch5_s022.webp" loading="lazy" alt="講義圖 ch5_s022" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q03">更詳細的解說</a></p>
+</article><article class="q" id="g05">
+<header><p class="meta"><b>第 5 課</b><span class="chip star">★ 老師標記</span><span>CH5 星號 p.11–13（老師寫：不導，考概念）</span></p><h2>波動模型：一個光怎麼變三個頻率</h2></header>
+<div class="ask"><p lang="en">Explain the physical concept of the wave model of Raman and Rayleigh scattering, and state the selection rule for Raman activity.</p><p>說明 Raman 與 Rayleigh 散射波動模型的物理概念，並寫出 Raman 的選擇律。</p></div>
+<div class="teach"><p>老師在這頁寫「不導，考概念」。不用背三角函數，看懂這個動畫就能寫。</p>
+<div class="ga" data-anim="wavemod"></div>
+<h4>① 光拉電子雲，產生誘導偶極</h4>
+<p>光的電場 E 把電子雲拉歪，分子暫時有了<b>誘導偶極</b>（induced dipole）m = αE。α 是極化率，也就是好不好拉。</p>
+<h4>② 分子在振動，α 跟著起伏</h4>
+<p>兩個起伏相乘，放出來的光就混出三個頻率：原本的 ν<sub>ex</sub>（Rayleigh）、少一個振動頻率的 ν<sub>ex</sub> − ν<sub>v</sub>（Stokes）、多一個的 ν<sub>ex</sub> + ν<sub>v</sub>（anti-Stokes）。</p>
+<h4>③ α 不變就沒有 Raman</h4>
+<p>按「極化率不變」：旁邊兩條線消失，只剩 Rayleigh。這就是<b>選擇律</b>（selection rule）：振動時極化率要改變，∂α/∂r ≠ 0。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① The electric field of light <b>distorts the electron cloud</b> and gives an <b>induced dipole</b>, m = αE.</p><p>② The vibration changes the <b>polarizability</b> α, so the scattered light has three frequencies: <b>ν<sub>ex</sub></b> (Rayleigh), <b>ν<sub>ex</sub> − ν<sub>v</sub></b> (Stokes) and <b>ν<sub>ex</sub> + ν<sub>v</sub></b> (anti-Stokes).</p><p>③ <b>Selection rule:</b> the polarizability must change during the vibration, <b>∂α/∂r ≠ 0</b>. If it does not change, only Rayleigh scattering is observed.</p></div>
+<p class="mem"><b>記法</b>光拉一下（m = αE）→ 振動改 α → 三個頻率</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>The electric field distorts the electron cloud and gives an <button type="button" class="bl" aria-label="顯示答案"><span>induced dipole</span></button>, m = αE.</li><li>The three frequencies are ν<sub>ex</sub> (<button type="button" class="bl" aria-label="顯示答案"><span>Rayleigh</span></button>), ν<sub>ex</sub> − ν<sub>v</sub> (<button type="button" class="bl" aria-label="顯示答案"><span>Stokes</span></button>) and ν<sub>ex</sub> + ν<sub>v</sub> (<button type="button" class="bl" aria-label="顯示答案"><span>anti-Stokes</span></button>).</li><li>Selection rule: the <button type="button" class="bl" aria-label="顯示答案"><span>polarizability</span></button> must change during the vibration.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch5_s011.webp" target="_blank"><img src="slides/ch5_s011.webp" loading="lazy" alt="講義圖 ch5_s011" width="900" height="696"></a><a href="slides/ch5_s012.webp" target="_blank"><img src="slides/ch5_s012.webp" loading="lazy" alt="講義圖 ch5_s012" width="900" height="696"></a><a href="slides/ch5_s013.webp" target="_blank"><img src="slides/ch5_s013.webp" loading="lazy" alt="講義圖 ch5_s013" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q02">更詳細的解說</a></p>
+</article><article class="q" id="g06">
+<header><p class="meta"><b>第 6 課</b><span class="chip star">★ 老師標記</span><span>課堂筆記打星號（*Different）</span></p><h2>振動的彈簧模型：理想和真實</h2></header>
+<div class="ask"><p lang="en">Give the vibrational frequency of a harmonic oscillator, and compare harmonic and anharmonic oscillators. State the vibrational degrees of freedom.</p><p>寫出簡諧振子的振動頻率，比較簡諧與非簡諧振子，並寫出振動自由度。</p></div>
+<div class="teach"><p>兩個原子中間當成一根彈簧。k 是彈簧多硬（鍵多強），m 是質量。</p>
+<div class="ga" data-anim="osc"></div>
+<h4>① 頻率</h4>
+<p>鍵越強、原子越輕，振動越快：ν<sub>m</sub> = (1/2π)√(k/m)。兩個原子時，m 用約化質量。</p>
+<h4>② 理想和真實差在哪</h4>
+<p>理想彈簧（<b>harmonic</b>）能階等距，而且永遠拉不斷。真實的鍵（<b>anharmonic</b>）越往上能階越密，能量夠大就斷掉（dissociation）。</p>
+<h4>③ 有幾種振動</h4>
+<p>N 個原子有 3N 種運動，扣掉整體平移 3 種、轉動 3 種，剩 3N − 6。直線分子繞自己的軸轉不算，只扣 2 種轉動，所以是 3N − 5。CO₂ 是直線，3×3 − 5 = 4；H₂O 是彎的，3×3 − 6 = 3。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① ν<sub>m</sub> = (1/2π)√(k/m). k: force constant; m: (reduced) mass.</p><p>② <b>Harmonic:</b> the energy levels are <b>equally spaced</b>, and the bond never breaks. <b>Anharmonic:</b> the spacing becomes <b>smaller at higher energy</b>, and the bond can <b>dissociate</b>.</p><p>③ Vibrational degrees of freedom: <b>3N − 5</b> for linear molecules, <b>3N − 6</b> for nonlinear molecules. Example: CO₂ has 4, H₂O has 3.</p></div>
+<p class="mem"><b>記法</b>理想：等距、不斷。真實：越高越密、會斷。</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>In a harmonic oscillator, the energy levels are <button type="button" class="bl" aria-label="顯示答案"><span>equally spaced</span></button>.</li><li>In an anharmonic oscillator, the spacing becomes <button type="button" class="bl" aria-label="顯示答案"><span>smaller</span></button> at higher energy, and the bond can <button type="button" class="bl" aria-label="顯示答案"><span>dissociate</span></button>.</li><li>Linear: <button type="button" class="bl" aria-label="顯示答案"><span>3N − 5</span></button>. Nonlinear: <button type="button" class="bl" aria-label="顯示答案"><span>3N − 6</span></button>.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/notes_s005.webp" target="_blank"><img src="slides/notes_s005.webp" loading="lazy" alt="講義圖 notes_s005" width="900" height="696"></a><a href="slides/notes_s006.webp" target="_blank"><img src="slides/notes_s006.webp" loading="lazy" alt="講義圖 notes_s006" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q18">更詳細的解說</a></p>
+</article><h1 class="cht" id="ch6">CH6 熱分析</h1><article class="q" id="g07">
+<header><p class="meta"><b>第 7 課</b><span class="chip star">★ 老師標記</span><span>CH6 星號 p.5–7</span></p><h2>熱天平回到水平，怎麼知道少了多少質量</h2></header>
+<div class="ask"><p lang="en">Explain the mechanism and function of a thermobalance in thermogravimetric analysis (TGA), including its null-balance feedback system and design requirements.</p><p>說明熱重分析中熱天平的功能、歸零回授機制與設計要求。</p></div>
+<div class="teach"><p>熱重分析（TGA）用熱天平（thermobalance）在控制氣氛下邊加熱邊秤重，看樣品在哪個溫度開始變輕。</p>
+<div class="ga" data-anim="tga"></div>
+<h4>① 哪裡要隔熱</h4>
+<p>樣品盤 B 放在加熱爐（furnace）裡，其餘天平機構都要和爐子<b>熱隔離</b>。常用樣品量是 1–100 mg，質量只變 0.1 μg 也能測到。</p>
+<h4>② 怎麼拉回水平</h4>
+<p>樣品變輕，橫樑（beam）A 的樣品端翹起。另一端的遮光片（light shutter）擋住部分光，兩顆光電二極體（photodiodes）D 受光不同，電流就不一樣。</p>
+<p>放大器 G 把電流差放大，送到永久磁鐵 F 內的線圈（coil）E。磁力把橫樑拉回原位，這叫<b>歸零回授</b>（null-balance feedback）。</p>
+<h4>③ 回到水平後讀什麼</h4>
+<p>失重越多，維持水平所需的電流改變越大，兩者成正比。H、I 把電流換算成質量，J 畫出質量對溫度的曲線。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① A thermobalance records <b>mass versus temperature</b> in a controlled atmosphere, usually with 1–100 mg samples and 0.1 μg sensitivity. Keep the pan in the furnace and <b>thermally isolate</b> the rest of the balance.</p><p>② Mass loss tilts beam A, so a shutter blocks light to one of two <b>photodiodes</b> (D). Amplifier G sends the signal to coil E in magnet F to restore the <b>null position</b>.</p><p>③ The change in <b>coil current</b> is proportional to the mass change. H and I convert the signal to mass for the plot at J.</p></div>
+<p class="mem"><b>記法</b>樣品端翹起，遮光讓電流失衡，線圈拉平後讀電流。</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>A thermobalance records <button type="button" class="bl" aria-label="顯示答案"><span>mass versus temperature</span></button>.</li><li>Keep the pan in the furnace and <button type="button" class="bl" aria-label="顯示答案"><span>thermally isolate</span></button> the rest of the balance.</li><li>The shutter blocks light to one of two <button type="button" class="bl" aria-label="顯示答案"><span>photodiodes</span></button>.</li><li>The coil restores the <button type="button" class="bl" aria-label="顯示答案"><span>null position</span></button>.</li><li>The change in <button type="button" class="bl" aria-label="顯示答案"><span>coil current</span></button> is proportional to the mass change.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch6_s005.webp" target="_blank"><img src="slides/ch6_s005.webp" loading="lazy" alt="講義圖 ch6_s005" width="900" height="696"></a><a href="slides/ch6_s006.webp" target="_blank"><img src="slides/ch6_s006.webp" loading="lazy" alt="講義圖 ch6_s006" width="900" height="696"></a><a href="slides/ch6_s007.webp" target="_blank"><img src="slides/ch6_s007.webp" loading="lazy" alt="講義圖 ch6_s007" width="900" height="696"></a><a href="slides/ch6_s003.webp" target="_blank"><img src="slides/ch6_s003.webp" loading="lazy" alt="講義圖 ch6_s003" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q06">更詳細的解說</a></p>
+</article><article class="q" id="g08">
+<header><p class="meta"><b>第 8 課</b><span class="chip star">★ 老師標記</span><span>CH6 星號 p.18–20</span></p><h2>DTA 怎麼看樣品比參考物熱還是冷</h2></header>
+<div class="ask"><p lang="en">Describe the principle and apparatus of differential thermal analysis (DTA), including ΔT = Ts − Tr and the roles of the sample and reference thermocouples (Es and ΔE).</p><p>說明示差熱分析的原理與裝置，並解釋溫差的定義和兩側熱電偶訊號的用途。</p></div>
+<div class="teach"><p>示差熱分析（DTA）把樣品和惰性參考物（inert reference）放在同一座爐裡升溫，比較兩邊的溫度。</p>
+<div class="ga" data-anim="dta"></div>
+<h4>① 誰減誰</h4>
+<p>樣品溫度是 T<sub>s</sub>，參考物溫度是 T<sub>r</sub>。溫差 <b>ΔT = T<sub>s</sub> − T<sub>r</sub></b>。結晶放熱，樣品比較熱，溫差為正。熔化吸熱，樣品升溫暫停，落後參考物，溫差為負。</p>
+<h4>② 兩個電壓各畫哪一軸</h4>
+<p>熱電偶（thermocouple，TC）把溫度變成電壓。樣品電壓 E<sub>s</sub> 讓電腦調整爐電流，控制線性升溫，也換算成<b>橫軸 T<sub>s</sub></b>。兩側的電壓差 ΔE 經放大後換算成<b>縱軸 ΔT</b>。</p>
+<h4>③ 圖上為什麼有三組 TC</h4>
+<p>樣品和參考物各一組，第三組監測爐溫。爐外有隔熱罩和冷卻夾套。DTA 量溫差，主要用來<b>定性</b>（qualitative）判斷在哪個溫度發生轉變。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① A sample and an <b>inert reference</b> are heated in one furnace, and <b>ΔT = Ts − Tr</b> is plotted against Ts. Crystallization gives a positive peak and melting gives a negative peak.</p><p>② The sample thermocouple voltage <b>Es</b> controls linear heating and gives <b>Ts</b> on the x-axis. Amplify the voltage difference <b>ΔE</b> to obtain <b>ΔT</b> on the y-axis.</p><p>③ The furnace has a heat shield, a cooling jacket and <b>three thermocouples</b> for the sample, reference and furnace. DTA is mainly <b>qualitative</b>.</p></div>
+<p class="mem"><b>記法</b>樣品減參考，放熱正、吸熱負。Es 控溫兼畫橫軸，ΔE 放大畫縱軸。</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>Heat the sample and an <button type="button" class="bl" aria-label="顯示答案"><span>inert reference</span></button> in one furnace.</li><li>Plot <button type="button" class="bl" aria-label="顯示答案"><span>ΔT = Ts − Tr</span></button> against Ts.</li><li>The sample voltage <button type="button" class="bl" aria-label="顯示答案"><span>Es</span></button> controls linear heating and gives <button type="button" class="bl" aria-label="顯示答案"><span>Ts</span></button> on the x-axis.</li><li>Amplify <button type="button" class="bl" aria-label="顯示答案"><span>ΔE</span></button> to obtain <button type="button" class="bl" aria-label="顯示答案"><span>ΔT</span></button> on the y-axis.</li><li>DTA is mainly <button type="button" class="bl" aria-label="顯示答案"><span>qualitative</span></button>.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch6_s018.webp" target="_blank"><img src="slides/ch6_s018.webp" loading="lazy" alt="講義圖 ch6_s018" width="900" height="696"></a><a href="slides/ch6_s019.webp" target="_blank"><img src="slides/ch6_s019.webp" loading="lazy" alt="講義圖 ch6_s019" width="900" height="696"></a><a href="slides/ch6_s020.webp" target="_blank"><img src="slides/ch6_s020.webp" loading="lazy" alt="講義圖 ch6_s020" width="900" height="696"></a><a href="slides/ch6_s024.webp" target="_blank"><img src="slides/ch6_s024.webp" loading="lazy" alt="講義圖 ch6_s024" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q07">更詳細的解說</a></p>
+</article><article class="q" id="g09">
+<header><p class="meta"><b>第 9 課</b><span class="chip star">★★★ 老師標記</span><span>CH6 三顆星 p.21、原理 p.22</span></p><h2>三顆星必畫的高分子熱分析圖</h2></header>
+<div class="ask"><p lang="en">Sketch a typical differential thermogram (DTA curve) of a polymer heated from room temperature to decomposition. Label Tg, Tc, Tm, oxidation, and decomposition, and explain each feature.</p><p>畫出高分子從室溫加熱到分解的典型 DTA 曲線，標出並解釋五個特徵。</p></div>
+<div class="teach"><p>畫 p.21 時，橫軸往右升溫，縱軸是樣品減參考物的溫差 ΔT。先標好<b>放熱（exothermic）向上，吸熱（endothermic）向下</b>。</p>
+<div class="ga" data-anim="thermogram"></div>
+<h4>① 玻璃轉移溫度 T<sub>g</sub> 為什麼只有階梯</h4>
+<p>玻璃轉移（glass transition）時，非晶區的鏈段開始一起移動，材料從硬的玻璃態變成柔軟的橡膠態。熱容（heat capacity）改變，基線往下移。焓變 ΔH 為零，所以<b>沒有峰</b>。</p>
+<h4>② 結晶溫度 T<sub>c</sub> 畫上峰</h4>
+<p>鏈段能動了，就能排成規則晶體。結晶（crystallization）會放熱，樣品比參考物熱。</p>
+<h4>③ 熔化溫度 T<sub>m</sub> 畫下谷</h4>
+<p>晶體要吸熱才能熔化（melting），鏈段又變得雜亂，樣品比參考物冷。</p>
+<h4>④ 高溫區還有兩件事</h4>
+<p>空氣中會氧化（oxidation）放熱，換成氮氣就沿虛線走平。再升溫，長鏈分解（decomposition）成小段。<mark>這張圖的分解往下畫</mark>，實際方向要看反應。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① Plot ΔT against temperature with <b>exothermic</b> peaks up and <b>endothermic</b> peaks down. At <b>Tg</b> (glass transition), heat capacity changes as the polymer becomes rubbery, giving a downward step but <b>no peak</b> (ΔH = 0).</p><p>② At <b>Tc</b> (crystallization), chains form crystals and <b>release heat</b> (Ts &gt; Tr). The peak points up.</p><p>③ At <b>Tm</b> (melting), crystals <b>absorb heat</b> (Ts &lt; Tr). The peak points down.</p><p>④ <b>Oxidation</b> gives an upward peak in air and a flat dashed line in nitrogen. <b>Decomposition</b> goes downward in this example.</p></div>
+<p class="mem"><b>記法</b>玻璃下一階，結晶上、熔化下，空氣再上、氮氣走平，最後分解往下。</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>Plot <button type="button" class="bl" aria-label="顯示答案"><span>exothermic</span></button> peaks up and <button type="button" class="bl" aria-label="顯示答案"><span>endothermic</span></button> peaks down.</li><li>At Tg, heat capacity changes, giving a downward step but <button type="button" class="bl" aria-label="顯示答案"><span>no peak</span></button>.</li><li>At Tc, chains form crystals and <button type="button" class="bl" aria-label="顯示答案"><span>release heat</span></button>.</li><li>At Tm, crystals <button type="button" class="bl" aria-label="顯示答案"><span>absorb heat</span></button>.</li><li><button type="button" class="bl" aria-label="顯示答案"><span>Oxidation</span></button> gives an upward peak in air and a flat dashed line in <button type="button" class="bl" aria-label="顯示答案"><span>nitrogen</span></button>.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch6_s021.webp" target="_blank"><img src="slides/ch6_s021.webp" loading="lazy" alt="講義圖 ch6_s021" width="900" height="696"></a><a href="slides/ch6_s022.webp" target="_blank"><img src="slides/ch6_s022.webp" loading="lazy" alt="講義圖 ch6_s022" width="900" height="696"></a><a href="slides/ch6_s018.webp" target="_blank"><img src="slides/ch6_s018.webp" loading="lazy" alt="講義圖 ch6_s018" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q08">更詳細的解說</a></p>
+</article><article class="q" id="g10">
+<header><p class="meta"><b>第 10 課</b><span class="chip star">★ 老師標記</span><span>CH6 星號 p.26–27</span></p><h2>DSC 怎麼用兩種方法量熱流</h2></header>
+<div class="ask"><p lang="en">Explain the principle and instrumentation of power-compensated DSC, and compare it with DTA and heat-flux DSC.</p><p>說明功率補償式 DSC 的原理與構造，並和 DTA、熱通量式 DSC 比較。</p></div>
+<div class="teach"><p>示差掃描熱量法（DSC）量樣品和參考物的熱流（heat flow）差。切換兩種儀器，看樣品熔化時，哪一種能讓兩邊維持同溫。</p>
+<div class="ga" data-anim="dsc"></div>
+<h4>① 功率補償式怎麼維持同溫</h4>
+<p>功率補償式（power-compensated）把兩個獨立的小加熱器裝在控溫熱沉（heat sink）上，用鉑電阻溫度計分別量樣品溫度 T<sub>s</sub> 和參考物溫度 T<sub>r</sub>。</p>
+<p>熔化時多給樣品一些功率，維持 <b>T<sub>s</sub> = T<sub>r</sub></b>，記下兩邊的功率差。小加熱器反應快、解析度高，靈敏度比熱通量式低。</p>
+<h4>② 和 DTA 差在哪裡</h4>
+<p>DTA 看溫差，找出何時熔化。DSC 量熱流差，能<b>定量</b>（quantitative）算出熔化吸了多少熱。</p>
+<h4>③ 熱通量式怎麼用一座爐子量熱</h4>
+<p>熱通量式（heat-flux）讓熱經過同一塊康銅盤（constantan disk）傳到兩側。盤下的 Chromel–康銅熱電偶測溫差，經校正換算成熱流差。另一個 Chromel–alumel 接點估算樣品溫度。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① <b>Power-compensated DSC</b> uses two independent heaters and Pt resistance thermometers in a heat sink to keep <b>Ts = Tr</b> and record the power difference. It has a faster response and higher resolution but lower sensitivity than heat-flux DSC.</p><p>② DTA measures <b>temperature difference</b> and is mainly qualitative. DSC measures <b>heat flow difference</b> and is quantitative.</p><p>③ <b>Heat-flux DSC</b> uses one heater and a <b>constantan disk</b>. Chromel–constantan thermocouples give the temperature difference used to calculate heat flow, and a Chromel–alumel junction gives Ts.</p></div>
+<p class="mem"><b>記法</b>雙爐補功率讓兩邊同溫，單爐靠康銅盤把溫差換成熱流。</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>Power-compensated DSC uses <button type="button" class="bl" aria-label="顯示答案"><span>two independent heaters</span></button> to keep <button type="button" class="bl" aria-label="顯示答案"><span>Ts = Tr</span></button>.</li><li>It records the <button type="button" class="bl" aria-label="顯示答案"><span>power difference</span></button>.</li><li>DTA measures <button type="button" class="bl" aria-label="顯示答案"><span>temperature difference</span></button> and DSC measures <button type="button" class="bl" aria-label="顯示答案"><span>heat flow difference</span></button>.</li><li>Heat-flux DSC uses <button type="button" class="bl" aria-label="顯示答案"><span>one heater</span></button> and a <button type="button" class="bl" aria-label="顯示答案"><span>constantan disk</span></button>.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch6_s026.webp" target="_blank"><img src="slides/ch6_s026.webp" loading="lazy" alt="講義圖 ch6_s026" width="900" height="696"></a><a href="slides/ch6_s027.webp" target="_blank"><img src="slides/ch6_s027.webp" loading="lazy" alt="講義圖 ch6_s027" width="900" height="696"></a><a href="slides/ch6_s024.webp" target="_blank"><img src="slides/ch6_s024.webp" loading="lazy" alt="講義圖 ch6_s024" width="900" height="696"></a><a href="slides/ch6_s029.webp" target="_blank"><img src="slides/ch6_s029.webp" loading="lazy" alt="講義圖 ch6_s029" width="900" height="696"></a><a href="slides/ch6_s030.webp" target="_blank"><img src="slides/ch6_s030.webp" loading="lazy" alt="講義圖 ch6_s030" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q09">更詳細的解說</a></p>
+</article><article class="q" id="g11">
+<header><p class="meta"><b>第 11 課</b><span class="chip star">★ 老師標記</span><span>CH6 星號 p.37、結晶度 p.39</span></p><h2>用銦校正 DSC，怎麼算出 PET 的結晶度</h2></header>
+<div class="ask"><p lang="en">How is a DSC instrument calibrated for baseline, heat flow, and temperature? How is the cell constant used to calculate enthalpy of fusion (ΔHf) and polymer crystallinity?</p><p>DSC 如何校正基線、熱流和溫度？如何用儀器常數計算熔化焓和高分子結晶度？</p></div>
+<div class="teach"><p>DSC 用熔化峰的<b>面積</b>算吸了多少熱，再和完全結晶的同種材料比較，就能算出樣品有幾成是晶體。</p>
+<div class="ga" data-anim="calib"></div>
+<h4>① 校正基線，兩邊都不放盤</h4>
+<p>先掃過要測的溫區。電腦記下基線（baseline）的斜率和偏移，之後從每次量測中扣掉。</p>
+<h4>② 校正熱流，這次要放空參考盤</h4>
+<p>樣品盤放已知質量的銦（indium）。把熔化峰面積和銦已知的熔化熱對照，得到<b>儀器常數</b>（cell constant）。樣品的峰面積乘上這個常數，再除以樣品質量，就是每克熔化焓（enthalpy of fusion）ΔH<sub>f</sub>。</p>
+<h4>③ 同一次掃描也能校正溫度</h4>
+<p>用銦的已知熔點校正溫度軸。溫區很寬時，要用多種標準品。</p>
+<h4>④ 分母要用完全結晶的 PET</h4>
+<p>sample 指樣品，crystal 指同種材料完全結晶時的狀態。兩者的熔化焓都用 J/g。代入詳解卡的 PET 例子：</p>
+<p class="eq">結晶分率（fractional crystallinity）<br>= (ΔH<sub>f</sub>)<sub>sample</sub> / (ΔH<sub>f</sub>)<sub>crystal</sub><br>= 42.0 / 140 = 0.300 = <b>30.0%</b></p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① Run the <b>baseline</b> with <b>no pans</b>. Store the slope and offset and subtract them from later runs.</p><p>② Melt a known mass of <b>indium</b> against an <b>empty reference pan</b>. Use its peak area and known heat of fusion to find the <b>cell constant</b>.</p><p>③ Use the <b>melting point</b> of indium to calibrate temperature. Use several standards for a wider range.</p><p>④ Multiply the sample peak area by the cell constant and divide by sample mass to get ΔHf in J/g. <b>Fractional crystallinity</b> = (ΔHf)sample / (ΔHf)crystal = 42.0 / 140 = <b>30.0%</b> for PET.</p></div>
+<p class="mem"><b>記法</b>基線無盤，銦對空盤。面積校熱流，熔點校溫度，樣品除以全晶。</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>Run the baseline with <button type="button" class="bl" aria-label="顯示答案"><span>no pans</span></button>.</li><li>Melt <button type="button" class="bl" aria-label="顯示答案"><span>indium</span></button> against an <button type="button" class="bl" aria-label="顯示答案"><span>empty reference pan</span></button> to find the <button type="button" class="bl" aria-label="顯示答案"><span>cell constant</span></button>.</li><li>Use the <button type="button" class="bl" aria-label="顯示答案"><span>melting point</span></button> of indium to calibrate temperature.</li><li>Multiply the sample peak area by the cell constant and divide by <button type="button" class="bl" aria-label="顯示答案"><span>sample mass</span></button>.</li><li>For PET, 42.0 / 140 = <button type="button" class="bl" aria-label="顯示答案"><span>30.0%</span></button>.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch6_s037.webp" target="_blank"><img src="slides/ch6_s037.webp" loading="lazy" alt="講義圖 ch6_s037" width="900" height="696"></a><a href="slides/ch6_s039.webp" target="_blank"><img src="slides/ch6_s039.webp" loading="lazy" alt="講義圖 ch6_s039" width="900" height="696"></a><a href="slides/ch6_s036.webp" target="_blank"><img src="slides/ch6_s036.webp" loading="lazy" alt="講義圖 ch6_s036" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q10">更詳細的解說</a></p>
+</article><article class="q" id="g12">
+<header><p class="meta"><b>第 12 課</b><span class="chip past">考古題</span><span>考古卷一（六）10%</span></p><h2>MDSC 比 DSC 多了什麼</h2></header>
+<div class="ask"><p lang="en">Please write the mechanism of modulated DSC (MDSC) and explain the difference in MDSC signal compared to that of traditional DSC.</p><p>請寫出調變式 DSC（MDSC）的機制，並說明它的訊號和傳統 DSC 有什麼不同。</p></div>
+<div class="teach"><p>DSC 量到的<b>熱流</b>（heat flow）其實是兩件事加在一起：</p>
+<p class="eq">dH/dt = C<sub>p</sub> (dT/dt) + f(T, t)</p>
+<p>前項是<b>熱容</b> C<sub>p</sub> 乘上升溫速率，讓樣品升溫本來就要給的熱。後項是<b>動力學</b>（kinetic），樣品自己在變化，例如結晶、硬化。</p>
+<div class="ga" data-anim="mdsc"></div>
+<h4>① 怎麼做：升溫時加正弦波</h4>
+<p>升溫速率忽快忽慢，熱容那項就跟著起伏；結晶這類變化通常跟不上。</p>
+<h4>② 怎麼分：用傅立葉轉換拆成兩條</h4>
+<p>跟著起伏的叫 <b>reversing</b>（熱容），剩下的叫 <b>nonreversing</b>（動力學）。</p>
+<h4>③ 訊號差在哪：一條變三條</h4>
+<p>傳統 DSC 只有 total 一條，兩件事同時發生就很難分開。MDSC 看得出 T<sub>g</sub> 通常只在 reversing。</p>
+<p class="nt">放熱峰在講義的圖上約 135 °C，內文寫 150 °C，以圖為準。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① MDSC <b>adds a sine wave to the linear temperature ramp</b>. This produces small heating and cooling cycles.</p><p>② A <b>Fourier transform</b> separates the total heat flow into two signals: <b>reversing</b> (heat capacity) and <b>nonreversing</b> (kinetic processes).</p><p>③ Traditional DSC gives only the <b>total heat flow</b>, so overlapping transitions are hard to separate. In MDSC, <b>T<sub>g</sub></b> usually appears only in the reversing signal. <b>Exothermic or endothermic</b> events may appear in either or both signals.</p></div>
+<p class="mem"><b>記法</b>add（加正弦波）→ separate（拆兩條）→ compare（一條對三條）</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>MDSC adds a <button type="button" class="bl" aria-label="顯示答案"><span>sine wave</span></button> to the linear temperature ramp.</li><li>A <button type="button" class="bl" aria-label="顯示答案"><span>Fourier transform</span></button> separates the total heat flow into <button type="button" class="bl" aria-label="顯示答案"><span>reversing</span></button> (heat capacity) and <button type="button" class="bl" aria-label="顯示答案"><span>nonreversing</span></button> (kinetic processes) signals.</li><li>T<sub>g</sub> usually appears only in the <button type="button" class="bl" aria-label="顯示答案"><span>reversing</span></button> signal.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch6_s031.webp" target="_blank"><img src="slides/ch6_s031.webp" loading="lazy" alt="講義圖 ch6_s031" width="900" height="696"></a><a href="slides/ch6_s033.webp" target="_blank"><img src="slides/ch6_s033.webp" loading="lazy" alt="講義圖 ch6_s033" width="900" height="696"></a><a href="slides/ch6_s034.webp" target="_blank"><img src="slides/ch6_s034.webp" loading="lazy" alt="講義圖 ch6_s034" width="900" height="696"></a><a href="slides/ch6_s035.webp" target="_blank"><img src="slides/ch6_s035.webp" loading="lazy" alt="講義圖 ch6_s035" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q11">更詳細的解說</a></p>
+</article><h1 class="cht" id="ch7">CH7 質譜</h1><article class="q" id="g13">
+<header><p class="meta"><b>第 13 課</b><span class="chip star">★ 老師標記</span><span>CH7-1 星號 p.11、12、15、20 ＋ 筆記 p.7</span></p><h2>EI 怎麼把分子打成離子</h2></header>
+<div class="ask"><p lang="en">Explain the mechanism, typical reactions, advantages, and disadvantages of electron ionization (EI), and distinguish between a collision product peak and an isotope peak.</p><p>說明電子游離的機制、典型反應與優缺點，並區分碰撞產物峰和同位素峰。</p></div>
+<div class="teach"><p>質譜法（mass spectrometry）先讓分子帶電，這一步叫游離（ionization）。分析器依<b>質荷比（mass-to-charge ratio）</b>把離子分開，再由偵測器量出各組的訊號強度。質荷比寫成 m/z，就是離子的質量 m 除以電荷數 z，帶兩個正電就除以 2。</p>
+<div class="ga" data-anim="ei"></div>
+<h4>① 電子從哪裡來</h4>
+<p>電子游離（electron ionization，EI）用加熱的鎢或錸燈絲（filament）放出電子 e⁻。電子經約 70 V 加速，帶著約 70 eV 的動能垂直撞上氣態分子 M。M 被打掉一個電子，連同入射的那個，共有兩個電子離開。</p>
+<p class="eq">M + e⁻ → M·⁺ + 2e⁻</p>
+<h4>② 分子離子怎麼碎</h4>
+<p>分子離子（molecular ion）M·⁺ 帶一個正電，點代表未成對電子。EI 給的能量高，屬於<b>硬游離（hard ionization）</b>。離子可直接碎裂（fragmentation），也可能先重排或碰撞再碎裂。推斥極（repeller）把正離子推向負極板的開口，送進分析器。</p>
+<h4>③ 碎片多有好有壞</h4>
+<p>約百萬分之一的分子游離，但離子電流大，靈敏度高。碎片有助判斷結構，分子離子峰卻可能消失。樣品要能揮發且小於約 10³ Da，氣化時還可能熱分解。</p>
+<h4>④ 多 1 的峰怎麼認</h4>
+<p>調高樣品壓力，看 M+1 峰和分子離子峰的高度比。離子撞上分子取得氫是二級反應，產生的<b>碰撞產物峰（collision product peak）</b>比例會升高。<b>同位素峰（isotope peak）</b>取決於天然豐度，比例不變。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① In EI, electrons from a heated W/Re <b>filament</b> are accelerated through about <b>70 V</b>. They strike gas molecules at right angles: M + e⁻ → M·⁺ + 2e⁻.</p><p>② EI is <b>hard ionization</b>. The molecular ion can fragment directly or after <b>rearrangement</b> or a <b>collision</b>.</p><p>③ EI gives <b>high sensitivity</b> and many fragments for structure identification, but the molecular ion peak may disappear. It needs <b>volatile</b> samples below about 10³ Da, which may break down on heating.</p><p>④ A <b>collision product peak</b> such as (M+H)⁺ comes from a second-order reaction, so its relative height rises with pressure. An <b>isotope peak</b> depends on natural abundance, so its relative height is <b>pressure-independent</b>.</p></div>
+<p class="mem"><b>記法</b>一個電子進，兩個電子出。加壓後看峰高比，碰撞升、同位素不變。</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>Electrons from a heated <button type="button" class="bl" aria-label="顯示答案"><span>filament</span></button> are accelerated through about <button type="button" class="bl" aria-label="顯示答案"><span>70 V</span></button>.</li><li>EI is <button type="button" class="bl" aria-label="顯示答案"><span>hard ionization</span></button> and may cause <button type="button" class="bl" aria-label="顯示答案"><span>rearrangement</span></button> before fragmentation.</li><li>EI gives <button type="button" class="bl" aria-label="顯示答案"><span>high sensitivity</span></button> but needs <button type="button" class="bl" aria-label="顯示答案"><span>volatile</span></button> samples.</li><li>The relative height of a <button type="button" class="bl" aria-label="顯示答案"><span>collision product peak</span></button> rises with pressure.</li><li>The relative height of an <button type="button" class="bl" aria-label="顯示答案"><span>isotope peak</span></button> is <button type="button" class="bl" aria-label="顯示答案"><span>pressure-independent</span></button>.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch7a_s011.webp" target="_blank"><img src="slides/ch7a_s011.webp" loading="lazy" alt="講義圖 ch7a_s011" width="900" height="696"></a><a href="slides/ch7a_s012.webp" target="_blank"><img src="slides/ch7a_s012.webp" loading="lazy" alt="講義圖 ch7a_s012" width="900" height="696"></a><a href="slides/ch7a_s015.webp" target="_blank"><img src="slides/ch7a_s015.webp" loading="lazy" alt="講義圖 ch7a_s015" width="900" height="696"></a><a href="slides/ch7a_s019.webp" target="_blank"><img src="slides/ch7a_s019.webp" loading="lazy" alt="講義圖 ch7a_s019" width="900" height="696"></a><a href="slides/ch7a_s020.webp" target="_blank"><img src="slides/ch7a_s020.webp" loading="lazy" alt="講義圖 ch7a_s020" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q12">更詳細的解說</a></p>
+</article><article class="q" id="g14">
+<header><p class="meta"><b>第 14 課</b><span class="chip star">★ 老師標記</span><span>CH7-1 星號 p.21–26（p.22 手寫「尖端放電」）</span></p><h2>CI、FI、FD 怎麼讓分子少碎一點</h2></header>
+<div class="ask"><p lang="en">Compare chemical ionization (CI), field ionization (FI), and field desorption (FD), and explain the differences among the EI, FI, and FD mass spectra of glutamic acid (M = 147).</p><p>比較化學游離、場游離和場脫附，並解釋麩胺酸（M = 147）的 EI、FI、FD 質譜有何差異。</p></div>
+<div class="teach"><p>軟游離（soft ionization）讓分子帶電時少斷幾個鍵，方便找出分子量。切換麩胺酸（glutamic acid）的三張譜，看看最高的峰，也就是基峰（base peak），落在哪裡。</p>
+<div class="ga" data-anim="soft"></div>
+<h4>① CI 先讓試劑氣體帶電</h4>
+<p>化學游離（chemical ionization）先用電子打大量甲烷，經反應產生 CH₅⁺ 和 C₂H₅⁺。它們把質子交給氣態分子 M，得到 <b>(M+H)⁺</b>，這叫質子轉移（proton transfer）。若樣品失去氫負離子，則得到 (M−H)⁺。</p>
+<h4>② FI 讓氣體靠近尖端</h4>
+<p>場游離（field ionization）在碳微尖端加 10–20 kV，電場集中到約 10⁸ V/cm。記住老師寫的<b>尖端放電（tip discharge）</b>。電子靠量子穿隧（quantum tunneling）從氣態分子移到尖端，分子振動增加很少。</p>
+<h4>③ FD 把樣品塗上去</h4>
+<p>場脫附（field desorption）把液體或固體塗在多尖端發射器上，強電場讓離子直接離開表面。必要時稍微加熱，適合不易揮發或怕熱的樣品。</p>
+<h4>④ 同一個分子，三種基峰</h4>
+<p>EI 碎片最多，<b>84</b> 最高，147 幾乎消失。FI 以脫水再加質子的 <b>130</b> 為主，也看得到 148。FD 幾乎只剩加一個質子的 <b>148</b> 和小小的 149 同位素峰。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① In <b>CI</b>, excess methane acts as a <b>reagent gas</b> and forms CH₅⁺ and C₂H₅⁺. They react with gas molecules by <b>proton transfer</b> to give (M+H)⁺ or by hydride transfer to give (M−H)⁺, with few fragments.</p><p>② In <b>FI</b>, 10–20 kV creates a strong field (10⁸ V/cm) at carbon tips (<b>tip discharge</b>). The tips remove electrons from gas molecules by <b>quantum tunneling</b> with little fragmentation.</p><p>③ In <b>FD</b>, the sample is <b>coated on the emitter</b>. A strong field releases ions directly from nonvolatile or heat-sensitive samples.</p><p>④ For glutamic acid, <b>EI</b> gives many fragments (base peak <b>84</b>, almost no 147). <b>FI</b> gives a base peak at <b>130</b> and a small peak at 148, while <b>FD</b> gives mainly (M+H)⁺ at <b>148</b> and an isotope peak at 149.</p></div>
+<p class="mem"><b>記法</b>CI 交質子，FI 抽電子，FD 塗尖端。麩胺酸 EI、FI、FD 的基峰依序是 84、130、148。</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>CI gives (M+H)⁺ by <button type="button" class="bl" aria-label="顯示答案"><span>proton transfer</span></button>.</li><li>In FI, tips remove electrons by <button type="button" class="bl" aria-label="顯示答案"><span>quantum tunneling</span></button>.</li><li>In FD, the sample is <button type="button" class="bl" aria-label="顯示答案"><span>coated on the emitter</span></button>.</li><li>The base peaks for EI, FI and FD are <button type="button" class="bl" aria-label="顯示答案"><span>84</span></button>, <button type="button" class="bl" aria-label="顯示答案"><span>130</span></button> and <button type="button" class="bl" aria-label="顯示答案"><span>148</span></button>, respectively.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch7a_s021.webp" target="_blank"><img src="slides/ch7a_s021.webp" loading="lazy" alt="講義圖 ch7a_s021" width="900" height="696"></a><a href="slides/ch7a_s022.webp" target="_blank"><img src="slides/ch7a_s022.webp" loading="lazy" alt="講義圖 ch7a_s022" width="900" height="696"></a><a href="slides/ch7a_s024.webp" target="_blank"><img src="slides/ch7a_s024.webp" loading="lazy" alt="講義圖 ch7a_s024" width="900" height="696"></a><a href="slides/ch7a_s025.webp" target="_blank"><img src="slides/ch7a_s025.webp" loading="lazy" alt="講義圖 ch7a_s025" width="900" height="696"></a><a href="slides/ch7a_s026.webp" target="_blank"><img src="slides/ch7a_s026.webp" loading="lazy" alt="講義圖 ch7a_s026" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q13">更詳細的解說</a></p>
+</article><article class="q" id="g15">
+<header><p class="meta"><b>第 15 課</b><span class="chip star">★ 老師標記</span><span>CH7-1 星號 p.27–31、33 ＋ 筆記 p.8</span></p><h2>MALDI 和 FAB 怎麼保住大分子</h2></header>
+<div class="ask"><p lang="en">Describe the mechanisms, matrices, and applications of MALDI and fast atom bombardment (FAB), and explain why both are soft ionization methods suitable for large polar biomolecules.</p><p>說明 MALDI 和快速原子撞擊的機制、基質與應用。為什麼這兩種軟游離法適合大型極性生物分子？</p></div>
+<div class="teach"><p>這兩種方法都把少量分析物（analyte）分散在大量基質（matrix）裡，讓分子從表面離開並帶電。看圖時先找 M，再看打到基質的是光還是原子。</p>
+<div class="ga" data-anim="maldi"></div>
+<h4>① MALDI 用光打基質</h4>
+<p>基質輔助雷射脫附游離（matrix-assisted laser desorption/ionization）先讓樣品和吸光的菸鹼酸（nicotinic acid）在金屬板上共結晶。脈衝雷射（如 337 nm 氮氣雷射）打到基質，基質吸光後帶著分析物一起脫附。</p>
+<p>在表面上方的離子羽流（ion plume）裡，帶質子的基質可把 H⁺ 交給 M。離子進入飛行時間（time-of-flight，TOF）分析器，能測到像 IgG 抗體這樣的大分子，講義的單價峰在 149,190。</p>
+<h4>② FAB 用中性原子撞液面</h4>
+<p>快速原子撞擊（fast atom bombardment）把樣品溶在黏稠的甘油（glycerol）裡。氬或氙先游離，加速到數 keV 再中和。高速原子撞上液面，濺射（sputter）出正、負離子。液體還能填回撞出的凹洞。</p>
+<h4>③ 為什麼都很溫和</h4>
+<p>基質承受大部分能量，樣品不用先加熱氣化，碎片少，所以適合怕熱、極性高的生物大分子。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① In <b>MALDI</b>, the sample co-crystallizes with a light-absorbing matrix such as <b>nicotinic acid</b>. A <b>pulsed laser</b> causes desorption and proton transfer in the plume, and TOF measures large ions such as IgG.</p><p>② In <b>FAB</b>, Ar or Xe ions are accelerated to several keV and neutralized. Fast <b>neutral atoms</b> hit the sample in liquid <b>glycerol</b> and sputter positive and negative ions.</p><p>③ Both are <b>soft</b> methods with <b>no prior vaporization</b> by heat. Large polar biomolecules give few fragments.</p></div>
+<p class="mem"><b>記法</b>MALDI 讓基質吸光再交質子，FAB 用中性原子撞甘油。兩者都省去先加熱氣化。</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>A <button type="button" class="bl" aria-label="顯示答案"><span>pulsed laser</span></button> excites a matrix such as <button type="button" class="bl" aria-label="顯示答案"><span>nicotinic acid</span></button> in MALDI.</li><li>The sample gains a proton by <button type="button" class="bl" aria-label="顯示答案"><span>proton transfer</span></button> in the plume.</li><li>In FAB, fast <button type="button" class="bl" aria-label="顯示答案"><span>neutral atoms</span></button> hit the sample in liquid <button type="button" class="bl" aria-label="顯示答案"><span>glycerol</span></button>.</li><li>Both are <button type="button" class="bl" aria-label="顯示答案"><span>soft</span></button> methods with <button type="button" class="bl" aria-label="顯示答案"><span>no prior vaporization</span></button> by heat.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch7a_s027.webp" target="_blank"><img src="slides/ch7a_s027.webp" loading="lazy" alt="講義圖 ch7a_s027" width="900" height="696"></a><a href="slides/ch7a_s028.webp" target="_blank"><img src="slides/ch7a_s028.webp" loading="lazy" alt="講義圖 ch7a_s028" width="900" height="696"></a><a href="slides/ch7a_s029.webp" target="_blank"><img src="slides/ch7a_s029.webp" loading="lazy" alt="講義圖 ch7a_s029" width="900" height="696"></a><a href="slides/ch7a_s031.webp" target="_blank"><img src="slides/ch7a_s031.webp" loading="lazy" alt="講義圖 ch7a_s031" width="900" height="696"></a><a href="slides/ch7a_s033.webp" target="_blank"><img src="slides/ch7a_s033.webp" loading="lazy" alt="講義圖 ch7a_s033" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q14">更詳細的解說</a></p>
+</article><article class="q" id="g16">
+<header><p class="meta"><b>第 16 課</b><span class="chip star">★ 老師標記</span><span>CH7-1 紅框 p.3、33 ＋ p.34–40、筆記星號 p.6</span></p><h2>四極柱為什麼只放中間的離子過去</h2></header>
+<div class="ask"><p lang="en">Explain how a quadrupole mass analyzer separates ions by m/z using high-pass, low-pass, and band-pass mass filters, and list its advantages.</p><p>說明四極柱如何用高通、低通和帶通濾波依 m/z 分離離子，並列出優點。</p></div>
+<div class="teach"><p>四極柱（quadrupole）讓離子沿四根平行圓柱之間的空隙前進，偏得太遠就會撞柱。圖中三種正離子的電荷數相同，所以越重，m/z 越大。</p>
+<div class="ga" data-anim="quad"></div>
+<h4>① 四根柱，兩組電壓</h4>
+<p>相對的兩根接成一對。兩對的直流電壓（DC）一正一負，疊加的射頻交流電壓（RF）相差 180°，一邊升時另一邊降。把前進方向叫 z 軸，從兩個方向看，就有 xz 和 yz 兩個平面。</p>
+<h4>② 各擋一端，合起來只剩中間</h4>
+<p>只看 xz，正直流那對柱在交流電壓轉負時，輕離子容易偏太遠而撞柱，重的能過，叫<b>高通（high-pass）</b>。</p>
+<p>只看 yz，輕離子跟得上 RF 的變化，重離子來不及調整，被負直流拉去撞柱，叫<b>低通（low-pass）</b>。兩個平面同時作用，只有一小段 m/z 在兩邊都穩定，叫<b>帶通（band-pass）</b>。</p>
+<h4>③ 怎麼掃完整張譜</h4>
+<p>固定 DC 和 RF 振幅的比值，同時調高兩者，通過的 m/z 就跟著變大。四極柱輕巧、耐用、便宜，掃完整張譜可少於 100 ms。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① Four parallel rods form two opposite pairs. They carry <b>opposite DC voltages</b> and RF voltages <b>180° out of phase</b>.</p><p>② In xz, light ions hit the rods (<b>high-pass</b>), while in yz, negative DC pulls heavy ions into the rods (<b>low-pass</b>). Together they form a <b>band-pass</b> filter that passes only a narrow m/z range.</p><p>③ Raise DC and RF together at a <b>constant ratio</b> to scan. The quadrupole is <b>compact</b>, rugged, low-cost and fast (less than <b>100 ms</b>).</p></div>
+<p class="mem"><b>記法</b>「通」是看誰過。xz 高通放重，yz 低通放輕，兩邊都過才到偵測器。</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>The RF voltages are <button type="button" class="bl" aria-label="顯示答案"><span>180° out of phase</span></button>.</li><li>The xz plane acts as a <button type="button" class="bl" aria-label="顯示答案"><span>high-pass</span></button> filter and the yz plane as a <button type="button" class="bl" aria-label="顯示答案"><span>low-pass</span></button> filter.</li><li>Together they form a <button type="button" class="bl" aria-label="顯示答案"><span>band-pass</span></button> filter.</li><li>Raise DC and RF at a <button type="button" class="bl" aria-label="顯示答案"><span>constant ratio</span></button> to scan in less than <button type="button" class="bl" aria-label="顯示答案"><span>100 ms</span></button>.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/notes_s006.webp" target="_blank"><img src="slides/notes_s006.webp" loading="lazy" alt="講義圖 notes_s006" width="900" height="696"></a><a href="slides/ch7a_s034.webp" target="_blank"><img src="slides/ch7a_s034.webp" loading="lazy" alt="講義圖 ch7a_s034" width="900" height="696"></a><a href="slides/ch7a_s036.webp" target="_blank"><img src="slides/ch7a_s036.webp" loading="lazy" alt="講義圖 ch7a_s036" width="900" height="696"></a><a href="slides/ch7a_s038.webp" target="_blank"><img src="slides/ch7a_s038.webp" loading="lazy" alt="講義圖 ch7a_s038" width="900" height="696"></a><a href="slides/ch7a_s040.webp" target="_blank"><img src="slides/ch7a_s040.webp" loading="lazy" alt="講義圖 ch7a_s040" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q15">更詳細的解說</a></p>
+</article><article class="q" id="g17">
+<header><p class="meta"><b>第 17 課</b><span class="chip star">★ 老師標記</span><span>CH7-1 紅框 p.3、33 ＋ p.41–45</span></p><h2>TOF 怎麼用抵達時間算出質荷比</h2></header>
+<div class="ask"><p lang="en">Explain the principle of a time-of-flight (TOF) mass analyzer, derive the flight-time equation, and explain why a reflectron improves resolution.</p><p>說明飛行時間分析器的原理，推導飛行時間公式，並解釋離子反射鏡如何提高解析度。</p></div>
+<div class="teach"><p>飛行時間（time-of-flight，TOF）分析器讓一批離子一起出發，量它們多久到達偵測器。直線式比較<b>不同 m/z</b>，切到反射式，改看<b>同一 m/z</b> 卻快慢不同的兩顆離子。</p>
+<div class="ga" data-anim="tof"></div>
+<h4>① 用電壓算出速率</h4>
+<p>m 是離子質量，z 是電荷數，e 是基本電荷量。大寫 V 是加速電壓，小寫 v 是速率。忽略起始動能，同電荷的離子經過相同電壓，得到一樣的動能（kinetic energy）。</p>
+<p class="eq">zeV = ½mv²，所以 v = √(2zeV/m)</p>
+<h4>② 用距離除以速率</h4>
+<p>進入無場漂移管（field-free drift tube）後，離子等速前進。管長是 L，飛行時間是 t，代入剛算出的 v 就得到</p>
+<p class="eq">t = L/v = L√(m/(2zeV))</p>
+<p>固定 L 和 V，時間和質荷比的平方根成正比，所以 <b>m/z 小的先到</b>。</p>
+<h4>③ 快的多走一段</h4>
+<p>實際上，同一種離子的起始位置和動能略有差異，到達時間分散，峰就變寬。離子反射鏡（reflectron）用電場讓離子折返。快的進得更深，路程更長，回來時和慢的幾乎同時到，解析度（resolution）就提高了。</p></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① A pulse of ions is accelerated through V. Ions of the same charge gain the same <b>kinetic energy</b>, zeV = ½mv², so v = √(2zeV/m).</p><p>② In a <b>field-free drift tube</b> of length L, <b>t = L/v = L√(m/(2zeV))</b>. Ions with <b>smaller m/z</b> arrive first.</p><p>③ Initial energy and position spreads broaden peaks. A <b>reflectron</b> improves resolution because faster ions of the same m/z go <b>deeper</b>, travel farther and arrive with the slower ions.</p></div>
+<p class="mem"><b>記法</b>不同質荷比，小的先到。同一質荷比，快的折返前多走一段，回來一起到。</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>Ions of the same charge gain the same <button type="button" class="bl" aria-label="顯示答案"><span>kinetic energy</span></button>.</li><li>In a <button type="button" class="bl" aria-label="顯示答案"><span>field-free drift tube</span></button>, t = L/v = <button type="button" class="bl" aria-label="顯示答案"><span>L√(m/(2zeV))</span></button>.</li><li>Ions with <button type="button" class="bl" aria-label="顯示答案"><span>smaller m/z</span></button> arrive first.</li><li>In a <button type="button" class="bl" aria-label="顯示答案"><span>reflectron</span></button>, faster ions of the same m/z go <button type="button" class="bl" aria-label="顯示答案"><span>deeper</span></button>.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch7a_s041.webp" target="_blank"><img src="slides/ch7a_s041.webp" loading="lazy" alt="講義圖 ch7a_s041" width="900" height="696"></a><a href="slides/ch7a_s042.webp" target="_blank"><img src="slides/ch7a_s042.webp" loading="lazy" alt="講義圖 ch7a_s042" width="900" height="696"></a><a href="slides/ch7a_s043.webp" target="_blank"><img src="slides/ch7a_s043.webp" loading="lazy" alt="講義圖 ch7a_s043" width="900" height="696"></a><a href="slides/ch7a_s044.webp" target="_blank"><img src="slides/ch7a_s044.webp" loading="lazy" alt="講義圖 ch7a_s044" width="900" height="696"></a><a href="slides/ch7a_s045.webp" target="_blank"><img src="slides/ch7a_s045.webp" loading="lazy" alt="講義圖 ch7a_s045" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q16">更詳細的解說</a></p>
+</article><article class="q" id="g18">
+<header><p class="meta"><b>第 18 課</b><span class="chip star">★ 老師標記</span><span>CH7-1 紅框 p.3、33 ＋ CH7-2 p.62–68</span></p><h2>磁場怎麼選質量，雙聚焦又多做了什麼</h2></header>
+<div class="ask"><p lang="en">Derive m/z = B²r²e/(2V) for a magnetic sector analyzer. Explain how an electrostatic analyzer (ESA) enables double focusing and compare the four mass analyzers.</p><p>推導磁扇形分析器的質荷比公式，說明靜電分析器如何達成雙聚焦，並比較四種分析器。</p></div>
+<div class="teach"><p>磁扇形分析器（magnetic sector analyzer）讓離子在磁場裡轉彎，只有半徑 r 剛好的離子能穿過出口。試著改變磁場強度 B 或加速電壓 V，看看哪種離子會通過。</p>
+<div class="ga" data-anim="sector"></div>
+<h4>① 用兩個式子消去速率</h4>
+<p>m 是質量，z 是電荷數，e 是基本電荷量，v 是速率。加速後 <b>zeV = ½mv²</b>。離子垂直進入磁場，磁力提供向心力（centripetal force）。</p>
+<p class="eq">Bzev = mv²/r，所以 v = Bzer/m</p>
+<p>代回動能式，得到 zeV = ½m(Bzer/m)²。約掉共同的因子，整理得 <b>m/z = B²r²e/(2V)</b>。固定 r，每次只調一項，調高 B 選到較大的 m/z，調高 V 則選到較小的 m/z。</p>
+<h4>② 先把動能範圍縮小</h4>
+<p>磁場能做方向聚焦（directional focusing），但同種離子動能不同，轉彎半徑就不同，峰會變寬。加上靜電分析器（electrostatic analyzer，ESA），兩片彎曲的直流極板讓動能太高的撞上狹縫上緣，太低的撞下緣。</p>
+<h4>③ 兩種聚焦在同一點</h4>
+<p>能量聚焦（energy focusing）和方向聚焦落在同一點，就叫<b>雙聚焦（double focusing）</b>。峰變窄，質量量測精密度可達百萬分之幾（ppm）。</p>
+<h4>④ 四種分析器怎麼選</h4>
+<div class="tw"><table><thead><tr><th>分析器</th><th>分離方式與特色</th></tr></thead><tbody>
+<tr><td>四極柱</td><td>兩個平面一起篩選 m/z，掃描快。</td></tr>
+<tr><td>TOF</td><td>量飛行時間，質量範圍幾乎無上限。</td></tr>
+<tr><td>磁扇形</td><td>靠轉彎半徑選 m/z，只做方向聚焦。</td></tr>
+<tr><td>雙聚焦</td><td>先用 ESA 篩動能，再用磁場分開 m/z，解析度高。</td></tr>
+</tbody></table></div></div>
+<div class="ans" lang="en"><h3 lang="zh-Hant">考卷寫法</h3><p>① Acceleration gives <b>zeV = ½mv²</b>. Magnetic force supplies the centripetal force, <b>Bzev = mv²/r</b>, so substituting v = Bzer/m gives <b>m/z = B²r²e/(2V)</b>.</p><p>② A magnetic sector gives only <b>directional focusing</b>, so energy spread broadens peaks. Curved DC plates in the <b>ESA</b> direct ions with too much or too little kinetic energy into the slit edges.</p><p>③ In <b>double focusing</b>, energy and directional focusing meet at one point. This gives high resolution and mass precision of a few <b>ppm</b>.</p><p>④ A <b>quadrupole</b> scans fast, and <b>TOF</b> has a nearly unlimited mass range. A <b>magnetic sector</b> selects m/z by radius, and double focusing adds an ESA for higher resolution.</p></div>
+<p class="mem"><b>記法</b>先用磁力等於向心力求 v，再代回動能式。雙聚焦先篩動能，再依質荷比轉彎。</p>
+<div class="fill"><h3>先想，再點空格看答案</h3><ol lang="en"><li>Acceleration gives <button type="button" class="bl" aria-label="顯示答案"><span>zeV = ½mv²</span></button>.</li><li>From <button type="button" class="bl" aria-label="顯示答案"><span>Bzev = mv²/r</span></button>, we get v = Bzer/m and then m/z = <button type="button" class="bl" aria-label="顯示答案"><span>B²r²e/(2V)</span></button>.</li><li>A magnetic sector gives only <button type="button" class="bl" aria-label="顯示答案"><span>directional focusing</span></button>.</li><li>Adding an <button type="button" class="bl" aria-label="顯示答案"><span>ESA</span></button> enables <button type="button" class="bl" aria-label="顯示答案"><span>double focusing</span></button>.</li><li>A <button type="button" class="bl" aria-label="顯示答案"><span>quadrupole</span></button> scans fast, and <button type="button" class="bl" aria-label="顯示答案"><span>TOF</span></button> has a nearly unlimited mass range.</li></ol></div>
+<div class="act"><button type="button" class="wbtn">不看答案，寫一次</button><label><input type="checkbox" class="ok">會了</label></div>
+<div class="slot"></div>
+<details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch7b_s017.webp" target="_blank"><img src="slides/ch7b_s017.webp" loading="lazy" alt="講義圖 ch7b_s017" width="900" height="696"></a><a href="slides/ch7b_s018.webp" target="_blank"><img src="slides/ch7b_s018.webp" loading="lazy" alt="講義圖 ch7b_s018" width="900" height="696"></a><a href="slides/ch7b_s019.webp" target="_blank"><img src="slides/ch7b_s019.webp" loading="lazy" alt="講義圖 ch7b_s019" width="900" height="696"></a><a href="slides/ch7b_s022.webp" target="_blank"><img src="slides/ch7b_s022.webp" loading="lazy" alt="講義圖 ch7b_s022" width="900" height="696"></a><a href="slides/ch7b_s023.webp" target="_blank"><img src="slides/ch7b_s023.webp" loading="lazy" alt="講義圖 ch7b_s023" width="900" height="696"></a></div></details>
+<p class="more"><a href="organic.html#q17">更詳細的解說</a></p>
+</article>
+</main>
+<script>
+// 教學動畫引擎。GA.add(名稱,{label,vb:[寬,高],dur:秒,still:0–1,opts:[{id,items:[[值,文字],…]}],steps:[[起點,說明],…]或(s)=>[…],draw:(p,s,h)=>svg字串})
+// draw 是純函式：p 為 0–1 的進度，s 為目前選項，h 為下面的畫圖工具
+(function(){
+  const c=x=>Math.max(0,Math.min(1,x)),f=x=>Math.round(x*10)/10;
+  const h={
+    clamp:c,lerp:(a,b,t)=>a+(b-a)*t,
+    seg:(p,a,b)=>{const t=c((p-a)/(b-a));return t*t*(3-2*t)},
+    line:(x1,y1,x2,y2,k='k',w=2,d='')=>`<path class="s${k}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}"/>`,
+    path:(d,k='k',w=2,x='')=>`<path class="s${k}" stroke-width="${w}" ${x} d="${d}"/>`,
+    area:(d,k='g')=>`<path class="t${k}" d="${d}"/>`,
+    poly:(a,k='k',w=2.4)=>a.length?`<path class="s${k}" stroke-width="${w}" d="M${a.map(q=>f(q[0])+' '+f(q[1])).join('L')}"/>`:'',
+    arrow(x1,y1,x2,y2,k='k',w=2.4){const l=Math.hypot(x2-x1,y2-y1);if(l<2)return '';const s=Math.min(9,l),ux=(x2-x1)/l,uy=(y2-y1)/l,bx=x2-ux*s,by=y2-uy*s;
+      return h.line(x1,y1,bx,by,k,w)+`<path class="f${k}" d="M${f(x2)} ${f(y2)}L${f(bx-uy*s*.55)} ${f(by+ux*s*.55)}L${f(bx+uy*s*.55)} ${f(by-ux*s*.55)}Z"/>`},
+    text:(x,y,t,k='k',z=16,a='middle')=>`<text class="f${k}" x="${f(x)}" y="${f(y)}" font-size="${z}" text-anchor="${a}">${t}</text>`,
+    circ:(x,y,r,k='k',fill='')=>`<circle class="s${k} ${fill?'t'+fill:'pp'}" stroke-width="2" cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/>`,
+    dot:(x,y,r=6,k='r')=>`<circle class="f${k}" cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/>`,
+    ell:(x,y,rx,ry,k='g',rot=0)=>`<ellipse class="s${k} t${k}" stroke-width="1.6" cx="${f(x)}" cy="${f(y)}" rx="${f(rx)}" ry="${f(ry)}"${rot?` transform="rotate(${f(rot)} ${f(x)} ${f(y)})"`:''}/>`,
+    rect:(x,y,w,hh,k='k',fill='',r=3)=>`<rect class="s${k} ${fill?'t'+fill:'pp'}" stroke-width="2" x="${f(x)}" y="${f(y)}" width="${f(Math.max(0,w))}" height="${f(Math.max(0,hh))}" rx="${r}"/>`,
+    bar:(x,y,w,hh,k='b')=>`<rect class="f${k}" x="${f(x)}" y="${f(y)}" width="${f(Math.max(0,w))}" height="${f(Math.max(0,hh))}"/>`,
+    ball:(x,y,t,k='b',r=13)=>`<circle class="s${k} pp" stroke-width="2.2" cx="${f(x)}" cy="${f(y)}" r="${r}"/><text class="f${k}" x="${f(x)}" y="${f(y+5.5)}" font-size="15" font-weight="700" text-anchor="middle">${t}</text>`,
+    // 光波：從 (x1,y1) 到 (x2,y2)，len 是波長，ph 讓波前進
+    wave(x1,y1,x2,y2,amp=8,len=22,ph=0,k='g',w=2.4){const l=Math.hypot(x2-x1,y2-y1);if(l<3)return '';const ux=(x2-x1)/l,uy=(y2-y1)/l,a=[];
+      for(let d=0;d<=l;d+=2){const e=Math.min(1,d/10,(l-d)/10),o=amp*e*Math.sin(2*Math.PI*(d/len-ph));a.push([x1+ux*d-uy*o,y1+uy*d+ux*o])}return h.poly(a,k,w)},
+    spring(x1,y1,x2,y2,n=6,amp=6,k='k'){const a=[[x1,y1]],dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1;for(let i=1;i<n*2;i++){const t=i/(n*2),o=i%2?amp:-amp;a.push([x1+dx*t-dy/l*o,y1+dy*t+dx/l*o])}a.push([x2,y2]);return h.poly(a,k,2)},
+    axes:(x,y,w,hh,xt='',yt='')=>h.arrow(x,y,x+w,y)+h.arrow(x,y,x,y-hh)+(xt?h.text(x+w,y+19,xt,'m',15,'end'):'')+(yt?h.text(x+6,y-hh+6,yt,'m',15,'start'):''),
+    // 函數曲線：fn 回傳 y 座標，只畫到 upto
+    curve(fn,x0,x1,upto=1,k='b',w=2.6,n=120){const a=[];for(let i=0;i<=n*c(upto);i++){const x=x0+(x1-x0)*i/n;a.push([x,fn(x)])}return h.poly(a,k,w)},
+    gauss:(x,m,s)=>Math.exp(-((x-m)*(x-m))/(2*s*s)),
+    step:(x,m,s)=>1/(1+Math.exp(-(x-m)/s))
+  };
+  const defs={};
+  const GA=window.GA={h,defs,add:(n,d)=>{defs[n]=d},
+    render(n,p,s){const d=defs[n],o={};(d.opts||[]).forEach(q=>o[q.id]=q.items[0][0]);return `<svg viewBox="0 0 ${d.vb.join(' ')}" role="img" aria-label="${d.label}">${d.draw(p,Object.assign(o,s),h)}</svg>`},
+    mount(host){
+      const n=host.dataset.anim,d=defs[n];if(!d){host.textContent='動畫載入失敗：'+n;return}
+      const s={};(d.opts||[]).forEach(q=>s[q.id]=q.items[0][0]);
+      host.innerHTML=`<div class="gsvg"></div><p class="gcap" aria-live="off"></p>`+
+        (d.opts||[]).map(q=>`<div class="gopt" role="group">${q.items.map(([v,t])=>`<button type="button" data-o="${q.id}" data-v="${v}">${t}</button>`).join('')}</div>`).join('')+
+        `<div class="gctl"><button type="button" class="gplay">播放</button><input type="range" min="0" max="1000" value="0" aria-label="動畫進度"></div>`;
+      const v=host.querySelector('.gsvg'),cap=host.querySelector('.gcap'),b=host.querySelector('.gplay'),r=host.querySelector('input');
+      let p=d.still??0,on=false,run=0,want=!matchMedia('(prefers-reduced-motion: reduce)').matches,vis=false,last=0,lastDraw=0;
+      const steps=()=>typeof d.steps==='function'?d.steps(s):d.steps||[];
+      function paint(){
+        v.innerHTML=GA.render(n,p,s);r.value=Math.round(p*1000);
+        const now=steps().filter(q=>q[0]<=p+1e-6).pop();const t=now?now[1]:'';if(cap.innerHTML!==t)cap.innerHTML=t;
+        host.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',s[x.dataset.o]===x.dataset.v));
+      }
+      function tick(t,id){
+        if(!on||id!==run)return;
+        if(last)p=(p+(t-last)/1000/d.dur)%1;last=t;
+        if(t-lastDraw>30){lastDraw=t;paint()}
+        requestAnimationFrame(q=>tick(q,id));
+      }
+      function sync(){const go=want&&vis&&!document.hidden;b.textContent=want?'暫停':'播放';if(go&&!on){on=true;last=0;const id=++run;requestAnimationFrame(q=>tick(q,id))}else if(!go)on=false}
+      b.onclick=()=>{want=!want;sync()};
+      r.oninput=()=>{want=false;p=Math.min(.999,r.value/1000);sync();paint()};
+      host.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>{s[x.dataset.o]=x.dataset.v;paint()});
+      new IntersectionObserver(e=>{vis=e[e.length-1].intersectionRatio>=.3;if(vis&&want&&!on&&p===(d.still??0))p=0;sync()},{threshold:.35}).observe(host);
+      document.addEventListener('visibilitychange',sync);
+      paint();sync();
+    }};
+})();
+
+// Raman 與 MDSC 的動畫
+(function(){const S=Math.sin,PI=Math.PI;
+GA.add('irraman',{label:'左邊紅外光被分子吸收，右邊雷射拉歪電子雲後散射',vb:[480,330],dur:7,still:.8,
+  steps:[[0,'兩道光射向正在振動的分子。'],[.32,'<b>IR</b>：光子被吸收。<b>Raman</b>：電子雲被拉歪，分子到了虛態。'],[.58,'<b>IR</b>：分子留在 v = 1，振動變大。<b>Raman</b>：光又放出來，少了一階能量。']],
+  draw(p,s,h){let o='';const inn=h.clamp(p/.32),mid=h.seg(p,.32,.45),out=h.seg(p,.58,.9),ph=p*18;
+    o+=h.text(115,22,'IR：吸收','r',18)+h.text(360,22,'Raman：散射','g',18)+h.line(238,8,238,322,'l',1.5);
+    // IR
+    const a1=3+8*mid,d1=34+a1*S(p*2*PI*9);if(p<.42)o+=h.wave(10+96*h.seg(p,.2,.42)*.9,95,Math.max(12,Math.min(108,12+96*inn)),95,9,34,ph*.6,'r');
+    o+=h.spring(140-d1*.7+10,95,140+d1*.7,95,5,7)+h.ball(140-d1*.7,95,'O','b',15)+h.ball(150+d1*.7,95,'C','a',13);
+    // Raman
+    const pull=mid*(1-out),d2=22+(3+5*out)*S(p*2*PI*9);o+=h.ell(365-20*pull,95,56+6*pull,34,'g');
+    if(p<.5)o+=h.wave(248,95,248+58*inn,95,8,13,ph,'g');
+    if(out>0)o+=h.wave(392,72,392+76*out,72-34*out,8,17,ph*.8,'r');
+    o+=h.spring(365-d2+10,95,365+d2-10,95,5,6)+h.ball(365-d2,95,'N','b')+h.ball(365+d2,95,'N','b');
+    // 能階
+    const lv=(x1,x2,y,t)=>h.line(x1,y,x2,y,'k',2)+h.text(x1-4,y+5,t,'m',14,'end');
+    o+=lv(62,215,300,'v = 0')+lv(62,215,266,'v = 1')+lv(296,470,300,'v = 0')+lv(296,470,266,'v = 1')+h.line(296,178,470,178,'g',2,'6 5')+h.text(292,183,'虛態','g',14,'end');
+    const e1=h.lerp(300,266,mid);o+=h.arrow(130,300,130,e1,'r')+h.dot(150,e1,7,'r');
+    const e2=out>0?h.lerp(178,266,out):h.lerp(300,178,mid);o+=h.arrow(350,300,350,h.lerp(300,178,mid),'g');if(out>0)o+=h.arrow(400,178,400,e2,'r');o+=h.dot(out>0?420:370,e2,7,'r');
+    if(mid>.9)o+=h.text(180,289,'ΔE','r',16)+(out>.9?h.text(446,289,'留下 ΔE','r',14):'');
+    return o}});
+const M={h2:['H₂ 伸縮',0,1],s:['CO₂ 對稱伸縮',0,1],a:['CO₂ 非對稱伸縮',1,0],b:['CO₂ 彎曲',1,0],w:['H₂O 對稱伸縮',1,1]};
+GA.add('modes',{label:'分子振動時偶極矩與極化率的變化',vb:[480,300],dur:6,still:.12,
+  opts:[{id:'m',items:Object.entries(M).map(([k,v])=>[k,v[0]])}],
+  steps:s=>[[0,{h2:'電子雲整個變大又變小，極化率一直在變。兩邊永遠一樣，沒有偶極矩。',s:'兩個 O 一起往外、一起往內。電子雲整個變大變小，偶極矩一直是零。',a:'一鍵變長、一鍵變短，極化率的變化相抵。C 左右跑，偶極矩跟著來回。',b:'往上彎和往下彎互為鏡像，電子雲一樣好拉。偶極矩跟著上下翻。',w:'分子是彎的，沒有對稱中心。偶極矩和極化率都在變，兩種光譜都看得到。'}[s.m]]],
+  draw(p,s,h){const q=S(p*4*PI),k=s.m,x=135,y=95;let o='',B=(a,b,c,d)=>h.line(a,b,c,d,'k',2.4);
+    if(k==='h2'){const d=27+9*q;o+=h.ell(x,y,60+13*q,36+7*q)+B(x-d,y,x+d,y)+h.ball(x-d,y,'H')+h.ball(x+d,y,'H')}
+    if(k==='s'){const d=52+11*q;o+=h.ell(x,y,86+15*q,32+7*q)+B(x-d,y,x+d,y)+h.ball(x-d,y,'O')+h.ball(x,y,'C','a')+h.ball(x+d,y,'O')}
+    if(k==='a'){const c=12*q,e=-4*q;o+=h.ell(x-26+c/2,y,54+11*q,31+6*q)+h.ell(x+26+c/2,y,54-11*q,31-6*q)+B(x-52+e,y,x+52+e,y)+h.ball(x-52+e,y,'O')+h.ball(x+c,y,'C','a')+h.ball(x+52+e,y,'O')+(Math.abs(q)>.1?h.arrow(x-30*q,y+58,x+30*q,y+58,'r',3.4):'')}
+    if(k==='b'){const c=-13*q,e=8*q;o+=h.ell(x,y,86,33)+h.path(`M${x-52} ${y+e}L${x} ${y+c}L${x+52} ${y+e}`,'k',2.4)+h.ball(x-52,y+e,'O')+h.ball(x,y+c,'C','a')+h.ball(x+52,y+e,'O')+(Math.abs(q)>.1?h.arrow(x+108,y+24*q,x+108,y-24*q,'r',3.4):'')}
+    if(k==='w'){const l=1+.17*q;o+=h.ell(x,y+4,62+12*q,42+8*q)+h.path(`M${x-42*l} ${y+26*l}L${x} ${y-14}L${x+42*l} ${y+26*l}`,'k',2.4)+h.ball(x-42*l,y+26*l,'H')+h.ball(x,y-14,'O','r')+h.ball(x+42*l,y+26*l,'H')+h.arrow(x+100,y-22-12*q,x+100,y+22+12*q,'r',3.4)}
+    const row=(yy,t,on,c)=>{o+=h.text(278,yy-36,t,c,16,'start')+h.line(278,yy,462,yy,'l',1.5);const g=X=>yy-(on?24*S((X-278)/184*4*PI):0);o+=h.curve(g,278,462,p,c)+h.dot(278+184*p,g(278+184*p),5,c)};
+    row(72,'偶極矩',M[k][1],'r');row(168,'極化率',M[k][2],'g');
+    const v=(X,t,on,c)=>h.text(X,266,t,c,20,'end')+h.text(X+10,266,on?'看得到':'看不到',on?c:'m',20,'start');
+    o+=h.line(14,226,466,226,'l',1.5)+v(120,'IR',M[k][1],'r')+v(340,'Raman',M[k][2],'g');
+    return o}});
+GA.add('scatter',{label:'Rayleigh、Stokes、anti-Stokes 三種散射的能階變化與光譜',vb:[480,350],dur:9,still:.55,
+  opts:[{id:'t',items:[['r','室溫'],['h','高溫']]}],
+  steps:s=>[[0,'<b>Rayleigh</b>：回到原位，光的能量不變（彈性）。'],[.334,'<b>Stokes</b>：分子停在 v = 1，光少了 ΔE。'],[.667,s.t==='h'?'<b>Anti-Stokes</b>：從 v = 1 出發，光多了 ΔE。溫度高，v = 1 的分子變多，訊號變強。':'<b>Anti-Stokes</b>：從 v = 1 出發，光多了 ΔE。室溫下 v = 1 的分子很少，所以很弱。']],
+  draw(p,s,h){const i=Math.min(2,Math.floor(p*3)),q=p*3-i,hot=s.t==='h';let o='';const y0=188,y1=156,V=i===2?28:60;
+    o+=h.line(60,y0,450,y0)+h.line(60,y1,450,y1)+h.text(54,y0+5,'v = 0','m',14,'end')+h.text(54,y1+5,'v = 1','m',14,'end')+h.line(60,V,450,V,'g',2,'6 5')+h.text(54,V+5,'虛態','g',14,'end');
+    const n1=hot?4:1;for(let j=0;j<9;j++)o+=h.dot(300+j*16,y0-7,4.5,'m');for(let j=0;j<n1;j++)o+=h.dot(300+j*16,y1-7,4.5,'b');
+    const a=i===2?y1:y0,b=i===1?y1:y0,k=['g','r','b'][i],up=h.seg(q,.05,.4),dn=h.seg(q,.5,.85),y=dn>0?h.lerp(V,b,dn):h.lerp(a,V,up);
+    if(up>0)o+=h.arrow(120,a,120,h.lerp(a,V,up),'k',3)+h.text(110,112,'進','m',15,'end');if(dn>0)o+=h.arrow(200,V,200,y,k,3.4)+h.text(212,112,'出','m',15,'start');
+    o+=h.dot(160,y-7,8,'a')+h.text(255,V-8+(i===2?26:0),['hν','hν − ΔE','hν + ΔE'][i],k,18);
+    // 光譜
+    const X=[240,130,350],H=[84,46,hot?28:11],K=['g','r','b'],N=['Rayleigh','Stokes','anti-Stokes'];o+=h.arrow(50,318,455,318)+h.text(455,340,'光的能量 →','m',14,'end');
+    for(let j=0;j<3;j++){const g=j<i?1:j===i?dn:0;o+=h.line(X[j],318,X[j],318-H[j]*g,K[j],5)+(g>.6?h.text(X[j],312-H[j],N[j],K[j],15):'')}
+    return o}});
+GA.add('ftir',{label:'干涉儀的移動鏡來回移動，偵測器得到干涉圖',vb:[480,300],dur:7,still:.5,
+  steps:[[0,'光先被分光鏡（beam splitter）分成兩半。'],[.25,'移動鏡慢慢走，兩道光走的距離不同，合起來忽強忽弱。'],[.72,'偵測器一次收到<b>所有波長</b>，再用傅立葉轉換（Fourier transform）算出光譜。']],
+  draw(p,s,h){let o='';const m=h.lerp(-1,1,p),x=292+34*m;
+    o+=h.rect(14,84,52,34,'k','a')+h.text(40,138,'光源','m',15)+h.arrow(68,101,150,101,'k',3)+h.line(140,121,184,79,'b',4)+h.text(140,146,'分光鏡','b',15,'end');
+    o+=h.arrow(162,98,162,32,'g',3)+h.line(134,26,190,26,'k',5)+h.text(200,31,'固定鏡','m',15,'start')+h.arrow(168,101,x-6,101,'g',3)+h.line(x,76,x,126,'r',5)+h.text(292,150,'移動鏡','r',15)+h.arrow(262,64,322,64,'r',1.8)+h.arrow(322,64,262,64,'r',1.8);
+    o+=h.arrow(162,104,162,172,'r',3)+h.rect(140,176,44,24,'k','g')+h.text(196,194,'偵測器','m',15,'start');
+    const g=X=>252-30*Math.exp(-Math.pow((X-240)/62,2))*Math.cos((X-240)/7);o+=h.line(60,252,430,252,'l',1.5)+h.curve(g,60,430,p,'r',2.2,300)+h.dot(60+370*p,g(60+370*p),5,'r')+h.text(430,292,'鏡子的位置','m',14,'end');
+    return o}});
+GA.add('depol',{label:'對稱與非對稱振動的去偏振比',vb:[480,260],dur:4,still:.12,
+  opts:[{id:'m',items:[['s','對稱振動 459 cm⁻¹'],['n','非對稱振動 314 cm⁻¹']]}],
+  steps:s=>[[0,s.m==='s'?'四個 Cl 一起進出，偏振幾乎不被打亂，I⊥ 很小：<b>p = 0.005</b>。':'四個 Cl 動得不一致，偏振被打亂，I⊥ 變大：<b>p ≈ 0.75</b>。']],
+  draw(p,s,h){const q=S(p*4*PI),sy=s.m==='s',x=130,y=125;let o='';const A=[[0,-1],[-.94,.34],[.94,.34],[.1,.95]],P=i=>{const a=A[i],t=sy?0:.2*q*[1,-1,1,-1][i],r=62+(sy?12*q:0);return [x+(a[0]*Math.cos(t)-a[1]*S(t))*r,y+(a[0]*S(t)+a[1]*Math.cos(t))*r]};
+    A.forEach((a,i)=>o+=h.line(x,y,...P(i),'k',2.4));A.forEach((a,i)=>o+=h.ball(...P(i),'Cl','g',15));o+=h.ball(x,y,'C','a',14)+h.text(x,30,'CCl₄','k',17);
+    const v=sy?.005:.75;o+=h.line(270,200,450,200,'k')+h.bar(295,60,46,140,'b')+h.bar(380,200-140*v,46,140*v,'r')+h.text(403,190-140*v,sy?'0.005':'0.75','r',15)+h.text(318,222,'I∥ 平行','b',16)+h.text(403,222,'I⊥ 垂直','r',16)+h.text(360,38,'p = I⊥ / I∥','k',18);
+    return o}});
+GA.add('wavemod',{label:'光的電場乘上變動的極化率，得到三個頻率',vb:[480,390],dur:8,still:.99,
+  opts:[{id:'a',items:[['y','極化率會變'],['n','極化率不變']]}],
+  steps:s=>[[0,'光的電場來回很快，拉著電子雲一起動。'],[.3,s.a==='y'?'分子在振動，電子雲一下好拉、一下難拉（極化率 α 起伏）。':'如果振動時電子雲一樣好拉，α 就是一條直線。'],[.62,s.a==='y'?'兩個相乘，誘導偶極忽大忽小，放出的光裡面就多了 <b>ν<sub>ex</sub> − ν<sub>v</sub></b> 和 <b>ν<sub>ex</sub> + ν<sub>v</sub></b>。':'放出的光大小不變，只剩 <b>ν<sub>ex</sub></b>，也就是 Rayleigh，沒有 Raman。']],
+  draw(p,s,h){let o='';const on=s.a==='y',x0=120,x1=465,w=x1-x0,E=X=>S((X-x0)/w*2*PI*15),al=X=>on?.55*S((X-x0)/w*2*PI*2):0,u=h.clamp(p/.85);
+    const row=(y,a,b)=>{o+=h.line(x0,y,x1,y,'l',1.5)+h.text(108,y-3,a,'k',16,'end')+h.text(108,y+16,b,'m',14,'end')};
+    row(42,'電場 E','光');row(122,'極化率 α','分子');row(212,'m = αE','誘導偶極');
+    o+=h.curve(X=>42-24*E(X),x0,x1,u,'g',2.2,400)+h.curve(X=>122-26*al(X),x0,x1,u,'a',3)+h.curve(X=>212-26*(1+al(X))*E(X),x0,x1,u,'r',2.2,400);
+    const g=h.seg(p,.62,.85);o+=h.arrow(60,350,465,350)+h.text(465,374,'頻率 →','m',14,'end');
+    [[260,66,'ν<tspan dy="4" font-size="11">ex</tspan>','g','Rayleigh',1],[150,34,'ν<tspan dy="4" font-size="11">ex</tspan><tspan dy="-4"> − ν</tspan><tspan dy="4" font-size="11">v</tspan>','r','Stokes',on],[370,34,'ν<tspan dy="4" font-size="11">ex</tspan><tspan dy="-4"> + ν</tspan><tspan dy="4" font-size="11">v</tspan>','b','anti-Stokes',on]].forEach(([X,H,t,k,n,z])=>{if(z&&g>0)o+=h.line(X,350,X,350-H*g,k,5)+h.text(X,370,t,k,15)+(g>.8?h.text(X,342-H,n,k,15):'')});
+    return o}});
+GA.add('osc',{label:'簡諧與非簡諧振子的位能曲線和能階',vb:[480,310],dur:5,still:.2,
+  opts:[{id:'k',items:[['h','簡諧（理想）'],['a','非簡諧（真實）']]}],
+  steps:s=>[[0,s.k==='h'?'理想彈簧：能階<b>等距</b>，拉再長也不會斷。':'真實的鍵：越往上能階<b>越密</b>，能量夠大就會<b>斷鍵</b>（dissociation）。']],
+  draw(p,s,h){let o='';const har=s.k==='h',X=r=>60+r*330,U=r=>har?1.0*Math.pow((r-.42)/.36,2):.86*Math.pow(1-Math.exp(-(r-.3)/.155),2),Y=e=>256-e*205;
+    o+=h.arrow(50,262,466,262)+h.arrow(50,262,50,20)+h.text(464,284,'鍵長 r','m',15,'end')+h.text(58,28,'能量','m',15,'start');
+    const a=[];for(let r=.02;r<=1.2;r+=.006){const u=U(r);if(u<=1.1&&X(r)<455)a.push([X(r),Y(u)])}o+=h.poly(a,'k',2.6);
+    const L=har?[.1,.28,.46,.64,.82]:[.1,.27,.415,.535,.63,.705,.76];
+    L.forEach((e,i)=>{let r0=null,r1=null;for(let r=.02;r<1.25;r+=.002){if(U(r)<=e){r0??=r;r1=r}}r1=Math.min(r1,1.18);o+=h.line(X(r0),Y(e),X(r1),Y(e),'b',1.8)+(i<3?h.text(X(r1)+8,Y(e)+5,'v = '+i,'b',14,'start'):'');if(i===1){const c=(r0+r1)/2,b=(r1-r0)/2;o+=h.dot(X(c+b*S(p*4*PI)),Y(e),7,'r')}});
+    if(!har)o+=h.line(300,Y(.86),455,Y(.86),'r',1.8,'6 5')+h.text(452,Y(.86)-9,'斷鍵','r',16,'end');
+    return o}});
+GA.add('mdsc',{label:'MDSC 升溫疊加正弦波，把總熱流拆成 reversing 與 nonreversing',vb:[480,430],dur:10,still:.9,
+  opts:[{id:'m',items:[['m','MDSC'],['d','傳統 DSC']]}],
+  steps:s=>s.m==='d'?[[0,'傳統 DSC 直線升溫，只得到一條總熱流（total heat flow）。'],[.45,'放熱和吸熱都疊在同一條線上，靠很近時很難分開。']]:[[0,'升溫的斜線上<b>加正弦波</b>，溫度一邊上升一邊小幅來回。'],[.1,'約 60 °C：<b>T<sub>g</sub></b> 的階梯只出現在 reversing。'],[.36,'約 135 °C：<b>放熱峰</b>出現在 nonreversing。'],[.72,'約 250 °C：<b>吸熱谷</b>在 reversing。nonreversing 只有一個向上的小峰。']],
+  draw(p,s,h){let o='';const md=s.m==='m',u=h.clamp(p/.9),x0=60,x1=462,T=X=>40+(X-x0)/(x1-x0)*250,X=t=>x0+(t-40)/250*(x1-x0);
+    o+=h.axes(x0,108,410,96,'時間','溫度')+h.curve(x=>100-(x-x0)/(x1-x0)*76-(md?9*S((x-x0)/11):0),x0,x1,u,md?'r':'b',2.4,300);
+    const rv=t=>-9*h.step(t,61,2)-34*h.gauss(t,247,6),nr=t=>34*h.gauss(t,135,7)+8*h.gauss(t,247,6);
+    [[60,'60'],[135,'135'],[250,'250 °C']].forEach(([t,l])=>o+=h.line(X(t),146,X(t),398,'l',1.5,'4 5')+h.text(X(t),418,l,'m',14));
+    const tr=(y,fn,k,n)=>o+=h.curve(x=>y-fn(T(x)),x0,x1,u,k,2.8,260)+h.text(x0+98,y-12,n,k,15,'start').replace(/x="[^"]*"/,`x="${X(158)}"`);
+    if(md){tr(196,nr,'r','Nonreversing');tr(270,t=>nr(t)+rv(t),'k','Total');tr(336,rv,'b','Reversing')}else tr(270,t=>nr(t)+rv(t),'k','Total');
+    o+=h.line(X(40+250*u),146,X(40+250*u),398,'a',1.8)+`<text class="fm" font-size="14" text-anchor="middle" transform="rotate(-90 26 270)" x="26" y="270">放熱向上</text>`;
+    return o}});
+})();
+
+(function(){
+// 各圖的曲線與末端圓點都取自同一個時間參數，允許橫軸隨樣品溫度變化。
+function trace(h,p,X,Y,k,w=3,dash=''){
+  const n=Math.max(1,Math.ceil(p*220)), pts=[];
+  for(let i=0;i<=n;i++){const t=p*i/n;pts.push([X(t),Y(t)])}
+  return (dash?h.path('M'+pts.map(a=>a.map(v=>v.toFixed(1)).join(' ')).join('L'),k,w,'stroke-dasharray="'+dash+'"'):h.poly(pts,k,w))
+    +h.dot(X(p),Y(p),4.7,k);
+}
+function pan(h,x,y,k,level){
+  return h.poly([[x-30,y-20],[x-23,y],[x+23,y],[x+30,y-20]],'k',2.5)
+    +(level?h.bar(x-21,y-level-2,42,level,k):'');
+}
+
+GA.add('tga',{label:'樣品失重後遮光片偏移，線圈拉回橫樑，補償電流換算為質量',vb:[480,366],dur:13,still:.57,
+  steps:[[0,'樣品盤放在爐內，其餘天平機構和爐子隔熱。兩顆光電二極體受光相同。'],
+    [.16,'樣品變輕，左端上翹，橫樑右端帶著遮光片往下移。'],
+    [.32,'下方光路被擋住，兩顆光電二極體產生的電流不再相等。'],
+    [.46,'放大器 G 把訊號送到磁鐵 F 內的線圈 E。磁力把右端往上拉，橫樑逐漸回到水平。'],
+    [.72,'現在兩邊又一樣亮了。維持水平仍需要補償電流，換算後就知道樣品少了多少質量。']],
+  draw(p,s,h){
+    const lost=h.seg(p,.16,.32),current=t=>h.seg(t,.46,.72),i=current(p);
+    const tilt=h.seg(p,.21,.36)-i,beam=x=>132+(x-166)*.1*tilt;
+    const y=beam(64)-48,sh=57+10*tilt,coil=beam(376)+30,blocked=h.clamp((sh-58)/5);
+    let o=h.rect(12,9,104,94,'r','a',10)+h.text(64,32,'加熱爐','r',17)
+      +h.line(64,y,64,beam(64))+pan(h,64,y,'b',16-10*lost)+h.text(105,69,'B','k',15)
+      +h.line(15,113,117,113,'m',1.5,'5 5')+h.text(126,118,'隔熱','m',15,'start')
+      +h.line(53,132,392,132,'m',1.4,'6 5')+h.path('M166 132L154 151H178Z','k',2)
+      +h.line(48,beam(48),376,beam(376),'k',5)+h.dot(166,132,5,'k')
+      +h.line(48,beam(48),48,beam(48)+34)+h.dot(48,beam(48)+39,9,'m')
+      +h.text(68,174,'配重 C','m',15,'start')+h.text(178,175,'橫樑 A','k',17);
+    // 光路的上下兩束在遮光片位置分開。下束的透射量與下方偵測器同步。
+    o+=h.text(189,28,'燈','a')+h.text(265,28,'遮光片','k')
+      +h.line(190,57,330,41,'a',4)+h.line(190,57,266,66,'a',4)
+      +h.line(266,66,330,73,'a',4*(1-blocked))+h.dot(190,57,10,'a')
+      +h.line(266,sh+6,266,beam(266),'m',1.5,'3 4')+h.bar(259,sh-6,14,12,'k')
+      +h.circ(330,41,10,'b')+h.dot(330,41,7,'a')
+      +h.circ(330,73,10,'b')+h.dot(330,73,7*(1-blocked),'a')
+      +h.text(330,105,'雙光電二極體 D','b',15)
+      +h.poly([[341,41],[357,41],[357,48],[380,48]],'b',2)
+      +h.poly([[341,73],[357,73],[357,66],[380,66]],'b',2-.9*blocked)
+      +h.rect(380,34,88,46,'g','g',7)+h.text(424,63,'放大器 G','g',16)
+      +h.poly([[424,80],[424,94],[402,94],[402,coil],[390,coil]],i?'g':'m',1.5+2*i);
+    o+=h.line(376,beam(376),376,coil)+h.path('M345 156V205H407V156','m',9);
+    for(let j=-2;j<=2;j++)o+=h.line(363,coil+j*5,389,coil+j*5,i?'g':'k',3.5);
+    o+=h.text(326,174,'線圈 E','g',16,'end')+h.text(326,202,'磁鐵 F','m',16,'end')
+      +h.arrow(441,198,441,198-67*i,'g',4)+h.line(12,221,468,221,'l',1.6);
+    const X=t=>226+222*t,Y=t=>262+52*current(t);
+    o+=h.text(97,255,'線圈補償電流','g',17)+h.rect(24,270,146,16,'l')
+      +h.bar(26,272,142*i,12,'g')+h.text(97,315,'H、I 換算質量','k',16)
+      +h.arrow(177,279,207,279,'g')+h.axes(222,335,244,98,'溫度')+h.text(277,245,'J　質量','m',16)
+      +trace(h,p,X,Y,'b');
+    return o;
+  }});
+
+GA.add('dta',{label:'同爐加熱時樣品結晶超前、熔化落後，溫差對樣品溫度作圖',vb:[480,378],dur:14,still:.77,
+  steps:[[0,'同爐升溫。右圖的兩條線重合，樣品和參考物同溫，下圖溫差為零。'],
+    [.14,'結晶放熱，樣品溫度先升高。樣品減參考物是正值，下圖往上畫。'],
+    [.29,'結晶放出的熱逐漸散去，參考物的溫度追上樣品。'],
+    [.50,'兩條線再度重合，溫差回到零。'],
+    [.59,'熔化吸熱，樣品溫度暫停上升，參考物繼續升溫。溫差為負，下圖往下畫。'],
+    [.77,'熔化結束，樣品重新升溫，逐漸追上參考物。'],
+    [.93,'上圖橫軸是時間，下圖橫軸是樣品溫度。熔化時樣品溫度不變，所以下谷左側很陡。']],
+  draw(p,s,h){
+    // 限制結晶後的下降斜率，確保 Ts 不倒退。熔化時 Ts 固定，Tr 上升使 ΔT 下降。
+    const Tr=t=>t,Ts=t=>t<.59?t+.135*(h.seg(t,.14,.29)-h.seg(t,.29,.50)):
+      t<.77?.59:t-.18*(1-h.seg(t,.77,.93));
+    const dt=t=>Ts(t)-Tr(t),v=dt(p),k=v>0?'r':v<0?'b':'g';
+    let o=h.rect(12,12,185,182,'a','a',16)+h.text(104,36,'同一座加熱爐','k',17)
+      +h.text(61,62,'樣品 Ts','r',16)+h.text(148,62,'參考 Tr','b',16);
+    [[61,Ts(p),'r'],[148,Tr(p),'b']].forEach(([x,t,c])=>{
+      o+=h.rect(x-11,73,22,72,c,'',9)+h.bar(x-6,134-55*t,12,55*t+5,c)
+        +pan(h,x,167,c,9)+h.dot(x,168,4,c);
+    });
+    o+=h.spring(33,182,176,182,14,4,'a')+h.axes(230,172,235,132,'時間','溫度')
+      +h.line(239,17,266,17,'r',3)+h.text(274,23,'Ts','r',17,'start')
+      +h.line(328,17,355,17,'b',3,'5 4')+h.text(362,23,'Tr','b',17,'start');
+    const X=t=>235+215*t,TY=t=>162-117*t;
+    o+=trace(h,p,X,t=>TY(Ts(t)),'r',4)+trace(h,p,X,t=>TY(Tr(t)),'b',2.7,'6 6');
+    o+=h.line(14,208,466,208,'l',1.5)+h.text(19,235,'ΔT = Ts − Tr','k',19,'start')
+      +h.text(456,235,v>0?'結晶　Ts &gt; Tr':v<0?'熔化　Ts &lt; Tr':'同溫　Ts = Tr',k,18,'end')
+      +h.arrow(85,348,85,246)+h.arrow(85,292,466,292)+h.text(74,261,'放熱 ＋','r',16,'end')
+      +h.text(74,297,'0','m',16,'end')+h.text(74,340,'吸熱 −','b',16,'end')
+      +h.text(460,369,'樣品溫度 Ts','m',16,'end');
+    const TX=t=>90+358*Ts(t),Y=t=>292-285*dt(t);
+    o+=trace(h,p,TX,Y,'g')+h.dot(TX(p),Y(p),5,k);
+    return o;
+  }});
+
+// 鏈段先能移動，再排成晶區，熔化後解開。斷鏈的位置固定，拖曳時可逐格重看。
+function chains(h,p,air){
+  const mobile=h.seg(p,.065,.14),order=h.seg(p,.2,.3)-h.seg(p,.4,.51);
+  const broken=h.seg(p,.875,.996),oxidized=air?h.seg(p,.66,.76):0;
+  let o='';
+  for(let row=0;row<4;row++){
+    const points=[];
+    for(let j=0;j<=30;j++){
+      const phase=j*.74+row*2.1+mobile*p*31;
+      const dx=4*Math.cos(phase*.75)*(1-order),dy=11*Math.sin(phase)+4*Math.cos(phase*1.8+row);
+      points.push([31+6.45*j+dx+(Math.floor(j/8)-1.5)*6*broken,
+        285+21*row+(1-order)*dy+order*2*(j%2?1:-1)+broken*5*Math.sin(row+Math.floor(j/8))]);
+    }
+    const k=['b','g','a','b'][row];
+    if(!broken)o+=h.poly(points,k,3);
+    else for(let j=0;j<=24;j+=8)o+=h.poly(points.slice(j,j+8),k,3);
+    if(oxidized)for(const j of [5+row,20-row])o+=h.dot(...points[j],4*oxidized,'r');
+  }
+  return o;
+}
+GA.add('thermogram',{label:'高分子升溫時的 DTA 曲線與鏈段變化，切換空氣或氮氣比較氧化峰',vb:[480,386],dur:19,still:.998,
+  opts:[{id:'gas',items:[['air','空氣'],['n2','氮氣']]}],
+  steps:s=>[[0,'室溫下，玻璃態的高分子鏈段不易移動。先看縱軸，放熱向上，吸熱向下。'],
+    [.065,'到達玻璃轉移溫度，鏈段開始能動。熱容改變，基線往下移一階，沒有峰。'],
+    [.19,'結晶時，鏈段逐漸排整齊並放出熱，畫出向上的峰。'],
+    [.32,'結晶完成，曲線回到新的基線，晶區仍排得整齊。'],
+    [.39,'熔化要吸熱，曲線向下凹。晶區逐漸散開，鏈段恢復無序。'],
+    [.54,'熔化結束，曲線回到基線。接下來看有沒有氧氣。'],
+    [.64,s.gas==='air'?'空氣中，樣品和氧反應放熱，出現向上的氧化峰。切到氮氣比較同一段。':'氮氣中沒有氧化峰。照講義的 No oxidation，沿基線畫水平虛線。'],
+    [.875,'高溫使長鏈斷成小段。第 21 頁的分解向下畫，實際方向取決於反應。']],
+  draw(p,s,h){
+    const air=s.gas==='air',X=t=>64+382*t;
+    const peak=(t,a,b,c)=>h.seg(t,a,b)-h.seg(t,b,c);
+    const Y=t=>106+17*h.seg(t,.065,.14)-55*peak(t,.19,.272,.313)
+      +65*peak(t,.39,.456,.54)-(air?91*peak(t,.64,.748,.823):0)
+      +18*h.seg(t,.875,.912)+19*h.seg(t,.912,.95)+23*h.seg(t,.95,1);
+    let o=h.arrow(52,216,52,23)+h.arrow(52,216,467,216)
+      +h.text(25,33,'放熱','r',16)+h.text(25,121,'ΔT','k',18)+h.text(25,203,'吸熱','b',16)
+      +h.text(461,238,'溫度','m',16,'end')+h.text(57,238,'室溫','m',15,'start');
+    // 氮氣在氧化區只畫虛線，空氣則保留虛線作為對照。
+    if(p>.64)o+=h.line(X(.64),123,X(Math.min(p,.875)),123,'m',2,'6 5');
+    if(air||p<=.64)o+=trace(h,p,X,Y,'k',3);
+    else{
+      o+=h.curve(x=>Y((x-64)/382),64,X(.64),1,'k',3,156);
+      if(p>.875)o+=h.curve(x=>Y((x-64)/382),X(.875),X(p),1,'k',3,50);
+      o+=h.dot(X(p),Y(p),5,'g');
+    }
+    if(p>=.065)o+=h.text(90,89,'Tg','g',18);
+    if(p>=.19)o+=h.text(161,51,'Tc 結晶','r',17);
+    if(p>=.39)o+=h.text(238,208,'Tm 熔化','b',16);
+    if(p>=.64){
+      if(air)o+=h.text(349,20,'氧化','r',17);
+      o+=h.text(349,148,'No oxidation','m',15);
+    }
+    if(p>=.875)o+=h.text(435,110,'分解','b',16);
+    const [title,detail,k]=p<.065?['玻璃態','鏈段不易移動','m']:
+      p<.19?['Tg　玻璃轉移','鏈段開始移動','g']:
+      p<.39?['Tc　結晶','鏈段排列整齊','r']:
+      p<.64?['Tm　熔化','晶區散開','b']:
+      p<.875?(air?['氧化放熱','紅點標出氧化處','r']:['沒有氧化峰','曲線沿虛線走平','g']):
+      ['高溫分解','長鏈斷成小段','b'];
+    return o+h.line(12,251,468,251,'l',1.6)+chains(h,p,air)
+      +h.text(352,288,air?'空氣中':'氮氣中','m',16)
+      +h.text(352,326,title,k,21)+h.text(352,358,detail,'k',17);
+  }});
+
+GA.add('dsc',{label:'同一次熔化，功率補償式維持同溫，熱通量式從康銅盤兩側溫差換算熱流',vb:[480,378],dur:11,still:.52,
+  opts:[{id:'mode',items:[['power','功率補償式'],['flux','熱通量式']]}],
+  steps:s=>s.mode==='power'?[
+    [0,'兩個小加熱器各自供電。鉑電阻溫度計監測兩邊，讓樣品和參考物一起升溫。'],
+    [.28,'樣品開始熔化。樣品側加熱器多補功率，兩邊的溫度仍然一樣。'],
+    [.52,'補償功率差最大時，吸熱谷最深。接著樣品需要的額外功率逐漸變小。'],
+    [.76,'熔化結束，兩邊所需功率又相同，曲線回到基線。']
+  ]:[
+    [0,'一座爐子加熱共用的康銅盤，熱由盤傳給樣品和參考物。'],
+    [.28,'熔化要吸熱，樣品溫度落後。盤下的熱電偶偵測到兩邊有溫差。'],
+    [.52,'把溫差換算成熱流差，畫出同一個吸熱谷。這時樣品側溫度較低。'],
+    [.76,'熔化結束，兩邊溫差消失，熱流差回到基線。']
+  ],
+  draw(p,s,h){
+    const power=s.mode==='power',melt=t=>h.seg(t,.28,.52)-h.seg(t,.52,.76),q=melt(p);
+    let o=h.text(119,24,'樣品 Ts','r',17)+h.text(361,24,'參考物 Tr','b',17)
+      +h.text(240,55,power||!q?'Ts = Tr':'Ts &lt; Tr','k',19);
+    const tempS=p-(power?0:.155*q);
+    [119,361].forEach((x,j)=>{
+      const c=j?'b':'r',t=j?p:tempS;
+      o+=h.rect(x-69,38,138,15,'l')+h.bar(x-67,40,24+t*109,11,c);
+    });
+    if(power){
+      o+=h.rect(26,174,428,30,'m','b',6)+h.text(240,195,'控溫熱沉','k',16)
+        +h.text(240,105,'鉑電阻','k',16)+h.text(240,127,'測溫','k',16);
+      [119,361].forEach((x,j)=>{
+        const extra=j?0:q;
+        o+=h.rect(x-67,72,134,102,'m','a',9)+pan(h,x,106,j?'b':'r',10)
+          +h.dot(x,111,4,'k')+h.spring(x-53,153,x+53,153,9,6,'a');
+        for(const d of [-30,0,30])o+=h.arrow(x+d,141,x+d,125-13*extra,'r',2+extra*2);
+      });
+    }else{
+      o+=h.rect(26,71,428,133,'m','a',10)+h.text(240,99,'康銅盤','g',17)
+        +h.path('M27 127H74L86 108H152L164 127H316L328 108H394L406 127H453','g',5)
+        +h.spring(56,186,424,186,24,5,'a')+h.text(240,169,'單一加熱爐','k',16);
+      [119,361].forEach((x,j)=>{
+        o+=pan(h,x,106,j?'b':'r',10)+h.dot(x,114,5,'k')
+          +h.poly([[x-7,147],[x,114],[x+7,147]],'k',1.8)
+          +h.text(x,165,'熱電偶','m',15);
+        const dir=j?-1:1;
+        o+=h.arrow(x-dir*79,116,x-dir*52,116,'r',j?2.6:2.6+q*3);
+      });
+    }
+    o+=h.line(12,217,468,217,'l',1.6)+h.text(108,245,power?'各自供應的功率':'熱電偶測得的溫度','k',16);
+    [0,1].forEach(j=>{
+      const y=265+j*34,c=j?'b':'r';
+      const width=power?55+(j?0:68*q):24+99*(j?p:tempS);
+      o+=h.text(49,y+11,j?'參考':'樣品',c,15,'end')+h.rect(56,y-2,132,16,'l')+h.bar(58,y,width,12,c);
+    });
+    o+=h.text(108,351,power?'量補償功率差':'溫差換算熱流差','k',16)
+      +h.arrow(198,286,224,286,'g')+h.axes(239,346,223,110,'溫度','熱流差')
+      +h.line(243,271,453,271,'l',1.6,'5 4')+h.text(448,258,'放熱向上','m',15,'end')
+      +trace(h,p,t=>245+203*t,t=>271+57*melt(t),'b');
+    return o;
+  }});
+
+GA.add('calib',{label:'先無盤測基線，再以銦校正熱流和溫度，從 PET 熔化峰面積求結晶度',vb:[480,388],dur:20,still:.97,
+  steps:[[0,'兩邊都不放盤，先記下整段溫區的基線斜率和偏移。'],
+    [.14,'把儲存的基線從後續量測中扣除，圖中示範扣除的效果。'],
+    [.23,'樣品盤放已知質量的銦，另一邊放空參考盤。銦熔化吸熱，曲線往下。'],
+    [.41,'用銦的已知熔化熱對照藍色面積，求出儀器常數。'],
+    [.50,'用同一次量測的熔化起始溫度對準銦的已知熔點，校正溫度軸。'],
+    [.6,'把銦換成 PET。量熔化谷與基線之間的面積，取正值。'],
+    [.78,'峰面積乘上儀器常數，再除以樣品質量，得到每克熔化焓 42.0 J/g。'],
+    [.86,'完全結晶的 PET 每克需要 140 J。樣品只需要其中三成，所以結晶度是 30.0%。']],
+  draw(p,s,h){
+    const base=p<.23,indium=!base&&p<.6,result=p>=.86;
+    const title=base?'① 無盤基線':indium?(p<.5?'② 銦校正熱流':'③ 銦校正溫度'):result?'④ PET 結晶度':'④ PET 熔化峰面積';
+    let o=h.text(240,25,title,'k',20);
+    [124,356].forEach((x,j)=>{
+      const label=base?'無盤':j?'空參考盤':indium?'銦':'PET';
+      o+=h.text(x,51,label,j?'m':'b',16)+h.rect(x-59,83,118,9,'m','a');
+      if(!base)o+=pan(h,x,82,'b',j?0:12);
+    });
+    const u=base?h.clamp(p/.14):indium?h.clamp((p-.23)/.18):h.clamp((p-.6)/.18);
+    const X=t=>72+367*t,zero=161,bg=t=>-16-25*t;
+    const mid=indium?.46:.58,spread=indium?.065:.105;
+    const Y=t=>base?zero+bg(t)*(1-h.seg(p,.14,.2)):zero+(indium?70:57)*h.gauss(t,mid,spread);
+    o+=h.arrow(60,246,458,246)+h.arrow(60,246,60,107)
+      +h.text(46,121,'熱流','k',16,'end')+h.text(458,268,'溫度','m',16,'end')
+      +h.line(68,zero,449,zero,'m',1.5,'6 5');
+    if(base&&p>=.14)o+=h.line(X(0),zero+bg(0),X(1),zero+bg(1),'m',1.5,'5 5');
+    if(!base){
+      let d='M'+X(0)+' '+zero;
+      for(let j=0;j<=100;j++){
+        const t=j*u/100;
+        d+='L'+X(t).toFixed(1)+' '+Y(t).toFixed(1);
+      }
+      o+=h.area(d+'L'+X(u)+' '+zero+'Z','b');
+      if(indium&&p>=.50){
+        // 高斯峰前緣反曲點的切線與基線相交於 mid - 2σ。
+        const x=X(mid-2*spread);
+        o+=h.line(x,zero,X(mid-.45*spread),zero+1.55*70*Math.exp(-.5),'a',2)
+          +h.line(x,zero,x,246,'a',1.8,'4 4')+h.dot(x,zero,4,'a')
+          +h.text(x,142,'熔化起點','a',16)+h.text(x,267,'銦的已知熔點','a',16);
+      }else o+=h.text(257,136,indium?'銦熔化吸熱':'PET 熔化吸熱','b',17);
+    }
+    o+=trace(h,u,X,Y,base?'g':'b')+h.line(12,280,468,280,'l',1.5);
+    if(result){
+      o+=h.text(113,306,'完全結晶','m',16,'end')+h.bar(125,294,218,13,'m')+h.text(357,306,'140 J/g','m',16,'start')
+        +h.text(113,333,'樣品','b',16,'end')+h.bar(125,321,218*.3,13,'b')+h.text(203,333,'42.0 J/g','b',16,'start')
+        +h.text(240,371,'42.0 ÷ 140 = 0.300 = 30.0%','g',22);
+    }else{
+      const [a,b]=base?['兩側都不放盤',p<.14?'記下基線的斜率與偏移':'後續量測扣掉這條基線']:
+        indium?(p<.50?['銦的已知熔化熱 ÷ 峰面積',p<.41?'藍色區域是熔化峰面積':'得到儀器常數（cell constant）']:
+          ['用銦的熔點校正溫度軸','較寬的溫區要用多種標準品']):
+          ['峰面積 × 儀器常數 ÷ 樣品質量',p<.78?'計算每克 PET 吸收的熱量':'PET 每克熔化焓 = 42.0 J/g'];
+      o+=h.text(240,318,a,'k',19)+h.text(240,358,b,'g',18);
+    }
+    return o;
+  }});
+})();
+
+// CH7 質譜。所有選項共用同一條時間軸，暫停時也能切換比較。
+(function(){
+const PI=Math.PI, sin=Math.sin, cos=Math.cos;
+const opt=(id,...items)=>({id,items});
+const group=(svg,opacity)=>`<g opacity="${opacity}">${svg}</g>`;
+const cross=(h,x,y,k)=>h.line(x-5,y-5,x+5,y+5,k,3)+h.line(x-5,y+5,x+5,y-5,k,3);
+function slit(h,x,y,gap,height,k='k'){
+  return h.line(x,y-height,x,y-gap,k,5)+h.line(x,y+gap,x,y+height,k,5);
+}
+
+GA.add('ei',{label:'電子垂直撞擊氣態分子，正離子穿過加速板。比較加壓前後的相對峰高',vb:[480,372],dur:10,still:.49,
+ opts:[opt('pressure',['lo','低壓'],['hi','高壓'])],
+ steps:s=>[[0,'加熱燈絲放出電子。約 70 V 的電位差讓電子往下加速，氣態分子從左邊進來。'],
+   [.32,'電子束和氣流垂直相交。M 失去一個電子成為 M·⁺，連同入射電子共有兩個電子離開。'],
+   [.54,'這次分子離子裂成帶正電的 A⁺ 和中性碎片。'],
+   [.66,'正的推斥極推出 A⁺，負極板把它加速送往分析器。'],
+   [.86,s.pressure==='hi'?'加壓後，離子更常撞到分子。相對於 M·⁺，碰撞產物峰升高，同位素峰維持原比例。':'比較下方兩種可能的來源。切到高壓，看哪一種的 M+1 峰比原先高。']],
+ draw(p,s,h){
+  const hi=s.pressure==='hi',x=170,y=116;
+  let o=h.text(14,27,'燈絲 W / Re','k',16,'start')+h.spring(143,22,197,22,7,5,'a')
+    +h.text(230,28,'電子 e⁻','b',16,'start')+h.dot(216,22,5,'b')
+    +h.text(196,68,'約 70 V','b',16,'start')+h.arrow(187,40,187,86,'b',1.8)
+    +h.text(39,88,'氣態 M','m')+h.arrow(12,y,144,y,'l',3)
+    +slit(h,87,y,22,56,'r')+h.text(87,50,'＋','r',20)+h.text(61,195,'推斥極','r')
+    +h.rect(134,183,72,9,'b','b')+h.text(x,214,'陽極 ＋','b')
+    +h.text(325,44,'負加速板','g')+h.text(426,87,'分析器','k')
+    +h.arrow(378,y,463,y,'m')+h.text(329,208,'M + e⁻ → M·⁺ + 2e⁻','k',18);
+  for(const a of [275,315,355]) o+=slit(h,a,y,23,54,'g')+h.text(a+13,82,'−','g',18);
+  if(p<.32){
+    const q=p/.32;
+    o+=h.ball(22+148*q,y,'M','k',16)+h.dot(x,31+85*q*q,5,'b');
+  }else{
+    const t=h.clamp((p-.32)/.2);
+    if(t<1)for(const a of [-1,1])o+=h.dot(x+a*26*t,y+26+39*t,5,'b');
+    if(p<.54)o+=h.ball(x,y,'M·⁺','r',21);
+    else{
+      const u=h.seg(p,.54,.66),v=h.clamp((p-.66)/.25);
+      o+=h.dot(x-13-5*u,y-21-18*u,8,'m')+h.ball(x+22*u+250*v*v,y,'A⁺','r',16);
+      if(u>.92)o+=h.text(125,82,'中性','m',15,'end');
+      if(p>.66&&v<.52)o+=h.arrow(103,y,152,y,'r');
+    }
+  }
+  // 分開畫兩個來源，兩圖的分母都固定為分子離子峰。
+  o+=h.line(12,228,468,228,'l')+h.text(240,251,'M+1 的兩種來源｜以 M·⁺ 峰高為準','k',17)
+    +h.line(240,265,240,360,'l',1.5);
+  for(const [a,k,title,H,desc] of [[20,'r','碰撞產物',hi?56:12,hi?'比例升高':'比例低'],[256,'b','同位素',21,'比例固定']]){
+    o+=h.text(a,294,title,k,16,'start')+h.text(a,322,desc,'m',15,'start')
+      +h.line(a+90,337,a+208,337,'k',1.6)+h.bar(a+109,265,6,72,'m')+h.bar(a+172,337-H,6,H,k)
+      +h.text(a+112,359,'M·⁺','m')+h.text(a+175,359,'M+1',k);
+  }
+  return o;
+ }});
+
+// p.24 的代表峰，峰高取圖中概略比例。p.26 另標明 FD 的同位素峰。
+const spectra={
+ ei:[[18,70],[28,51],[42,31],[56,15],[84,100],[129,6],[147,0.7]],
+ fi:[[45,6],[84,40],[129,29],[130,100],[148,11]],
+ fd:[[148,100],[149,4]]
+};
+GA.add('soft',{label:'麩胺酸在 EI、FI、FD 的游離過程和代表峰',vb:[480,312],dur:7,still:.9,
+ opts:[opt('mode',['ei','EI'],['fi','FI'],['fd','FD'])],
+ steps:s=>({
+   ei:[[0,'氣態麩胺酸遇到高速電子。'],[.35,'分子失去電子後容易斷鍵，出現許多小碎片。'],[.58,'最高的是 84。找找右端的 147，分子離子峰幾乎看不見。']],
+   fi:[[0,'氣態分子移近帶正電的碳尖端，電場集中在尖端。'],[.35,'電子穿隧移到尖端，正離子離開，碎片比 EI 少。'],[.58,'最高的 130 是脫水再加質子的結果。還能看到加了質子的 148。']],
+   fd:[[0,'把樣品直接塗在多尖端發射器上，省去先氣化的步驟。'],[.35,'加上強電場，離子直接從表面脫附。'],[.58,'幾乎只剩 (M+H)⁺ 的 148 峰。旁邊很小的 149 是同位素峰。']]
+ })[s.mode],
+ draw(p,s,h){
+  const mode=s.mode,ei=mode==='ei',fd=mode==='fd',t=h.seg(p,.35,.66),arr=h.seg(p,.5,.82);
+  let o=h.line(185,10,185,263,'l',1.5)+h.text(92,27,ei?'EI 電子撞擊':fd?'FD 表面脫附':'FI 尖端放電','k',18)
+    +h.text(333,27,'麩胺酸（M = 147）','k',18);
+  if(ei){
+    o+=h.spring(66,62,118,62,7,5,'a')+h.text(92,217,'氣態進樣','m');
+    if(p<.35)o+=h.dot(92,71+66*(p/.35)**2,5,'b')+h.ball(92,137,'M','k',16);
+    else if(p<.45)o+=h.ball(92,137,'M·⁺','r',20);
+    else for(let i=0;i<6;i++){
+      const a=i*PI/3,d=(40+16*(i%2))*t;
+      o+=h.dot(92+d*cos(a),137+d*sin(a),i===0?11:6,i%2?'m':'r');
+    }
+  }else{
+    o+=h.line(20,84,20,186,'k',6)+h.text(92,64,fd?'強電場':'10–20 kV','a',17)
+      +h.text(92,217,fd?'樣品塗在尖端':'氣態進樣','m');
+    for(const y of [100,137,174]){
+      o+=h.poly([[20,y-12],[60,y],[20,y+12]],'a',2.6)+h.text(33,y+5,'+','a',15);
+      if(fd&&y!==137)o+=h.dot(64,y,6,'g');
+    }
+    if(fd){
+      if(p<.35)o+=h.ball(73,137,'M','g',15);
+      else o+=h.ball(74+79*t,137,'+','g',15);
+    }else{
+      const x=149-51*h.seg(p,0,.35)+55*t;
+      o+=h.ball(x,137,p<.35?'M':'＋',p<.35?'k':'g',16);
+      if(p>=.35&&p<.56)o+=h.dot(77-17*h.seg(p,.35,.56),137,5,'b');
+      o+=h.text(92,242,'10⁸ V/cm','a');
+    }
+  }
+  const X=m=>209+1.46*m,base=ei?84:fd?148:130,k=ei?'r':'g';
+  o+=h.arrow(209,226,209,45,'m',1.8)+h.arrow(209,226,466,226,'m',1.8)
+    +h.text(220,60,'相對強度','m',15,'start')+h.text(465,268,'m/z','m',15,'end');
+  for(const m of [0,40,80,120,160])o+=h.line(X(m),227,X(m),232,'m',1.5)+h.text(X(m),249,m,'m',15);
+  for(const [m,H] of spectra[mode]){
+    const top=226-H*1.5,major=m===base;
+    o+=h.line(X(m),225,X(m),top,'l',1.3);
+    if(arr>0)o+=h.bar(X(m)-(major?1.5:.85),226-H*1.5*arr,major?3:1.7,H*1.5*arr,major?k:'b');
+    if(major||(!ei&&[45,84,148].includes(m))||(ei&&[18,42,147].includes(m))){
+      o+=h.text(X(m),top-9,m,major?k:'b',major?18:15);
+    }
+    if(m===149)o+=h.text(451,190,'149','b',15)+h.arrow(449,195,X(149)+3,217,'b',1.5);
+  }
+  return o+h.line(12,276,468,276,'l')+h.text(240,301,ei?'基峰 84，分子離子峰 147 幾乎消失':fd?'基峰 148，旁邊是 149 同位素峰':'基峰 130，仍看得到 (M+H)⁺ 的 148 峰',k,17);
+ }});
+
+GA.add('maldi',{label:'比較脈衝雷射激發共結晶與高速中性原子撞擊液態基質',vb:[480,340],dur:9,still:.73,
+ opts:[opt('mode',['maldi','MALDI'],['fab','FAB'])],
+ steps:s=>s.mode==='fab'?
+   [[0,'把樣品溶在黏稠的甘油裡。先將氬原子游離。'],[.13,'氬離子在電場中加速到數 keV，再中和成高速原子。'],
+    [.31,'撞上液面的是高速中性原子。'],[.48,'液面濺射出正離子和負離子。'],[.72,'甘油流回凹洞，補平受撞擊的表面。']]:
+   [[0,'少量分析物 M 和大量吸光基質在金屬板上一起結晶。'],[.21,'一個雷射脈衝射向基質。'],[.36,'基質吸收光能，帶著中性分析物一起脫附。'],
+    [.56,'在羽流中，帶質子的基質把 H⁺ 交給 M，形成 (M+H)⁺。'],[.75,'電場把正離子引出，送進上方的 TOF 分析器。']],
+ draw(p,s,h){
+  const fab=s.mode==='fab';
+  let o=h.rect(52,289,376,14,'k','m')+h.text(240,328,fab?'黏稠液態基質（甘油）':'金屬板','m',17);
+  if(fab){
+    const u=h.seg(p,.48,.59),rise=h.clamp((p-.48)/.43),dip=26*u*(1-h.seg(p,.72,.96));
+    const surface=`M52 224 H166 Q190 224 210 ${224+dip} Q230 224 254 224 H428`;
+    o+=h.area(surface+' V289 H52 Z','g')+h.text(330,38,'快速原子撞擊','k',19)
+      +h.text(330,69,p<.48?'數 keV 的原子束':'正、負離子濺出','m')+h.text(87,35,p<.13?'游離':p<.31?'加速':'中和後的 Ar','a',17);
+    if(rise>.02&&rise<.29)o+=h.path('M52 224 H151 M269 224 H428','g',3);
+    else o+=h.path(surface,'g',3);
+    const a=h.clamp((p-.13)/.18),v=.48*a*a+.52*h.clamp((p-.31)/.17);
+    if(p<.48)o+=h.ball(82+128*v,65+156*v,p<.09||p>=.31?'Ar':'Ar⁺','a',19);
+    for(const x of [99,327,380])o+=h.ball(x,259,'M','g',14);
+    for(const dir of [-1,1]){
+      o+=h.ball(210+dir*(24+77*rise),248-145*rise,p<.48?'M':dir===1?'−':'+',p<.48?'g':dir===1?'b':'r',15);
+      if(u>0)for(let j=0;j<4;j++)o+=h.dot(210+dir*(34+j*18)*rise,224-(86+j*14)*rise+61*rise*rise,4,'g');
+    }
+    return o;
+  }
+  o+=h.text(240,27,'TOF','k',19)+h.path('M179 10 V72 H214 M301 10 V72 H266','k',3)
+    +h.line(135,90,214,90,'m',3,'5 5')+h.line(266,90,345,90,'m',3,'5 5')+h.text(359,96,'引出電極','m',16,'start')
+    +h.text(70,33,'脈衝雷射','r',17)+h.text(74,56,'337 nm','r')
+    +h.dot(345,160,7,'g')+h.text(365,166,'基質','g',16,'start')
+    +h.ball(345,200,'M','b',14)+h.text(365,206,'分析物','b',16,'start');
+  const set=h.seg(p,0,.2),up=h.seg(p,.36,.6),out=h.seg(p,.75,.96);
+  for(let i=0;i<15;i++)for(let j=0;j<3;j++){
+    const x=72+24*i,y=276-21*j;
+    if(j===2&&Math.abs(i-7)<=1)continue;
+    o+=h.dot(x+8*(1-set)*sin(i+j),y-(1-set)*(j*9+7*(i%3)),8,'g');
+  }
+  if(p>=.21&&p<.41){
+    const a=h.clamp((p-.36)/.05),b=h.clamp((p-.21)/.15);
+    o+=h.wave(83+109*a,72+162*a,83+109*b,72+162*b,5,22,p*19,'r',3);
+  }
+  const donorX=216-46*up,donorY=234-94*up;
+  o+=h.dot(192-39*up,234-52*up,8,p>=.36&&p<.48?'a':'g')
+    +h.dot(264+38*up,234-112*up,8,'g')+h.dot(donorX,donorY,10,'g');
+  if(p>=.36)for(let i=0;i<7;i++)o+=h.dot(222+up*(i*21-48),234-up*(30+i%3*13),4,'g');
+  if(p>=.56&&p<.7){
+    const t=h.seg(p,.56,.7);
+    o+=h.ball(donorX+24+15*t,donorY,'H⁺','a',14);
+  }
+  o+=h.ball(240,234-94*up-85*out-27*(1-set),p>=.7?'MH⁺':'M',p>=.7?'r':'b',p>=.7?20:16);
+  return o;
+ }});
+
+// 上下兩個投影用相同的 z 位置。合看時，任一方向撞柱就終止兩條軌跡。
+GA.add('quad',{label:'四極柱的 xz 高通、yz 低通和兩平面共同的帶通範圍',vb:[480,380],dur:8,still:.96,
+ opts:[opt('plane',['both','合起來'],['x','只看 xz'],['y','只看 yz'])],
+ steps:s=>[[0,'三種正離子向右飛。兩對電極的直流電壓相反，射頻電壓相差 180°。'],
+   [.24,s.plane==='y'?'輕離子能跟上快速變化的電場，重離子逐漸被負直流拉向柱子。':'在 xz 平面，輕離子的擺幅越來越大，重離子偏得比較少。'],
+   [.51,s.plane==='x'?'輕離子撞到柱子。xz 放行中、重兩種，叫高通。':s.plane==='y'?'重離子撞到柱子。yz 放行輕、中兩種，叫低通。':'輕離子在 xz 撞柱，重離子在 yz 撞柱。另一個投影的軌跡也會跟著中斷。'],
+   [.9,s.plane==='both'?'只有中間的離子兩邊都穩定，通過下圖著色的窄範圍，這就是帶通。':'下圖著色的區域可以通過。切到「合起來」，看兩個平面都能通過的範圍。']],
+ draw(p,s,h){
+  const both=s.plane==='both',u=h.clamp(p/.9),ions=[['輕','b'],['中','g'],['重','r']];
+  let o=h.text(14,24,'正離子','m',16,'start')+h.arrow(351,19,424,19,'m')+h.text(442,24,'z','m',17);
+  ions.forEach(([name,k],i)=>o+=h.dot(120+77*i,18,6,k)+h.text(140+77*i,24,name,k,17));
+  for(const xz of [true,false]){
+    if(!both&&xz!==(s.plane==='x'))continue;
+    const mid=both?(xz?99:217):157,R=both?39:73,rod=xz?'b':'r';
+    o+=h.text(43,mid-9,xz?'xz 高通':'yz 低通',rod,16)
+      +h.text(43,mid+17,xz?'正 DC':'負 DC','m',15);
+    for(const d of [-1,1])o+=h.rect(86,mid+d*(R+6)-5,322,10,rod,rod,5);
+    o+=h.line(88,mid,423,mid,'l',1.3,'5 6')+h.bar(447,mid-R,7,R*2,'m');
+    ions.forEach(([name,k],i)=>{
+      const hit=xz?i===0:i===2,stop=hit||(both&&i!==1),end=stop ? .55 : 1;
+      const y=t=>{
+        const q=t/.55;
+        if(hit)return mid+(xz?-1:1)*(R-4)*(xz?(.13+.87*q*q)*cos(6*PI*q):.13+.87*q*q+.05*sin(6*PI*q));
+        return mid+R*((i-1)*.48+(i===2?.08:.16)*sin((xz?1:-1)*10*PI*t+i));
+      };
+      const last=Math.min(u,end),x=88+353*last;
+      o+=h.curve(X=>y((X-88)/353),88,x,1,k,2.5,90);
+      if(stop&&u>=end){
+        if(hit)o+=cross(h,x,y(end),k);
+      }else o+=h.dot(x,y(last),5.5,k);
+    });
+  }
+  // 筆記 p.6 的通過率圖。斜邊交疊的部分才是通帶。
+  const a=[[92,344],[180,344],[239,294],[340,294]],b=[[92,294],[190,294],[249,344],[340,344]];
+  const top=both?[[180,344],[215,314.3],[249,344]]:s.plane==='x'?a:b;
+  o+=h.line(12,278,468,278,'l',1.5)+h.text(44,315,'通過率','m',15)
+    +h.area('M92 344 L'+top.map(q=>q.join(' ')).join(' L')+' L340 344 Z','g')
+    +h.arrow(92,344,353,344,'m',1.6)+h.arrow(92,344,92,284,'m',1.6);
+  if(s.plane!=='y')o+=h.poly(a,'b',2);
+  if(s.plane!=='x')o+=h.poly(b,'r',2);
+  ions.forEach(([name,k],i)=>o+=h.text(132+83*i,367,name,k,15));
+  return o+h.text(337,367,'m/z','m',15)+h.text(413,315,both?'帶通':s.plane==='x'?'高通':'低通','k',18)
+    +h.text(413,342,both?'只過中':'過'+(s.plane==='x'?'中、重':'輕、中'),'g',16);
+ }});
+
+GA.add('tof',{label:'直線式依質荷比分時抵達，反射式補償同質荷比的動能差',vb:[480,350],dur:8,still:.93,
+ opts:[opt('path',['linear','直線式'],['mirror','反射式'])],
+ steps:s=>s.path==='linear'?
+   [[0,'比較電荷相同、質量不同的離子。它們同時出發，通過相同的加速電壓。'],[.21,'進入無場區後各自等速前進。輕的速率較大，逐漸拉開距離。'],
+    [.62,'輕離子先到，偵測器先記下一個訊號。'],[.88,'重離子後到，得到第二個訊號。兩峰代表不同的 m/z。']]:
+   [[0,'改看相同 m/z 的兩顆離子。紅色的起始動能較大，先到反射鏡。'],[.18,'鏡內的電場使離子減速。紅色先進入，還會往更深處走。'],
+    [.45,'紅色的折返點較深，藍色的較淺。'],[.63,'藍色先離開反射鏡，紅色在回程逐漸追上。'],[.9,'兩顆幾乎同時抵達，訊號集中成一個窄峰，解析度提高。']],
+ draw(p,s,h){
+  const mirror=s.path==='mirror',X=t=>66+370*t;
+  let o=h.text(240,24,mirror?'同 m/z，起始動能不同':'同電荷，不同 m/z','k',18)
+    +h.line(14,253,466,253,'l',1.5)+h.text(19,277,'訊號','m',15,'start')
+    +h.arrow(66,317,461,317,'m',1.8)+h.text(458,340,'時間','m',15,'end');
+  const peak=(t,k,label)=>{
+    const a=X(t);
+    if(p>=t)o+=h.poly([[a-6,316],[a,272],[a+6,316]],k,3)+h.text(a,338,label,k,16);
+  };
+  if(!mirror){
+    o+=h.text(55,59,'加速區','a')+h.text(246,59,'無場漂移管','m')+h.text(431,59,'偵測器','m')
+      +h.rect(23,74,67,134,'a','a')+h.line(90,74,429,74,'m')+h.line(90,208,429,208,'m')
+      +h.bar(430,74,10,134,'k')+h.text(258,237,'管長 L','m',16)
+      +h.arrow(212,231,90,231,'l')+h.arrow(305,231,430,231,'l');
+    for(const [y,at,k,name] of [[110,.62,'b','輕'],[172,.88,'r','重']]){
+      // 加速段與漂移段在交界處速率連續。
+      const ramp=at*100/434,t=Math.min(p,at);
+      const x=t<ramp?40+50*(t/ramp)**2:90+334*(t-ramp)/(at-ramp);
+      o+=h.line(40,y,x,y,k,2.4)+h.dot(x,y,6,k)+h.text(57,y-12,name,k,16);
+      peak(at,k,name);
+    }
+  }else{
+    o+=h.text(65,57,'脈衝','m')+h.text(161,57,'快','r',17)+h.dot(140,51,6,'r')
+      +h.text(227,57,'慢','b',17)+h.dot(206,51,6,'b')+h.text(367,57,'離子反射鏡','a',17)
+      +h.rect(270,71,188,161,'a','a')+h.text(64,243,'偵測器','m')
+      +h.bar(49,73,8,31,'m')+h.bar(49,189,8,31,'k');
+    for(let x=285;x<451;x+=23)o+=h.line(x,76,x,227,'a',1,'3 6');
+    // 水平等速漂移，鏡內等加速度折返。兩速率比互為倒數，總飛行時間相同。
+    const t=h.clamp(p/.9);
+    for(const [ratio,k,dy] of [[1.55,'r',-7],[1/1.55,'b',7]]){
+      const enter=.5/(1+ratio),depth=105*ratio;
+      const point=q=>{
+        const f=Math.min(q,1-q);
+        const x=f<enter?60+210*f/enter:270+depth*(1-((.5-f)/(.5-enter))**2);
+        return [x,88+116*q+dy*(1-2*q)];
+      };
+      const route=Array.from({length:121},(_,i)=>point(i/120));
+      o+=group(h.poly(route,k,2),.22)+h.poly(route.slice(0,1+Math.floor(120*t)).concat([point(t)]),k,2.7)
+        +h.dot(...point(t),6,k);
+    }
+    peak(.9,'g','同時到');
+  }
+  return o+h.line(X(p),267,X(p),317,'a',1.6,'4 4');
+ }});
+
+// 以原本通過的離子為基準，三種 m/z 的平方根等比排列。
+const settings={base:[1,1,'中'],B:[1.22,1,'重'],V:[1,1.22**2,'輕']};
+GA.add('sector',{label:'固定出口，改變磁場或加速電壓選質量，加入 ESA 先濾動能',vb:[480,365],dur:9,still:.96,
+ opts:[opt('setup',['mag','只有磁場'],['esa','加上 ESA']),opt('scan',['base','原設定'],['B','調高 B'],['V','調高 V'])],
+ steps:s=>[[0,s.setup==='esa'?'同電荷的正離子先進入兩片彎曲的直流極板。動能越大，轉彎半徑越大。':'先看只有磁場的情況。三種離子經相同電壓加速，同一種離子的動能也可能略有差異。'],
+   [.29,s.setup==='esa'?'動能太高的撞到狹縫上緣，太低的撞到下緣。動能合適的離子繼續往右。':'沒有先篩動能，連同一種離子也會在磁場中走出不同半徑。'],
+   [.42,'進入磁場時，磁力讓正離子向下轉彎。m/z 大的半徑大，走外圈。'],
+   [.82,(s.scan==='B'?'調高 B，離子更容易轉彎，改選較大的 m/z。':s.scan==='V'?'調高 V，離子跑得更快，改選較小的 m/z。':'出口位置固定，這次只有中間的 m/z 通過。')+(s.setup==='esa'?'加上 ESA 後，通過的離子束更集中。':'淡色範圍表示同種離子的動能差造成的分散。')]],
+ draw(p,s,h){
+  const esa=s.setup==='esa',[B,V,chosen]=settings[s.scan];
+  const ions=[['輕','b',1/1.22],['中','g',1],['重','r',1.22]];
+  let o=h.text(14,26,'同電荷','m',16,'start')+h.text(351,27,'m/z = B²r²e/(2V)','k',18);
+  ions.forEach(([name,k],i)=>o+=h.dot(90+55*i,20,5,k)+h.text(109+55*i,26,name,k,16));
+  o+=h.rect(227,52,225,138,'b','b')+h.text(359,76,'磁場 B','b',17)
+    +h.text(427,253,'出口','m',15,'start')+h.line(224,248,316,248,'k',4)+h.line(338,248,422,248,'k',4)
+    +h.rect(296,281,62,9,'k','g')+h.text(327,311,'偵測器','m')
+    +h.line(12,321,468,321,'l',1.5);
+  const title=s.scan==='B'?'B 增大，V 固定':s.scan==='V'?'V 增大，B 固定':'B、V 原設定';
+  o+=h.text(112,349,title,'k',17)+h.text(347,349,'通過出口：'+chosen+'離子',ions.find(a=>a[0]===chosen)[1],18);
+  if(esa){
+    o+=h.text(76,58,'ESA 篩動能','a',17)+h.text(180,55,'過高','r',15)
+      +h.text(180,139,'過低','b',15)+slit(h,180,90,10,26)
+      +h.path('M20 181 A109 109 0 0 1 129 72','a',4)
+      +h.path('M56 181 A73 73 0 0 1 129 108','a',4)
+      +h.text(25,109,'＋','a',18)+h.text(90,144,'−','a',18)+h.text(55,278,'離子源','m');
+    // 三束沿電極彎曲，超出動能範圍的兩束止於狹縫。
+    for(const d of [-1,1,0]){
+      const k=d<0?'r':d>0?'b':'g',u=h.clamp(p/.29);
+      const f=t=>{
+        if(t<.22)return [38,247-66*t/.22];
+        if(t<.8){
+          const a=PI/2*(t-.22)/.58;
+          return [129-91*cos(a),181-91*sin(a)+d*12*(1-cos(a))];
+        }
+        return [129+51*(t-.8)/.2,90+d*(12+7*(t-.8)/.2)];
+      };
+      o+=h.poly(Array.from({length:61},(_,i)=>f(i*u/60)),k,2);
+      if(u<1)o+=h.dot(...f(u),4,k);
+      else if(d)o+=cross(h,...f(1),k);
+    }
+    if(p>=.29){
+      const a=180+47*h.clamp((p-.29)/.13);
+      o+=h.line(180,90,a,90,'g',3);
+      if(p<.42)o+=h.dot(a,90,5,'g');
+    }
+    o+=h.text(148,204,'窄動能範圍','g',16)+h.text(148,228,'再依 m/z 分開','m',15);
+  }else{
+    o+=h.text(105,65,'離子源與加速區','k',16)+h.bar(19,74,8,32,'m')
+      +h.arrow(41,120,200,120,'a')+h.text(119,145,'加速電壓 V','a',16)
+      +h.text(110,195,'同一種離子','m',16)+h.text(110,220,'動能有差異','m',16)
+      +h.text(110,245,'轉彎半徑也會不同','m',16);
+    const x=33+194*h.clamp(p/.42);
+    o+=h.line(33,90,x,90,'g',3);
+    if(p<.42)o+=h.dot(x,90,5,'g');
+  }
+  // 均勻磁場內走圓弧，穿出 y=190 的邊界後沿切線等速前進。
+  const track=(r,t)=>{
+    const a=Math.acos(1-100/r);
+    if(t<=.7){
+      const q=a*t/.7;
+      return [227+r*sin(q),90+r*(1-cos(q))];
+    }
+    const dy=58*(t-.7)/.3;
+    return [227+r*sin(a)+dy*cos(a)/sin(a),190+dy];
+  };
+  const u=h.clamp((p-.42)/.4),exit=h.clamp((p-.82)/.12);
+  for(const [name,k,root] of ions){
+    const r=100*root*Math.sqrt(V)/B,pass=name===chosen;
+    const path=R=>Array.from({length:81},(_,i)=>track(R,u*i/80));
+    if(pass){
+      const spread=esa ? .7 : 5;
+      const band=path(r-spread).concat(path(r+spread).reverse());
+      o+=h.area('M'+band.map(q=>q.join(' ')).join(' L')+' Z',k);
+    }
+    o+=h.poly(path(r),k,2.6);
+    if(p<.42)continue;
+    const [x,y]=track(r,u);
+    if(u<1)o+=h.dot(x,y,5,k);
+    else if(!pass)o+=cross(h,x,y,k);
+    else o+=h.line(x,y,x,y+28*exit,k,3)+h.dot(x,y+28*exit,5,k);
+  }
+  return o;
+ }});
+})();
+
+
+document.querySelectorAll('.ga').forEach(GA.mount);
+</script>
+<script>
+// 練習區手寫：每題一塊作答區，筆跡以題號為鍵存進 IndexedDB，和版面位置無關
+(function(){
+  const PFX='guide',cards=[...document.querySelectorAll('article.q')].filter(c=>!c.closest('dialog'));
+  const H0=280,GROW=220,COL={ink:null,blue:'#2f6fe0',red:'#e0453a'};
+  const ui={tool:'pen',col:'ink',finger:false};
+  try{ui.finger=localStorage.getItem('practice_finger')==='1'}catch(e){}
+  const pads=new Map();let drawing=null,db=null;
+  const opened=new Promise(ok=>{
+    try{
+      const r=indexedDB.open('final-review-practice',1);
+      r.onupgradeneeded=()=>r.result.createObjectStore('ink');
+      r.onsuccess=()=>{db=r.result;ok()};r.onerror=()=>ok();
+    }catch(e){ok()}
+  });
+  function warn(){document.querySelectorAll('.padmsg').forEach(m=>m.hidden=false)}
+  function write(p){
+    clearTimeout(p.t);p.t=0;
+    const key=PFX+':'+p.id,data={w:p.w,h:p.h,s:p.s};
+    if(!db){warn();return}
+    try{
+      const tx=db.transaction('ink','readwrite'),st=tx.objectStore('ink');
+      if(p.s.length)st.put(data,key);else st.delete(key);
+      tx.onerror=tx.onabort=warn;
+    }catch(e){warn()}
+  }
+  const save=p=>{clearTimeout(p.t);p.t=setTimeout(()=>write(p),250)};
+  const flush=()=>pads.forEach(p=>{if(p.t)write(p)});
+  addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+
+  const scale=p=>p.cv.clientWidth/p.w;
+  function size(p){
+    const cw=p.box.clientWidth;if(!cw)return;
+    if(!p.s.length&&!p.u.length&&drawing?.p!==p)p.w=cw
+    const ch=Math.round(p.h*cw/p.w),d=Math.min(devicePixelRatio||1,2);
+    p.cv.style.height=ch+'px';
+    if(p.near){const W=Math.round(cw*d),H=Math.round(ch*d);if(p.cv.width!==W||p.cv.height!==H){p.cv.width=W;p.cv.height=H}draw(p)}
+    else if(p.cv.width>1){p.cv.width=1;p.cv.height=1}
+  }
+  function seg(p,st,from){
+    const c=p.cx,k=p.cv.width/p.w,a=st.p;
+    c.setTransform(k,0,0,k,0,0);c.lineCap=c.lineJoin='round';
+    c.strokeStyle=c.fillStyle=COL[st.c]||getComputedStyle(p.box).color;
+    if(a.length===3){c.beginPath();c.arc(a[0],a[1],1.3,0,7);c.fill();return}
+    for(let i=Math.max(3,from);i<a.length;i+=3){
+      c.lineWidth=1.2+a[i+2]*2.4;
+      const x1=a[i-3],y1=a[i-2],x0=i>3?(a[i-6]+x1)/2:x1,y0=i>3?(a[i-5]+y1)/2:y1;
+      c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo(x1,y1,(x1+a[i])/2,(y1+a[i+1])/2);c.stroke();
+    }
+    if(st.done){const n=a.length;c.beginPath();c.moveTo((a[n-6]+a[n-3])/2,(a[n-5]+a[n-2])/2);c.lineTo(a[n-3],a[n-2]);c.stroke()}
+  }
+  function draw(p){
+    p.cx.setTransform(1,0,0,1,0,0);p.cx.clearRect(0,0,p.cv.width,p.cv.height);
+    p.s.forEach(st=>seg(p,st,3));
+  }
+  function sync(){
+    pads.forEach(p=>{
+      p.box.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===(ui.tool==='era'?'era':ui.col)));
+      p.box.querySelector('[data-a=finger]').setAttribute('aria-pressed',ui.finger);
+      p.box.querySelector('[data-a=undo]').disabled=!p.u.length;
+      p.box.querySelector('[data-a=clear]').disabled=!p.s.length;
+      p.cv.style.touchAction=ui.finger?'none':'auto';
+    });
+  }
+  const mark=p=>{p.u.push([p.s.slice(),p.h]);if(p.u.length>40)p.u.shift()};
+  function erase(p,x,y){
+    const r=11/scale(p),keep=p.s.filter(st=>{
+      const a=st.p;
+      for(let i=0;i<a.length;i+=3){
+        const x1=a[i],y1=a[i+1],x2=a[i+3]??x1,y2=a[i+4]??y1,dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy;
+        const t=l?Math.max(0,Math.min(1,((x-x1)*dx+(y-y1)*dy)/l)):0;
+        if(Math.hypot(x-x1-t*dx,y-y1-t*dy)<r)return false;
+      }
+      return true;
+    });
+    if(keep.length!==p.s.length){if(!drawing.hit){mark(p);drawing.hit=true}p.s=keep;draw(p)}
+  }
+  const can=e=>e.pointerType==='pen'||(e.pointerType==='mouse'&&e.button===0)||(e.pointerType==='touch'&&ui.finger);
+  function at(p,e){const r=p.cv.getBoundingClientRect(),k=p.w/r.width;return [+((e.clientX-r.left)*k).toFixed(1),+((e.clientY-r.top)*k).toFixed(1)]}
+  function down(p,e){
+    if(drawing||!can(e))return;
+    e.preventDefault();
+    try{p.cv.setPointerCapture(e.pointerId)}catch(x){}
+    const [x,y]=at(p,e),era=ui.tool==='era'||(e.pointerType==='pen'&&(e.button===5||e.buttons&32));
+    drawing={p,id:e.pointerId,era};
+    if(era)erase(p,x,y);
+    else{drawing.st={c:ui.col,p:[x,y,e.pressure||.5]};seg(p,drawing.st,3)}
+  }
+  function move(p,e){
+    if(!drawing||drawing.p!==p||e.pointerId!==drawing.id)return;
+    e.preventDefault();
+    const ev=e.getCoalescedEvents?.()||[],a=drawing.st?.p,from=a?.length;
+    for(const q of ev.length?ev:[e]){
+      const [x,y]=at(p,q);
+      if(drawing.era){erase(p,x,y);continue}
+      if(Math.hypot(x-a[a.length-3],y-a[a.length-2])*scale(p)<1.2)continue;
+      a.push(x,y,+(q.pressure||.5).toFixed(2));
+    }
+    if(a&&a.length>from)seg(p,drawing.st,from);
+  }
+  function up(p,e){
+    if(!drawing||drawing.p!==p||e.pointerId!==drawing.id)return;
+    const {st,hit}=drawing;drawing=null;
+    if(st){
+      st.done=1;mark(p);p.s.push(st);
+      let low=0;for(let i=1;i<st.p.length;i+=3)low=Math.max(low,st.p[i]);
+      if(low>p.h-50){p.h+=GROW;size(p)}else draw(p);
+    }
+    if(st||hit){save(p);sync()}
+  }
+  const act={
+    undo(p){const u=p.u.pop();if(!u)return;[p.s,p.h]=u;size(p);save(p)},
+    clear(p){if(!p.s.length)return;mark(p);p.s=[];draw(p);save(p)},
+    more(p){p.h+=GROW;size(p);if(p.s.length)save(p)},
+    finger(){ui.finger=!ui.finger;try{localStorage.setItem('practice_finger',ui.finger?'1':'0')}catch(e){}}
+  };
+  const near=new IntersectionObserver(es=>es.forEach(e=>{const p=pads.get(e.target);p.near=e.isIntersecting;size(p)}),{rootMargin:'600px 0px'});
+  const wide=new ResizeObserver(es=>es.forEach(e=>{const p=pads.get(e.target);if(p.cw!==p.box.clientWidth){p.cw=p.box.clientWidth;size(p)}}));
+  cards.forEach(card=>{
+    const box=document.createElement('div');box.className='pad';
+    box.innerHTML='<div class="padbar"><button type="button" data-t="ink">黑筆</button><button type="button" data-t="blue">藍筆</button><button type="button" data-t="red">紅筆</button><button type="button" data-t="era">橡皮擦</button><button type="button" data-a="undo">復原</button><button type="button" data-a="clear">清空</button><button type="button" data-a="more">加長</button><button type="button" data-a="finger">手指可寫</button></div><canvas aria-label="手寫作答區" width="1" height="1"></canvas><p class="padmsg" hidden>這個瀏覽器無法保存手寫內容，關掉頁面後會消失。</p>';
+    const cv=box.querySelector('canvas'),p={id:card.id,box,cv,cx:cv.getContext('2d'),w:700,h:H0,s:[],u:[],near:false,t:0};
+    pads.set(box,p);
+    box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(b.dataset.t==='era')ui.tool='era';else{ui.tool='pen';ui.col=b.dataset.t}sync()});
+    box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{act[b.dataset.a](p);sync()});
+    cv.addEventListener('pointerdown',e=>down(p,e));
+    cv.addEventListener('pointermove',e=>move(p,e));
+    cv.addEventListener('pointerup',e=>up(p,e));cv.addEventListener('pointercancel',e=>up(p,e));
+    // 筆靠近時才關掉捲動，手指仍可捲頁
+    cv.addEventListener('pointerover',e=>{cv.style.touchAction=e.pointerType==='pen'||ui.finger?'none':'auto'});
+    cv.addEventListener('touchstart',e=>{const t=e.changedTouches[0];if(ui.finger||t.touchType==='stylus')e.preventDefault()},{passive:false});
+    cv.addEventListener('contextmenu',e=>e.preventDefault());
+    card.append(box);near.observe(box);wide.observe(box);
+  });
+  // 寫字時手掌碰到螢幕不要捲頁
+  addEventListener('touchmove',e=>{if(drawing&&e.cancelable)e.preventDefault()},{passive:false});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>pads.forEach(p=>p.near&&draw(p)));
+  sync();
+  opened.then(()=>{
+    if(!db){warn();return}
+    pads.forEach(p=>{
+      const r=db.transaction('ink').objectStore('ink').get(PFX+':'+p.id);
+      r.onsuccess=()=>{const v=r.result;if(v&&!p.s.length){p.w=v.w;p.h=v.h;p.s=v.s;size(p);sync()}};
+    });
+  });
+})();
+
+(function(){
+  const KEY='guide_done_v1';let done=[];try{done=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  const mark=()=>document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('ok',done.includes(a.dataset.g)));
+  document.querySelectorAll('article.q').forEach(c=>{
+    c.querySelector('.slot').append(c.querySelector('.pad'));
+    const w=c.querySelector('.wbtn'),ok=c.querySelector('.ok');
+    w.onclick=()=>{const on=c.classList.toggle('wr');c.classList.add('wrote');w.textContent=on?'寫完了，對答案':'不看答案，寫一次';(on?c:c.querySelector('.ans')).scrollIntoView({block:'start'})};
+    ok.checked=done.includes(c.id);
+    ok.onchange=()=>{done=done.filter(x=>x!==c.id);if(ok.checked)done.push(c.id);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}mark()};
+    c.querySelectorAll('.bl').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.setAttribute('aria-label',b.classList.contains('on')?b.textContent:'顯示答案')});
+    c.querySelectorAll('.mc button').forEach(b=>b.onclick=()=>{b.classList.add(b.dataset.ok==='1'?'y':'n');b.querySelector('i').hidden=false});
+  });
+  mark();
+})();
+
+</script>
+</body></html>

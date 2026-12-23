@@ -282,6 +282,7 @@ html:has(#reader[open]){overflow:hidden}
 .sitebar{display:flex;gap:4px;justify-content:center;padding:8px max(12px,env(safe-area-inset-left,0px));padding-top:max(8px,env(safe-area-inset-top,0px));background:#14233f}
 .sitebar a{color:#dbe4f7;text-decoration:none;font:600 15px/1 system-ui,"Noto Sans TC",sans-serif;padding:13px 14px;border-radius:8px;white-space:nowrap}
 @media(max-width:520px){.sitebar{gap:0;padding-left:4px;padding-right:4px}.sitebar a{font-size:14px;padding:13px 7px}}
+@media(max-width:430px){.sitebar{padding-left:2px;padding-right:2px}.sitebar a{font-size:13px;padding:14px 4px}}
 .sitebar a:hover{background:#243a63}.sitebar a[aria-current]{background:#fff;color:#14233f}
 .sitebar a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 
@@ -352,7 +353,7 @@ body.cram h2.nocard{display:none}
 </style>
 </head>
 <body>
-<div class="sitebar" id="top"><a href="index.html">總覽</a><a href="#top" data-k="n" aria-current="page">生醫筆記</a><a href="#practice" data-k="p">生醫練習</a><a href="organic.html">有機筆記</a><a href="organic.html#practice">有機練習</a></div>
+<div class="sitebar" id="top"><a href="index.html">總覽</a><a href="#top" data-k="n" aria-current="page">生醫筆記</a><a href="#practice" data-k="p">生醫練習</a><a href="guide.html">有機教學</a><a href="organic.html">有機筆記</a><a href="organic.html#practice">有機練習</a></div>
 <nav id="study" aria-label="複習導覽">
 <button id="home">目錄</button>
 <select id="chapters" aria-label="跳至章節"><option value="">選擇章節</option></select>

@@ -1,0 +1,345 @@
+// CH7 質譜。所有選項共用同一條時間軸，暫停時也能切換比較。
+(function(){
+const PI=Math.PI, sin=Math.sin, cos=Math.cos;
+const opt=(id,...items)=>({id,items});
+const group=(svg,opacity)=>`<g opacity="${opacity}">${svg}</g>`;
+const cross=(h,x,y,k)=>h.line(x-5,y-5,x+5,y+5,k,3)+h.line(x-5,y+5,x+5,y-5,k,3);
+function slit(h,x,y,gap,height,k='k'){
+  return h.line(x,y-height,x,y-gap,k,5)+h.line(x,y+gap,x,y+height,k,5);
+}
+
+GA.add('ei',{label:'電子垂直撞擊氣態分子，正離子穿過加速板。比較加壓前後的相對峰高',vb:[480,372],dur:10,still:.49,
+ opts:[opt('pressure',['lo','低壓'],['hi','高壓'])],
+ steps:s=>[[0,'加熱燈絲放出電子。約 70 V 的電位差讓電子往下加速，氣態分子從左邊進來。'],
+   [.32,'電子束和氣流垂直相交。M 失去一個電子成為 M·⁺，連同入射電子共有兩個電子離開。'],
+   [.54,'這次分子離子裂成帶正電的 A⁺ 和中性碎片。'],
+   [.66,'正的推斥極推出 A⁺，負極板把它加速送往分析器。'],
+   [.86,s.pressure==='hi'?'加壓後，離子更常撞到分子。相對於 M·⁺，碰撞產物峰升高，同位素峰維持原比例。':'比較下方兩種可能的來源。切到高壓，看哪一種的 M+1 峰比原先高。']],
+ draw(p,s,h){
+  const hi=s.pressure==='hi',x=170,y=116;
+  let o=h.text(14,27,'燈絲 W / Re','k',16,'start')+h.spring(143,22,197,22,7,5,'a')
+    +h.text(230,28,'電子 e⁻','b',16,'start')+h.dot(216,22,5,'b')
+    +h.text(196,68,'約 70 V','b',16,'start')+h.arrow(187,40,187,86,'b',1.8)
+    +h.text(39,88,'氣態 M','m')+h.arrow(12,y,144,y,'l',3)
+    +slit(h,87,y,22,56,'r')+h.text(87,50,'＋','r',20)+h.text(61,195,'推斥極','r')
+    +h.rect(134,183,72,9,'b','b')+h.text(x,214,'陽極 ＋','b')
+    +h.text(325,44,'負加速板','g')+h.text(426,87,'分析器','k')
+    +h.arrow(378,y,463,y,'m')+h.text(329,208,'M + e⁻ → M·⁺ + 2e⁻','k',18);
+  for(const a of [275,315,355]) o+=slit(h,a,y,23,54,'g')+h.text(a+13,82,'−','g',18);
+  if(p<.32){
+    const q=p/.32;
+    o+=h.ball(22+148*q,y,'M','k',16)+h.dot(x,31+85*q*q,5,'b');
+  }else{
+    const t=h.clamp((p-.32)/.2);
+    if(t<1)for(const a of [-1,1])o+=h.dot(x+a*26*t,y+26+39*t,5,'b');
+    if(p<.54)o+=h.ball(x,y,'M·⁺','r',21);
+    else{
+      const u=h.seg(p,.54,.66),v=h.clamp((p-.66)/.25);
+      o+=h.dot(x-13-5*u,y-21-18*u,8,'m')+h.ball(x+22*u+250*v*v,y,'A⁺','r',16);
+      if(u>.92)o+=h.text(125,82,'中性','m',15,'end');
+      if(p>.66&&v<.52)o+=h.arrow(103,y,152,y,'r');
+    }
+  }
+  // 分開畫兩個來源，兩圖的分母都固定為分子離子峰。
+  o+=h.line(12,228,468,228,'l')+h.text(240,251,'M+1 的兩種來源｜以 M·⁺ 峰高為準','k',17)
+    +h.line(240,265,240,360,'l',1.5);
+  for(const [a,k,title,H,desc] of [[20,'r','碰撞產物',hi?56:12,hi?'比例升高':'比例低'],[256,'b','同位素',21,'比例固定']]){
+    o+=h.text(a,294,title,k,16,'start')+h.text(a,322,desc,'m',15,'start')
+      +h.line(a+90,337,a+208,337,'k',1.6)+h.bar(a+109,265,6,72,'m')+h.bar(a+172,337-H,6,H,k)
+      +h.text(a+112,359,'M·⁺','m')+h.text(a+175,359,'M+1',k);
+  }
+  return o;
+ }});
+
+// p.24 的代表峰，峰高取圖中概略比例。p.26 另標明 FD 的同位素峰。
+const spectra={
+ ei:[[18,70],[28,51],[42,31],[56,15],[84,100],[129,6],[147,0.7]],
+ fi:[[45,6],[84,40],[129,29],[130,100],[148,11]],
+ fd:[[148,100],[149,4]]
+};
+GA.add('soft',{label:'麩胺酸在 EI、FI、FD 的游離過程和代表峰',vb:[480,312],dur:7,still:.9,
+ opts:[opt('mode',['ei','EI'],['fi','FI'],['fd','FD'])],
+ steps:s=>({
+   ei:[[0,'氣態麩胺酸遇到高速電子。'],[.35,'分子失去電子後容易斷鍵，出現許多小碎片。'],[.58,'最高的是 84。找找右端的 147，分子離子峰幾乎看不見。']],
+   fi:[[0,'氣態分子移近帶正電的碳尖端，電場集中在尖端。'],[.35,'電子穿隧移到尖端，正離子離開，碎片比 EI 少。'],[.58,'最高的 130 是脫水再加質子的結果。還能看到加了質子的 148。']],
+   fd:[[0,'把樣品直接塗在多尖端發射器上，省去先氣化的步驟。'],[.35,'加上強電場，離子直接從表面脫附。'],[.58,'幾乎只剩 (M+H)⁺ 的 148 峰。旁邊很小的 149 是同位素峰。']]
+ })[s.mode],
+ draw(p,s,h){
+  const mode=s.mode,ei=mode==='ei',fd=mode==='fd',t=h.seg(p,.35,.66),arr=h.seg(p,.5,.82);
+  let o=h.line(185,10,185,263,'l',1.5)+h.text(92,27,ei?'EI 電子撞擊':fd?'FD 表面脫附':'FI 尖端放電','k',18)
+    +h.text(333,27,'麩胺酸（M = 147）','k',18);
+  if(ei){
+    o+=h.spring(66,62,118,62,7,5,'a')+h.text(92,217,'氣態進樣','m');
+    if(p<.35)o+=h.dot(92,71+66*(p/.35)**2,5,'b')+h.ball(92,137,'M','k',16);
+    else if(p<.45)o+=h.ball(92,137,'M·⁺','r',20);
+    else for(let i=0;i<6;i++){
+      const a=i*PI/3,d=(40+16*(i%2))*t;
+      o+=h.dot(92+d*cos(a),137+d*sin(a),i===0?11:6,i%2?'m':'r');
+    }
+  }else{
+    o+=h.line(20,84,20,186,'k',6)+h.text(92,64,fd?'強電場':'10–20 kV','a',17)
+      +h.text(92,217,fd?'樣品塗在尖端':'氣態進樣','m');
+    for(const y of [100,137,174]){
+      o+=h.poly([[20,y-12],[60,y],[20,y+12]],'a',2.6)+h.text(33,y+5,'+','a',15);
+      if(fd&&y!==137)o+=h.dot(64,y,6,'g');
+    }
+    if(fd){
+      if(p<.35)o+=h.ball(73,137,'M','g',15);
+      else o+=h.ball(74+79*t,137,'+','g',15);
+    }else{
+      const x=149-51*h.seg(p,0,.35)+55*t;
+      o+=h.ball(x,137,p<.35?'M':'＋',p<.35?'k':'g',16);
+      if(p>=.35&&p<.56)o+=h.dot(77-17*h.seg(p,.35,.56),137,5,'b');
+      o+=h.text(92,242,'10⁸ V/cm','a');
+    }
+  }
+  const X=m=>209+1.46*m,base=ei?84:fd?148:130,k=ei?'r':'g';
+  o+=h.arrow(209,226,209,45,'m',1.8)+h.arrow(209,226,466,226,'m',1.8)
+    +h.text(220,60,'相對強度','m',15,'start')+h.text(465,268,'m/z','m',15,'end');
+  for(const m of [0,40,80,120,160])o+=h.line(X(m),227,X(m),232,'m',1.5)+h.text(X(m),249,m,'m',15);
+  for(const [m,H] of spectra[mode]){
+    const top=226-H*1.5,major=m===base;
+    o+=h.line(X(m),225,X(m),top,'l',1.3);
+    if(arr>0)o+=h.bar(X(m)-(major?1.5:.85),226-H*1.5*arr,major?3:1.7,H*1.5*arr,major?k:'b');
+    if(major||(!ei&&[45,84,148].includes(m))||(ei&&[18,42,147].includes(m))){
+      o+=h.text(X(m),top-9,m,major?k:'b',major?18:15);
+    }
+    if(m===149)o+=h.text(451,190,'149','b',15)+h.arrow(449,195,X(149)+3,217,'b',1.5);
+  }
+  return o+h.line(12,276,468,276,'l')+h.text(240,301,ei?'基峰 84，分子離子峰 147 幾乎消失':fd?'基峰 148，旁邊是 149 同位素峰':'基峰 130，仍看得到 (M+H)⁺ 的 148 峰',k,17);
+ }});
+
+GA.add('maldi',{label:'比較脈衝雷射激發共結晶與高速中性原子撞擊液態基質',vb:[480,340],dur:9,still:.73,
+ opts:[opt('mode',['maldi','MALDI'],['fab','FAB'])],
+ steps:s=>s.mode==='fab'?
+   [[0,'把樣品溶在黏稠的甘油裡。先將氬原子游離。'],[.13,'氬離子在電場中加速到數 keV，再中和成高速原子。'],
+    [.31,'撞上液面的是高速中性原子。'],[.48,'液面濺射出正離子和負離子。'],[.72,'甘油流回凹洞，補平受撞擊的表面。']]:
+   [[0,'少量分析物 M 和大量吸光基質在金屬板上一起結晶。'],[.21,'一個雷射脈衝射向基質。'],[.36,'基質吸收光能，帶著中性分析物一起脫附。'],
+    [.56,'在羽流中，帶質子的基質把 H⁺ 交給 M，形成 (M+H)⁺。'],[.75,'電場把正離子引出，送進上方的 TOF 分析器。']],
+ draw(p,s,h){
+  const fab=s.mode==='fab';
+  let o=h.rect(52,289,376,14,'k','m')+h.text(240,328,fab?'黏稠液態基質（甘油）':'金屬板','m',17);
+  if(fab){
+    const u=h.seg(p,.48,.59),rise=h.clamp((p-.48)/.43),dip=26*u*(1-h.seg(p,.72,.96));
+    const surface=`M52 224 H166 Q190 224 210 ${224+dip} Q230 224 254 224 H428`;
+    o+=h.area(surface+' V289 H52 Z','g')+h.text(330,38,'快速原子撞擊','k',19)
+      +h.text(330,69,p<.48?'數 keV 的原子束':'正、負離子濺出','m')+h.text(87,35,p<.13?'游離':p<.31?'加速':'中和後的 Ar','a',17);
+    if(rise>.02&&rise<.29)o+=h.path('M52 224 H151 M269 224 H428','g',3);
+    else o+=h.path(surface,'g',3);
+    const a=h.clamp((p-.13)/.18),v=.48*a*a+.52*h.clamp((p-.31)/.17);
+    if(p<.48)o+=h.ball(82+128*v,65+156*v,p<.09||p>=.31?'Ar':'Ar⁺','a',19);
+    for(const x of [99,327,380])o+=h.ball(x,259,'M','g',14);
+    for(const dir of [-1,1]){
+      o+=h.ball(210+dir*(24+77*rise),248-145*rise,p<.48?'M':dir===1?'−':'+',p<.48?'g':dir===1?'b':'r',15);
+      if(u>0)for(let j=0;j<4;j++)o+=h.dot(210+dir*(34+j*18)*rise,224-(86+j*14)*rise+61*rise*rise,4,'g');
+    }
+    return o;
+  }
+  o+=h.text(240,27,'TOF','k',19)+h.path('M179 10 V72 H214 M301 10 V72 H266','k',3)
+    +h.line(135,90,214,90,'m',3,'5 5')+h.line(266,90,345,90,'m',3,'5 5')+h.text(359,96,'引出電極','m',16,'start')
+    +h.text(70,33,'脈衝雷射','r',17)+h.text(74,56,'337 nm','r')
+    +h.dot(345,160,7,'g')+h.text(365,166,'基質','g',16,'start')
+    +h.ball(345,200,'M','b',14)+h.text(365,206,'分析物','b',16,'start');
+  const set=h.seg(p,0,.2),up=h.seg(p,.36,.6),out=h.seg(p,.75,.96);
+  for(let i=0;i<15;i++)for(let j=0;j<3;j++){
+    const x=72+24*i,y=276-21*j;
+    if(j===2&&Math.abs(i-7)<=1)continue;
+    o+=h.dot(x+8*(1-set)*sin(i+j),y-(1-set)*(j*9+7*(i%3)),8,'g');
+  }
+  if(p>=.21&&p<.41){
+    const a=h.clamp((p-.36)/.05),b=h.clamp((p-.21)/.15);
+    o+=h.wave(83+109*a,72+162*a,83+109*b,72+162*b,5,22,p*19,'r',3);
+  }
+  const donorX=216-46*up,donorY=234-94*up;
+  o+=h.dot(192-39*up,234-52*up,8,p>=.36&&p<.48?'a':'g')
+    +h.dot(264+38*up,234-112*up,8,'g')+h.dot(donorX,donorY,10,'g');
+  if(p>=.36)for(let i=0;i<7;i++)o+=h.dot(222+up*(i*21-48),234-up*(30+i%3*13),4,'g');
+  if(p>=.56&&p<.7){
+    const t=h.seg(p,.56,.7);
+    o+=h.ball(donorX+24+15*t,donorY,'H⁺','a',14);
+  }
+  o+=h.ball(240,234-94*up-85*out-27*(1-set),p>=.7?'MH⁺':'M',p>=.7?'r':'b',p>=.7?20:16);
+  return o;
+ }});
+
+// 上下兩個投影用相同的 z 位置。合看時，任一方向撞柱就終止兩條軌跡。
+GA.add('quad',{label:'四極柱的 xz 高通、yz 低通和兩平面共同的帶通範圍',vb:[480,380],dur:8,still:.96,
+ opts:[opt('plane',['both','合起來'],['x','只看 xz'],['y','只看 yz'])],
+ steps:s=>[[0,'三種正離子向右飛。兩對電極的直流電壓相反，射頻電壓相差 180°。'],
+   [.24,s.plane==='y'?'輕離子能跟上快速變化的電場，重離子逐漸被負直流拉向柱子。':'在 xz 平面，輕離子的擺幅越來越大，重離子偏得比較少。'],
+   [.51,s.plane==='x'?'輕離子撞到柱子。xz 放行中、重兩種，叫高通。':s.plane==='y'?'重離子撞到柱子。yz 放行輕、中兩種，叫低通。':'輕離子在 xz 撞柱，重離子在 yz 撞柱。另一個投影的軌跡也會跟著中斷。'],
+   [.9,s.plane==='both'?'只有中間的離子兩邊都穩定，通過下圖著色的窄範圍，這就是帶通。':'下圖著色的區域可以通過。切到「合起來」，看兩個平面都能通過的範圍。']],
+ draw(p,s,h){
+  const both=s.plane==='both',u=h.clamp(p/.9),ions=[['輕','b'],['中','g'],['重','r']];
+  let o=h.text(14,24,'正離子','m',16,'start')+h.arrow(351,19,424,19,'m')+h.text(442,24,'z','m',17);
+  ions.forEach(([name,k],i)=>o+=h.dot(120+77*i,18,6,k)+h.text(140+77*i,24,name,k,17));
+  for(const xz of [true,false]){
+    if(!both&&xz!==(s.plane==='x'))continue;
+    const mid=both?(xz?99:217):157,R=both?39:73,rod=xz?'b':'r';
+    o+=h.text(43,mid-9,xz?'xz 高通':'yz 低通',rod,16)
+      +h.text(43,mid+17,xz?'正 DC':'負 DC','m',15);
+    for(const d of [-1,1])o+=h.rect(86,mid+d*(R+6)-5,322,10,rod,rod,5);
+    o+=h.line(88,mid,423,mid,'l',1.3,'5 6')+h.bar(447,mid-R,7,R*2,'m');
+    ions.forEach(([name,k],i)=>{
+      const hit=xz?i===0:i===2,stop=hit||(both&&i!==1),end=stop ? .55 : 1;
+      const y=t=>{
+        const q=t/.55;
+        if(hit)return mid+(xz?-1:1)*(R-4)*(xz?(.13+.87*q*q)*cos(6*PI*q):.13+.87*q*q+.05*sin(6*PI*q));
+        return mid+R*((i-1)*.48+(i===2?.08:.16)*sin((xz?1:-1)*10*PI*t+i));
+      };
+      const last=Math.min(u,end),x=88+353*last;
+      o+=h.curve(X=>y((X-88)/353),88,x,1,k,2.5,90);
+      if(stop&&u>=end){
+        if(hit)o+=cross(h,x,y(end),k);
+      }else o+=h.dot(x,y(last),5.5,k);
+    });
+  }
+  // 筆記 p.6 的通過率圖。斜邊交疊的部分才是通帶。
+  const a=[[92,344],[180,344],[239,294],[340,294]],b=[[92,294],[190,294],[249,344],[340,344]];
+  const top=both?[[180,344],[215,314.3],[249,344]]:s.plane==='x'?a:b;
+  o+=h.line(12,278,468,278,'l',1.5)+h.text(44,315,'通過率','m',15)
+    +h.area('M92 344 L'+top.map(q=>q.join(' ')).join(' L')+' L340 344 Z','g')
+    +h.arrow(92,344,353,344,'m',1.6)+h.arrow(92,344,92,284,'m',1.6);
+  if(s.plane!=='y')o+=h.poly(a,'b',2);
+  if(s.plane!=='x')o+=h.poly(b,'r',2);
+  ions.forEach(([name,k],i)=>o+=h.text(132+83*i,367,name,k,15));
+  return o+h.text(337,367,'m/z','m',15)+h.text(413,315,both?'帶通':s.plane==='x'?'高通':'低通','k',18)
+    +h.text(413,342,both?'只過中':'過'+(s.plane==='x'?'中、重':'輕、中'),'g',16);
+ }});
+
+GA.add('tof',{label:'直線式依質荷比分時抵達，反射式補償同質荷比的動能差',vb:[480,350],dur:8,still:.93,
+ opts:[opt('path',['linear','直線式'],['mirror','反射式'])],
+ steps:s=>s.path==='linear'?
+   [[0,'比較電荷相同、質量不同的離子。它們同時出發，通過相同的加速電壓。'],[.21,'進入無場區後各自等速前進。輕的速率較大，逐漸拉開距離。'],
+    [.62,'輕離子先到，偵測器先記下一個訊號。'],[.88,'重離子後到，得到第二個訊號。兩峰代表不同的 m/z。']]:
+   [[0,'改看相同 m/z 的兩顆離子。紅色的起始動能較大，先到反射鏡。'],[.18,'鏡內的電場使離子減速。紅色先進入，還會往更深處走。'],
+    [.45,'紅色的折返點較深，藍色的較淺。'],[.63,'藍色先離開反射鏡，紅色在回程逐漸追上。'],[.9,'兩顆幾乎同時抵達，訊號集中成一個窄峰，解析度提高。']],
+ draw(p,s,h){
+  const mirror=s.path==='mirror',X=t=>66+370*t;
+  let o=h.text(240,24,mirror?'同 m/z，起始動能不同':'同電荷，不同 m/z','k',18)
+    +h.line(14,253,466,253,'l',1.5)+h.text(19,277,'訊號','m',15,'start')
+    +h.arrow(66,317,461,317,'m',1.8)+h.text(458,340,'時間','m',15,'end');
+  const peak=(t,k,label)=>{
+    const a=X(t);
+    if(p>=t)o+=h.poly([[a-6,316],[a,272],[a+6,316]],k,3)+h.text(a,338,label,k,16);
+  };
+  if(!mirror){
+    o+=h.text(55,59,'加速區','a')+h.text(246,59,'無場漂移管','m')+h.text(431,59,'偵測器','m')
+      +h.rect(23,74,67,134,'a','a')+h.line(90,74,429,74,'m')+h.line(90,208,429,208,'m')
+      +h.bar(430,74,10,134,'k')+h.text(258,237,'管長 L','m',16)
+      +h.arrow(212,231,90,231,'l')+h.arrow(305,231,430,231,'l');
+    for(const [y,at,k,name] of [[110,.62,'b','輕'],[172,.88,'r','重']]){
+      // 加速段與漂移段在交界處速率連續。
+      const ramp=at*100/434,t=Math.min(p,at);
+      const x=t<ramp?40+50*(t/ramp)**2:90+334*(t-ramp)/(at-ramp);
+      o+=h.line(40,y,x,y,k,2.4)+h.dot(x,y,6,k)+h.text(57,y-12,name,k,16);
+      peak(at,k,name);
+    }
+  }else{
+    o+=h.text(65,57,'脈衝','m')+h.text(161,57,'快','r',17)+h.dot(140,51,6,'r')
+      +h.text(227,57,'慢','b',17)+h.dot(206,51,6,'b')+h.text(367,57,'離子反射鏡','a',17)
+      +h.rect(270,71,188,161,'a','a')+h.text(64,243,'偵測器','m')
+      +h.bar(49,73,8,31,'m')+h.bar(49,189,8,31,'k');
+    for(let x=285;x<451;x+=23)o+=h.line(x,76,x,227,'a',1,'3 6');
+    // 水平等速漂移，鏡內等加速度折返。兩速率比互為倒數，總飛行時間相同。
+    const t=h.clamp(p/.9);
+    for(const [ratio,k,dy] of [[1.55,'r',-7],[1/1.55,'b',7]]){
+      const enter=.5/(1+ratio),depth=105*ratio;
+      const point=q=>{
+        const f=Math.min(q,1-q);
+        const x=f<enter?60+210*f/enter:270+depth*(1-((.5-f)/(.5-enter))**2);
+        return [x,88+116*q+dy*(1-2*q)];
+      };
+      const route=Array.from({length:121},(_,i)=>point(i/120));
+      o+=group(h.poly(route,k,2),.22)+h.poly(route.slice(0,1+Math.floor(120*t)).concat([point(t)]),k,2.7)
+        +h.dot(...point(t),6,k);
+    }
+    peak(.9,'g','同時到');
+  }
+  return o+h.line(X(p),267,X(p),317,'a',1.6,'4 4');
+ }});
+
+// 以原本通過的離子為基準，三種 m/z 的平方根等比排列。
+const settings={base:[1,1,'中'],B:[1.22,1,'重'],V:[1,1.22**2,'輕']};
+GA.add('sector',{label:'固定出口，改變磁場或加速電壓選質量，加入 ESA 先濾動能',vb:[480,365],dur:9,still:.96,
+ opts:[opt('setup',['mag','只有磁場'],['esa','加上 ESA']),opt('scan',['base','原設定'],['B','調高 B'],['V','調高 V'])],
+ steps:s=>[[0,s.setup==='esa'?'同電荷的正離子先進入兩片彎曲的直流極板。動能越大，轉彎半徑越大。':'先看只有磁場的情況。三種離子經相同電壓加速，同一種離子的動能也可能略有差異。'],
+   [.29,s.setup==='esa'?'動能太高的撞到狹縫上緣，太低的撞到下緣。動能合適的離子繼續往右。':'沒有先篩動能，連同一種離子也會在磁場中走出不同半徑。'],
+   [.42,'進入磁場時，磁力讓正離子向下轉彎。m/z 大的半徑大，走外圈。'],
+   [.82,(s.scan==='B'?'調高 B，離子更容易轉彎，改選較大的 m/z。':s.scan==='V'?'調高 V，離子跑得更快，改選較小的 m/z。':'出口位置固定，這次只有中間的 m/z 通過。')+(s.setup==='esa'?'加上 ESA 後，通過的離子束更集中。':'淡色範圍表示同種離子的動能差造成的分散。')]],
+ draw(p,s,h){
+  const esa=s.setup==='esa',[B,V,chosen]=settings[s.scan];
+  const ions=[['輕','b',1/1.22],['中','g',1],['重','r',1.22]];
+  let o=h.text(14,26,'同電荷','m',16,'start')+h.text(351,27,'m/z = B²r²e/(2V)','k',18);
+  ions.forEach(([name,k],i)=>o+=h.dot(90+55*i,20,5,k)+h.text(109+55*i,26,name,k,16));
+  o+=h.rect(227,52,225,138,'b','b')+h.text(359,76,'磁場 B','b',17)
+    +h.text(427,253,'出口','m',15,'start')+h.line(224,248,316,248,'k',4)+h.line(338,248,422,248,'k',4)
+    +h.rect(296,281,62,9,'k','g')+h.text(327,311,'偵測器','m')
+    +h.line(12,321,468,321,'l',1.5);
+  const title=s.scan==='B'?'B 增大，V 固定':s.scan==='V'?'V 增大，B 固定':'B、V 原設定';
+  o+=h.text(112,349,title,'k',17)+h.text(347,349,'通過出口：'+chosen+'離子',ions.find(a=>a[0]===chosen)[1],18);
+  if(esa){
+    o+=h.text(76,58,'ESA 篩動能','a',17)+h.text(180,55,'過高','r',15)
+      +h.text(180,139,'過低','b',15)+slit(h,180,90,10,26)
+      +h.path('M20 181 A109 109 0 0 1 129 72','a',4)
+      +h.path('M56 181 A73 73 0 0 1 129 108','a',4)
+      +h.text(25,109,'＋','a',18)+h.text(90,144,'−','a',18)+h.text(55,278,'離子源','m');
+    // 三束沿電極彎曲，超出動能範圍的兩束止於狹縫。
+    for(const d of [-1,1,0]){
+      const k=d<0?'r':d>0?'b':'g',u=h.clamp(p/.29);
+      const f=t=>{
+        if(t<.22)return [38,247-66*t/.22];
+        if(t<.8){
+          const a=PI/2*(t-.22)/.58;
+          return [129-91*cos(a),181-91*sin(a)+d*12*(1-cos(a))];
+        }
+        return [129+51*(t-.8)/.2,90+d*(12+7*(t-.8)/.2)];
+      };
+      o+=h.poly(Array.from({length:61},(_,i)=>f(i*u/60)),k,2);
+      if(u<1)o+=h.dot(...f(u),4,k);
+      else if(d)o+=cross(h,...f(1),k);
+    }
+    if(p>=.29){
+      const a=180+47*h.clamp((p-.29)/.13);
+      o+=h.line(180,90,a,90,'g',3);
+      if(p<.42)o+=h.dot(a,90,5,'g');
+    }
+    o+=h.text(148,204,'窄動能範圍','g',16)+h.text(148,228,'再依 m/z 分開','m',15);
+  }else{
+    o+=h.text(105,65,'離子源與加速區','k',16)+h.bar(19,74,8,32,'m')
+      +h.arrow(41,120,200,120,'a')+h.text(119,145,'加速電壓 V','a',16)
+      +h.text(110,195,'同一種離子','m',16)+h.text(110,220,'動能有差異','m',16)
+      +h.text(110,245,'轉彎半徑也會不同','m',16);
+    const x=33+194*h.clamp(p/.42);
+    o+=h.line(33,90,x,90,'g',3);
+    if(p<.42)o+=h.dot(x,90,5,'g');
+  }
+  // 均勻磁場內走圓弧，穿出 y=190 的邊界後沿切線等速前進。
+  const track=(r,t)=>{
+    const a=Math.acos(1-100/r);
+    if(t<=.7){
+      const q=a*t/.7;
+      return [227+r*sin(q),90+r*(1-cos(q))];
+    }
+    const dy=58*(t-.7)/.3;
+    return [227+r*sin(a)+dy*cos(a)/sin(a),190+dy];
+  };
+  const u=h.clamp((p-.42)/.4),exit=h.clamp((p-.82)/.12);
+  for(const [name,k,root] of ions){
+    const r=100*root*Math.sqrt(V)/B,pass=name===chosen;
+    const path=R=>Array.from({length:81},(_,i)=>track(R,u*i/80));
+    if(pass){
+      const spread=esa ? .7 : 5;
+      const band=path(r-spread).concat(path(r+spread).reverse());
+      o+=h.area('M'+band.map(q=>q.join(' ')).join(' L')+' Z',k);
+    }
+    o+=h.poly(path(r),k,2.6);
+    if(p<.42)continue;
+    const [x,y]=track(r,u);
+    if(u<1)o+=h.dot(x,y,5,k);
+    else if(!pass)o+=cross(h,x,y,k);
+    else o+=h.line(x,y,x,y+28*exit,k,3)+h.dot(x,y+28*exit,5,k);
+  }
+  return o;
+ }});
+})();

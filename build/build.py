@@ -5,6 +5,7 @@ import re, shutil, pathlib, json
 from s14 import section, Q, OUT, STAR, card
 from overlap import OV, REL
 from board import B as BD, as_card, figs
+import course
 from lang import BQ, BA, OQ, FIG1, AFIG
 B=pathlib.Path(__file__).parent; SITE=B.parent; ROOT=SITE.parent
 bio=(ROOT/'biomaterials-final-site/index.html').read_text(encoding='utf-8')
@@ -15,7 +16,7 @@ def sub(s,a,b,n=1):
     return s.replace(a,b)
 
 def bar(cur):
-    it=[('index.html','總覽'),('bio.html','生醫筆記'),('bio.html#practice','生醫練習'),('organic.html','有機筆記'),('organic.html#practice','有機練習')]
+    it=[('index.html','總覽'),('bio.html','生醫筆記'),('bio.html#practice','生醫練習'),('guide.html','有機教學'),('organic.html','有機筆記'),('organic.html#practice','有機練習')]
     out=''
     for h,t in it:
         f,_,p=h.partition('#'); same=f==cur and cur!='index.html'
@@ -47,6 +48,7 @@ BAR='''
 .sitebar{display:flex;gap:4px;justify-content:center;padding:8px max(12px,env(safe-area-inset-left,0px));padding-top:max(8px,env(safe-area-inset-top,0px));background:#14233f}
 .sitebar a{color:#dbe4f7;text-decoration:none;font:600 15px/1 system-ui,"Noto Sans TC",sans-serif;padding:13px 14px;border-radius:8px;white-space:nowrap}
 @media(max-width:520px){.sitebar{gap:0;padding-left:4px;padding-right:4px}.sitebar a{font-size:14px;padding:13px 7px}}
+@media(max-width:430px){.sitebar{padding-left:2px;padding-right:2px}.sitebar a{font-size:13px;padding:14px 4px}}
 .sitebar a:hover{background:#243a63}.sitebar a[aria-current]{background:#fff;color:#14233f}
 .sitebar a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 '''
@@ -230,6 +232,10 @@ for q in cards:
 op,oj=practice('org',12,'有機要用全英文作答。直接寫在題目下方，寫完再看答案。<br>今年期末講義是 CH5 Raman、CH6 熱分析、CH7 質譜。')
 org=sub(org,'<main><div class="wrap">','<main><div class="wrap">\n'+op)
 i=org.rindex('</body>'); org=org[:i]+oj+org[i:]
+for l in course.L:
+    a=org.index(f'<article class="q" id="{l["ref"]}"'); e=org.index('<div class="ans"',a)
+    org=org[:e]+f'<div class="xlink"><b>第一次讀先看教學</b> <a href="guide.html#{l["id"]}">{l["t"]}（動畫）</a></div>\n  '+org[e:]
+guide=course.page(bar('guide.html'),BAR,PCSS[PCSS.index('/* 手寫作答區'):],(B/'pad.js').read_text(encoding='utf-8').replace('__PFX__','guide'),SITE)
 # ---------- 首頁 ----------
 nb=len(re.findall(r'<article class="q[ "]',bio)); no=len(re.findall(r'<article class="q"',org)); assert (nb,no)==(39,27)
 gone=[q for v in PORDER.values() for g in v if g[1]=='out' for q in g[2]]
@@ -238,10 +244,10 @@ rows=''.join(f'''<article class="{o[6]}"><h3>{o[0]}<span>{REL[o[6]]}</span></h3>
 home=(B/'home.html').read_text(encoding='utf-8')
 for k,v in {'{{BAR}}':bar('index.html'),'{{BARCSS}}':BAR,'{{ROWS}}':rows,'{{NB}}':str(nb-NOUT['bio']),'{{NO}}':str(no-NOUT['org']),'{{GONE}}':json.dumps(gone),'{{N}}':str(len(OV))}.items(): home=home.replace(k,v)
 assert '{{' not in home
-for n,s in (('index.html',home),('bio.html',bio),('organic.html',org)): (SITE/n).write_text(s,encoding='utf-8',newline='\n')
+for n,s in (('index.html',home),('bio.html',bio),('organic.html',org),('guide.html',guide)): (SITE/n).write_text(s,encoding='utf-8',newline='\n')
 shutil.copytree(ROOT/'organic-analysis-final/slides',SITE/'slides',dirs_exist_ok=True); (SITE/'.nojekyll').touch()
 # ---------- 檢查 ----------
-pages={n:(SITE/n).read_text(encoding='utf-8') for n in ('index.html','bio.html','organic.html')}
+pages={n:(SITE/n).read_text(encoding='utf-8') for n in ('index.html','bio.html','organic.html','guide.html')}
 ids={n:re.findall(r'\bid="([^"$+\']+)"',re.sub(r'<script[\s\S]*?</script>','',s)) for n,s in pages.items()}
 dyn=set(re.findall(r"add\('[^']+','([^']+)'",pages['bio.html']))
 bad=[]
