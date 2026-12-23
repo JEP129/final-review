@@ -168,7 +168,7 @@ sub,sup{line-height:0}
 <div class="ask"><p lang="en">Please draw and carefully describe the mechanism for double focusing mass analyzer.</p><p>請畫出雙聚焦質量分析器，並仔細說明它的機制。</p></div>
 <div class="slot"></div>
 <button type="button" class="main show">對答案</button>
-<div class="sol" hidden><div class="ga" data-anim="dfm"></div><ol class="pts full"><li><label><input type="checkbox"><span class="n">①</span><span lang="en">Ions leave the source with different <b>directions</b> and <b>kinetic energies</b>, so the peaks become broad.</span></label><div><p>離子離開離子源時，方向和動能都有點不同，所以峰會變寬。</p><p class="why">雙聚焦就是要同時修正這兩個問題。</p></div></li><li><label><input type="checkbox"><span class="n">②</span><span lang="en">The <b>electrostatic analyzer (ESA)</b> has two curved plates with a DC voltage. It passes only ions in a <b>narrow kinetic energy range</b>.</span></label><div><p>靜電分析器是兩片彎曲的極板，加直流電壓，只讓動能相近的離子通過。</p><p class="why">動能太高的轉不過來，太低的轉太多，都會撞上 ESA 狹縫。</p></div></li><li><label><input type="checkbox"><span class="n">③</span><span lang="en">The <b>magnetic analyzer</b> separates the ions by <b>m/z</b>.</span></label><div><p>磁場依質荷比把離子分開。</p><p class="why">動能已經差不多，轉彎半徑就由 m/z 決定。</p></div></li><li><label><input type="checkbox"><span class="n">④</span><span lang="en"><b>Energy focusing</b> and <b>directional focusing</b> meet at the same point. The <b>ion collector</b> is placed there.</span></label><div><p>能量聚焦和方向聚焦落在同一點，離子收集器放在這裡。</p><p class="why">圖上就是 energy focal plane 和 direction focal plane 的交叉點。</p></div></li><li><label><input type="checkbox"><span class="n">⑤</span><span lang="en">Ions of the same m/z arrive at one point, so the peaks are narrow and the <b>resolution is high</b>.</span></label><div><p>同一種 m/z 的離子集中到一點，峰窄，解析度高。</p><p class="why">峰越窄，質量很接近的兩種離子越分得開。</p></div></li></ol><p class="trap"><b>容易寫錯</b>圖上漏標名稱。至少標 ion source、ESA、ESA slit、magnetic analyzer、ion collector，ESA 外側寫 +，內側寫 −。</p>
+<div class="sol" hidden><div class="ga" data-anim="dfm"></div><div class="ga" data-anim="focalx"></div><ol class="pts full"><li><label><input type="checkbox"><span class="n">①</span><span lang="en">Ions leave the source with different <b>directions</b> and <b>kinetic energies</b>, so the peaks become broad.</span></label><div><p>離子離開離子源時，方向和動能都有點不同，所以峰會變寬。</p><p class="why">雙聚焦就是要同時修正這兩個問題。</p></div></li><li><label><input type="checkbox"><span class="n">②</span><span lang="en">The <b>electrostatic analyzer (ESA)</b> has two curved plates with a DC voltage. It passes only ions in a <b>narrow kinetic energy range</b>.</span></label><div><p>靜電分析器是兩片彎曲的極板，加直流電壓，只讓動能相近的離子通過。</p><p class="why">動能太高的轉不過來，太低的轉太多，都會撞上 ESA 狹縫。</p></div></li><li><label><input type="checkbox"><span class="n">③</span><span lang="en">The <b>magnetic analyzer</b> separates the ions by <b>m/z</b>.</span></label><div><p>磁場依質荷比把離子分開。</p><p class="why">動能已經差不多，轉彎半徑就由 m/z 決定。</p></div></li><li><label><input type="checkbox"><span class="n">④</span><span lang="en"><b>Energy focusing</b> and <b>directional focusing</b> meet at the same point. The <b>ion collector</b> is placed there.</span></label><div><p>能量聚焦和方向聚焦落在同一點，離子收集器放在這裡。</p><p class="why">圖上的叉叉是兩條想像的線，不是零件：energy focal plane 是動能不同的離子聚起來的位置，direction focal plane 是方向不同的離子聚起來的位置。交叉點兩種誤差都消掉。</p></div></li><li><label><input type="checkbox"><span class="n">⑤</span><span lang="en">Ions of the same m/z arrive at one point, so the peaks are narrow and the <b>resolution is high</b>.</span></label><div><p>同一種 m/z 的離子集中到一點，峰窄，解析度高。</p><p class="why">峰越窄，質量很接近的兩種離子越分得開。</p></div></li></ol><p class="trap"><b>容易寫錯</b>圖上漏標名稱。至少標 ion source、ESA、ESA slit、magnetic analyzer、ion collector，ESA 外側寫 +，內側寫 −。</p>
 <details class="src"><summary>講義原圖</summary><div class="sl"><a href="slides/ch7b_s021.webp" target="_blank"><img src="slides/ch7b_s021.webp" loading="lazy" alt="講義圖 ch7b_s021" width="900" height="696"></a><a href="slides/ch7b_s022.webp" target="_blank"><img src="slides/ch7b_s022.webp" loading="lazy" alt="講義圖 ch7b_s022" width="900" height="696"></a><a href="slides/ch7b_s023.webp" target="_blank"><img src="slides/ch7b_s023.webp" loading="lazy" alt="講義圖 ch7b_s023" width="900" height="696"></a></div></details>
 <p class="more"><a href="guide.html#g20">畫出雙聚焦質量分析器（教學）</a></p>
 <div class="rate"><button type="button" data-v="y">寫得出來</button><button type="button" data-v="n">寫不出來</button><button type="button" class="hide">收起答案</button></div></div>
@@ -1154,7 +1154,7 @@ GA.add('restof',{label:'比較四極柱與直線式 TOF 的峰寬',vb:[480,280],
   return h.text(120,34,'四極柱','b',20)+h.text(360,34,'TOF（直線式）','r',20)+h.line(240,20,240,250,'l',1.5)+h.arrow(20,210,222,210)+h.arrow(258,210,462,210)+h.curve(f(120,7),24,216,a,'b',3,200)+h.curve(f(360,17),262,456,b,'r',3,200)+(a>=1?h.text(120,248,'分得開','b',18):'')+(b>=1?h.text(360,248,'疊在一起','r',18):'')}});
 // 雙聚焦：照 CH7-2 第 67 張的圖，p 每 1/8 多畫一樣
 GA.add('dfm',{label:'一步一步畫出雙聚焦質量分析器',vb:[480,338],dur:16,still:.999,
- steps:[[0,'① 左下角：離子源（ion source）和出口狹縫。'],[.125,'② 兩片彎曲的極板，就是 ESA。外側正、內側負。'],[.25,'③ ESA 狹縫（ESA slit），擋掉動能太高和太低的離子。'],[.375,'④ 磁場（magnetic analyzer），讓離子再轉一次彎。'],[.5,'⑤ 畫兩條離子的路。在 ESA 狹縫聚一次，在出口再聚一次。'],[.625,'⑥ 能量焦面和方向焦面，在同一點交叉。'],[.75,'⑦ 交叉點就是雙聚焦點，下面放離子收集器。'],[.875,'完成。照這個順序自己畫一次。']],
+ steps:[[0,'① 左下角：離子源（ion source）和出口狹縫。'],[.125,'② 兩片彎曲的極板，就是 ESA。外側正、內側負。'],[.25,'③ ESA 狹縫（ESA slit），擋掉動能太高和太低的離子。'],[.375,'④ 磁場（magnetic analyzer），讓離子再轉一次彎。'],[.5,'⑤ 畫兩條離子的路。在 ESA 狹縫聚一次，在出口再聚一次。'],[.625,'⑥ 畫兩條交叉的線：能量焦面和方向焦面。這是想像的線，不是零件，所以用虛線。'],[.75,'⑦ 交叉點就是雙聚焦點。真正的零件是放在這裡的出口狹縫和離子收集器。'],[.875,'完成。照這個順序自己畫一次。']],
  draw(p,s,h){const k=i=>h.seg(p,i/8,i/8+.09),hi=i=>p<(i+1)/8&&p>=i/8?'r':'k',T=(x,y,t,i,a='middle')=>s.nolab?'':F(k(i),h.text(x,y,t,hi(i),15,a)),arc=(cx,cy,r,a0,a1,u)=>Array.from({length:41},(_,i)=>{const q=a0+(a1-a0)*u*i/40;return [cx+r*Math.cos(q),cy+r*Math.sin(q)]});
   let o=F(k(0),h.line(36,262,54,262,hi(0),4)+h.line(66,262,84,262,hi(0),4)+h.dot(60,302,6,'g'))+T(60,328,'ion source',0)+T(92,254,'source exit slit',0,'start');
   if(k(1)>0){o+=h.poly(arc(170,210,130,PI,1.5*PI,k(1)),hi(1),4)+h.poly(arc(170,210,90,PI,1.5*PI,k(1)),hi(1),4);o+=F(k(1),[1.08,1.25,1.42].map(q=>h.text(170+145*Math.cos(q*PI),216+145*Math.sin(q*PI),'+','r',18)+h.text(170+76*Math.cos(q*PI),216+76*Math.sin(q*PI),'−','b',18)).join(''))}
@@ -1165,11 +1165,36 @@ GA.add('dfm',{label:'一步一步畫出雙聚焦質量分析器',vb:[480,338],du
      if(d<92)return [60+w,302-d];d-=92;if(d<172.8){const a=PI+d/110;return [170+(110-w)*Math.cos(a),210+(110-w)*Math.sin(a)]}d-=172.8;if(d<115)return [170+d,100+w];d-=115;if(d<117.8){const a=-PI/2+d/75;return [285+(75-w)*Math.cos(a),175+(75-w)*Math.sin(a)]}d-=117.8;return [360-w,175+Math.min(80,d)]},u=h.seg(p,.5,.61);
     for(const q of [-1,1])o+=h.poly(Array.from({length:161},(_,i)=>pt(577.6*u*i/160,q)),'g',2.4);
     if(u>=1){const d=577.6*((p*2.2)%1);o+=h.dot(...pt(d,1),4.5,'g')+h.dot(...pt(d,-1),4.5,'g')}}
-  o+=F(k(5),h.line(318,232,402,278,hi(5)==='r'?'r':'a',2.6)+h.line(318,278,402,232,hi(5)==='r'?'r':'b',2.6))+T(312,234,'energy focal plane',5,'end')+T(312,290,'direction focal plane',5,'end');
-  o+=F(k(6),h.circ(360,255,9,'r','r')+h.rect(346,276,28,12,'k','g'))+T(360,310,'ion collector',6)+T(386,251,'point of',6,'start')+T(386,267,'double focus',6,'start');
+  o+=F(k(5),h.line(318,232,384,268,hi(5)==='r'?'r':'a',2.2,'6 5')+h.line(318,278,384,242,hi(5)==='r'?'r':'b',2.2,'6 5'))+T(312,234,'energy focal plane',5,'end')+T(312,290,'direction focal plane',5,'end');
+  o+=F(k(6),h.circ(360,255,9,'r','r')+h.rect(346,276,28,12,'k','g'))+T(360,310,'ion collector',6)+T(390,251,'point of',6,'start')+T(390,267,'double focus',6,'start');
   return o}});
 }
 })();
+
+// 雙聚焦的叉叉怎麼來：把每種 m/z 聚起來的點連成線
+GA.add('focalx',{label:'方向焦面和能量焦面是聚焦點連成的線，交叉的地方兩種誤差都消掉',vb:[480,330],dur:8,still:.999,
+  opts:[{id:'m',items:[['d','只有方向不同'],['e','只有動能不同'],['x','疊在一起']]}],
+  steps:s=>s.m==='x'?[[0,'把兩條線疊起來，只有一個地方相交。'],[.35,'在交叉點，方向不同的會聚在一起，動能不同的也會聚在一起。'],[.65,'所以把<b>出口狹縫</b>和<b>離子收集器</b>放在這裡。這兩個才是真的零件。']]:
+    [[0,s.m==='d'?'同一種 m/z、動能一樣，只是出發方向有點不同。磁場讓它們重新聚到一點。':'同一種 m/z、方向一樣，只是動能有點不同。先經過 ESA 再進磁場，也會聚到一點。'],[.5,'三種 m/z 各聚在不同的位置。'],[.68,s.m==='d'?'把這些點連起來，就叫<b>方向焦面</b>（direction focal plane）。':'把這些點連起來，就叫<b>能量焦面</b>（energy focal plane）。位置和剛才那條不一樣。']],
+  draw(p,s,h){
+    const X=[120,240,360],K=['b','g','r'],N=['輕','中','重'],yd=x=>200-(x-240)*.3,ye=x=>200+(x-240)*.3,f=s.m==='e'?ye:yd;
+    let o=h.path('M60 22L420 22L420 62L60 62Z','k',2.4)+h.area('M60 22L420 22L420 62L60 62Z','b')+h.text(240,48,'磁場出口','k',16);
+    if(s.m!=='x'){
+      const u=h.seg(p,0,.45);
+      X.forEach((x,i)=>{const y=f(x),x0=x+(240-x)*.25;[-24,24].forEach(q=>{const a=x0+q,L=y-62,e=62+(L+26)*u,t=(e-62)/L;o+=h.line(a,62,a+(x-a)*t,e,K[i],2.2)});
+        if(p>=.45)o+=h.dot(x,y,7,K[i]);o+=h.text(x+(i-1)*34+(i===1?30:0),y+(i===1?(s.m==='d'?20:-10):(i===0)===(s.m==='d')?-5:17),N[i],K[i],16)});
+      const v=h.seg(p,.62,.8),k=s.m==='d'?'b':'a';
+      if(v>0)o+=h.line(60,f(60),60+360*v,f(60+360*v),k,2.4,'8 6');
+      if(p>.8)o+=h.text(240,306,s.m==='d'?'方向焦面（想像的線）':'能量焦面（想像的線）',k,17);
+    }else{
+      const v=h.seg(p,0,.25);
+      o+=h.line(60,yd(60),60+360*v,yd(60+360*v),'b',2.4,'8 6')+h.line(60,ye(60),60+360*v,ye(60+360*v),'a',2.4,'8 6');
+      if(p>.25)o+=h.text(424,138,'方向焦面','b',15,'end')+h.text(424,276,'能量焦面','a',15,'end');
+      const u=h.seg(p,.3,.55);if(u>0)[-24,-9,9,24].forEach((q,i)=>o+=h.line(240+q,62,240+q*(1-u),62+138*u,i%3?'a':'b',2.2));
+      if(p>.55)o+=h.circ(240,200,10,'r');
+      if(p>.65)o+=h.line(196,213,232,213,'k',4)+h.line(248,213,284,213,'k',4)+h.rect(222,226,36,18,'k','g')+h.text(190,205,'出口狹縫','k',15,'end')+h.text(240,268,'離子收集器','k',15);
+    }
+    return o}});
 
 </script>
 <script>

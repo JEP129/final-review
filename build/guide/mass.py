@@ -188,7 +188,9 @@ dict(id='g20', ch='ch7', tag='past', src='考古題 (3) 10%・CH7-2 p.66–68', 
 <h4>② 磁場（magnetic analyzer）</h4>
 <p>離子再轉一次彎，依<b>質荷比 m/z</b> 分開。</p>
 <h4>③ 雙聚焦點（point of double focus）</h4>
-<p>能量焦面和方向焦面在同一點交叉。離子收集器放在這裡，峰窄，解析度就高。</p>''',
+<p>圖上的叉叉不是零件，是兩條<b>想像的線</b>。每種 m/z 的離子都會在某個位置聚成一點，把這些點連起來，就是焦面（focal plane）。依序按三個按鈕，看叉叉怎麼來。</p>
+[[anim:focalx]]
+<p>只有交叉的地方，方向和動能的誤差同時消掉。出口狹縫和離子收集器放在這裡，峰窄，解析度就高。</p>''',
  ans=['Ions leave the source with different <b>directions</b> and <b>kinetic energies</b>, so the peaks become broad.','① The <b>ESA</b> has two curved plates with a DC voltage. It passes only ions in a <b>narrow kinetic energy range</b>. Other ions hit the <b>ESA slit</b> and are removed.','② The <b>magnetic analyzer</b> separates the ions by <b>m/z</b>.','③ <b>Energy focusing</b> and <b>directional focusing</b> meet at the same point, so the <b>resolution is high</b>.'],
  mem='作圖順序：離子源 → ESA → ESA 狹縫 → 磁場 → 離子路徑 → 兩條焦面交叉 → 收集器',
  fill=['The {{ESA}} passes only ions in a {{narrow kinetic energy range}}.','The {{magnetic analyzer}} separates the ions by m/z.','{{Energy focusing}} and {{directional focusing}} meet at the same point.']),

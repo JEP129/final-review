@@ -18,7 +18,7 @@ P={
  ('Ions leave the source with different <b>directions</b> and <b>kinetic energies</b>, so the peaks become broad.','離子離開離子源時，方向和動能都有點不同，所以峰會變寬。','雙聚焦就是要同時修正這兩個問題。'),
  ('The <b>electrostatic analyzer (ESA)</b> has two curved plates with a DC voltage. It passes only ions in a <b>narrow kinetic energy range</b>.','靜電分析器是兩片彎曲的極板，加直流電壓，只讓動能相近的離子通過。','動能太高的轉不過來，太低的轉太多，都會撞上 ESA 狹縫。'),
  ('The <b>magnetic analyzer</b> separates the ions by <b>m/z</b>.','磁場依質荷比把離子分開。','動能已經差不多，轉彎半徑就由 m/z 決定。'),
- ('<b>Energy focusing</b> and <b>directional focusing</b> meet at the same point. The <b>ion collector</b> is placed there.','能量聚焦和方向聚焦落在同一點，離子收集器放在這裡。','圖上就是 energy focal plane 和 direction focal plane 的交叉點。'),
+ ('<b>Energy focusing</b> and <b>directional focusing</b> meet at the same point. The <b>ion collector</b> is placed there.','能量聚焦和方向聚焦落在同一點，離子收集器放在這裡。','圖上的叉叉是兩條想像的線，不是零件：energy focal plane 是動能不同的離子聚起來的位置，direction focal plane 是方向不同的離子聚起來的位置。交叉點兩種誤差都消掉。'),
  ('Ions of the same m/z arrive at one point, so the peaks are narrow and the <b>resolution is high</b>.','同一種 m/z 的離子集中到一點，峰窄，解析度高。','峰越窄，質量很接近的兩種離子越分得開。')],
  '圖上漏標名稱。至少標 ion source、ESA、ESA slit、magnetic analyzer、ion collector，ESA 外側寫 +，內側寫 −。'),
 'q01':([
