@@ -2,7 +2,7 @@
 P={
 'q04':([
  ('<b>IR</b> is an <b>absorption</b> process. The molecule absorbs an IR photon and goes <b>directly</b> from v = 0 to v = 1.','IR 是吸收。分子吸收一顆紅外光子，直接從 v = 0 到 v = 1。','紅外光子的能量剛好等於兩階的差 ΔE，所以整顆被吃掉。'),
- ('<b>Raman</b> is an <b>inelastic scattering</b> process. The laser distorts the electron cloud and excites the molecule to a <b>virtual state</b>. The scattered light has a different energy (hν ± ΔE).','Raman 是非彈性散射。雷射把電子雲拉歪，分子到虛態，散射光的能量變了。','雷射的能量比 ΔE 大很多，不會被吃掉，馬上又放出來。能量有增減，就叫非彈性。'),
+ ('<b>Raman</b> is an <b>inelastic scattering</b> process. The laser distorts the electron cloud and excites the molecule to a <b>virtual state</b>. The scattered light has a different energy (hν ± ΔE).','Raman 是非彈性散射。雷射把電子雲拉歪，分子到虛態，散射光的能量變了。','雷射的波長避開了樣品會吸收的範圍，所以不會被吃掉，馬上又散射出來。能量有增減，就叫非彈性。'),
  ('<b>IR active:</b> the <b>dipole moment</b> must change during the vibration.','IR 要看得到，振動時偶極矩要改變。','IR 靠分子的正負電荷接住光。振動時偶極矩不變，就接不到。'),
  ('<b>Raman active:</b> the <b>polarizability</b> must change during the vibration.','Raman 要看得到，振動時極化率要改變。','極化率就是電子雲好不好拉。鍵拉長時電子抓得鬆，比較好拉。'),
  ('For the same vibration, the <b>Raman shift equals the IR absorption frequency</b>.','同一個振動，Raman 位移等於 IR 的吸收頻率。','兩種方法量的是同一個 ΔE。'),
@@ -79,7 +79,7 @@ P={
  ('<b>Heat flow:</b> melt a known mass of <b>indium</b> against an <b>empty reference pan</b>. The peak area and the known heat of fusion give the <b>cell constant</b>.','熱流：熔化已知質量的銦，參考盤是空的。用峰面積和已知的熔化熱，求出儀器常數。','銦熔化要多少熱已經知道，就能算出每單位面積代表多少熱。'),
  ('<b>Temperature:</b> use the known <b>melting point</b> of indium. Use several standards for a wider range.','溫度：用銦的已知熔點校正。溫度範圍大時，要用幾種標準品。','一種標準品只能確定一個溫度點。'),
  ('<b>ΔH<sub>f</sub></b> = cell constant × peak area / sample mass (J/g).','熔化焓 = 儀器常數 × 峰面積 ÷ 樣品質量。','面積先換成熱量，再除以質量，就是每克吸多少熱。'),
- ('<b>Crystallinity</b> = (ΔH<sub>f</sub>)<sub>sample</sub> / (ΔH<sub>f</sub>)<sub>crystal</sub>. For PET, 42.0 / 140 = 0.300 = <b>30.0%</b>.','結晶度 = 樣品的熔化焓 ÷ 完全結晶的熔化焓。','只有結晶的部分會熔化。吸的熱是完全結晶的三成，就是三成結晶。')],
+ ('<b>Crystallinity</b> = (ΔH<sub>f</sub>)<sub>sample</sub> / (ΔH<sub>f</sub>)<sub>crystal</sub>. For PET, 42.0 / 140 = 0.300 = <b>30.0%</b>.','結晶度 = 樣品的熔化焓 ÷ 完全結晶的熔化焓。','只有結晶的部分會熔化。吸的熱是完全結晶的三成，就是三成結晶。42.0 和 140 是舉例的數字，講義只給公式。')],
  '基線是兩邊都不放盤子，熱流校正是放空的參考盤，這兩個不一樣。'),
 'q12':([
  ('Electrons from a heated W or Re <b>filament</b> are accelerated by about <b>70 V</b>. They hit gas molecules at right angles.','加熱的鎢或錸燈絲放出電子，約 70 V 加速，垂直撞上氣體分子。','樣品要先變成氣體，才會被撞到。'),
@@ -103,8 +103,8 @@ P={
  ('A <b>pulsed laser</b> hits the matrix. The matrix carries the sample into the gas phase and gives it a <b>proton</b>.','脈衝雷射打到基質，基質帶著樣品離開表面，再交給它一個質子。','雷射的能量由基質吸收，樣品沒有直接受到衝擊。'),
  ('It is used with a <b>TOF</b> analyzer for very large molecules, such as proteins (IgG, about 149,000).','常配 TOF，用來量很大的分子，例如蛋白質 IgG，約 149,000。','雷射一次打一下，剛好給 TOF 一個起跑時間。而且 TOF 幾乎沒有質量上限。'),
  ('<b>FAB:</b> Ar or Xe ions are accelerated to several keV and then neutralized to form <b>fast atoms</b>.','FAB：氬或氙離子加速到數 keV，再中和成高速原子。','要帶電才能用電場加速，加速完再變回中性。'),
- ('The fast atoms hit the sample in liquid <b>glycerol</b> and <b>sputter</b> positive and negative ions.','高速原子撞上溶在甘油裡的樣品，濺射出正、負離子。','甘油是液體，會補回撞出的凹洞，也幫樣品擋掉能量。'),
- ('Both are <b>soft</b>. The matrix takes most of the energy, and <b>no heating</b> is needed to vaporize the sample. So large polar biomolecules give <b>few fragments</b>.','兩種都是軟游離。基質吸收大部分能量，也不用加熱氣化，所以碎片少。','大的極性分子不容易揮發，一加熱就先分解。')],
+ ('The fast atoms hit the sample in liquid <b>glycerol</b> and <b>sputter</b> positive and negative ions.','高速原子撞上溶在甘油裡的樣品，濺射出正、負離子。','甘油是液體，會補回撞出的凹洞，也讓離子比較容易離開。'),
+ ('Both are <b>soft</b> desorption methods. The sample does <b>not need to be vaporized first</b>. So large polar biomolecules give <b>few fragments</b>.','兩種都是軟游離的脫附法。樣品不用先氣化，所以大的極性生物分子碎片少。','大的極性分子不容易揮發，慢慢加熱會先分解。MALDI 由基質吸收雷射，FAB 只在瞬間受熱，所以都不容易碎。')],
  'MALDI 用光打，FAB 用中性原子打。FAB 的 A 是 atom，不是 ion。'),
 'q15':([
  ('A quadrupole has <b>four parallel rods</b> in two pairs. The pairs have <b>opposite DC voltages</b> and RF voltages <b>180° out of phase</b>.','四根平行的柱子，分成兩對。兩對的直流電壓一正一負，射頻電壓相差 180°。','相對的兩根是一對。180° 就是一邊升，另一邊降。'),
@@ -128,7 +128,7 @@ P={
  ('Substitute v into the first equation: <b>m/z = B²r²e/(2V)</b>.','把 v 代回第一式，得到 m/z。','r 固定時，改變 B 或 V，就能讓不同 m/z 的離子通過。'),
  ('A magnetic sector gives only <b>directional focusing</b>. Different kinetic energies still make the peaks broad.','磁扇形只有方向聚焦。動能不同，峰還是會變寬。','同一種離子動能不同，轉彎半徑就不同。'),
  ('An <b>ESA</b> before the magnet passes only ions in a <b>narrow kinetic energy range</b>.','磁場前加一個 ESA，只讓動能相近的離子通過。','動能太高或太低的，都撞上狹縫。'),
- ('In <b>double focusing</b>, energy focusing and directional focusing meet at <b>one point</b>, so the resolution is high (a few ppm).','雙聚焦：能量聚焦和方向聚焦落在同一點，解析度高。','ppm 是百萬分之一，這裡指質量量得很準。'),
+ ('In <b>double focusing</b>, energy focusing and directional focusing meet at <b>one point</b>, so the <b>resolution is high</b>. Masses can be measured with a precision of a few ppm.','雙聚焦：能量聚焦和方向聚焦落在同一點，解析度高，質量可以量準到百萬分之幾。','ppm 是百萬分之一。它說的是質量量得多準，不是解析度的單位。'),
  ('<b>Quadrupole:</b> fast scan. <b>TOF:</b> almost no mass limit. <b>Magnetic sector:</b> selects m/z by radius. <b>Double focusing:</b> highest resolution.','四極柱掃描快，TOF 幾乎沒有質量上限，磁扇形靠半徑選 m/z，雙聚焦解析度最高。','四種各寫一個特色，就能比較。')],
  '推導時忘了消掉 v。兩個式子都有 v，先從磁力那式解出 v，再代回去。'),
 }
