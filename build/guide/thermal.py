@@ -32,7 +32,7 @@ dict(id='g08',ch='ch6',tag='star',src='CH6 星號 p.18–20',ref='q07',slides='c
       '③ The furnace has a heat shield, a cooling jacket and <b>three thermocouples</b> for the sample, reference and furnace. DTA is mainly <b>qualitative</b>.'],
  mem='樣品減參考，放熱正、吸熱負。Es 控溫兼畫橫軸，ΔE 放大畫縱軸。',
  fill=['Heat the sample and an {{inert reference}} in one furnace.','Plot {{ΔT = Ts − Tr}} against Ts.','The sample voltage {{Es}} controls linear heating and gives {{Ts}} on the x-axis.','Amplify {{ΔE}} to obtain {{ΔT}} on the y-axis.','DTA is mainly {{qualitative}}.']),
-dict(id='g09',ch='ch6',tag='star3',src='CH6 三顆星 p.21、原理 p.22',ref='q08',slides='ch6_s021 ch6_s022 ch6_s018',t='三顆星必畫的高分子熱分析圖',
+dict(id='g09',ch='ch6',tag='past star3',src='考古題 (6) 10%・CH6 三顆星 p.21、原理 p.22',ref='q08',slides='ch6_s021 ch6_s022 ch6_s018',t='三顆星必畫的高分子熱分析圖',
  en='Sketch a typical differential thermogram (DTA curve) of a polymer heated from room temperature to decomposition. Label Tg, Tc, Tm, oxidation, and decomposition, and explain each feature.',
  zh='畫出高分子從室溫加熱到分解的典型 DTA 曲線，標出並解釋五個特徵。',
  body='''<p>畫 p.21 時，橫軸往右升溫，縱軸是樣品減參考物的溫差 ΔT。先標好<b>放熱（exothermic）向上，吸熱（endothermic）向下</b>。</p>

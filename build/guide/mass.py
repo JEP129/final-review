@@ -118,7 +118,7 @@ dict(id='g17', ch='ch7', tag='star', src='CH7-1 紅框 p.3、33 ＋ p.41–45', 
        'Ions with {{smaller m/z}} arrive first.',
        'In a {{reflectron}}, faster ions of the same m/z go {{deeper}}.']),
 
-dict(id='g18', ch='ch7', tag='star', src='CH7-1 紅框 p.3、33 ＋ CH7-2 p.62–68', ref='q17',
+dict(id='g18', ch='ch7', tag='past star', src='考古題 (3) 10%（畫圖見第 20 課）・CH7-1 紅框 p.3、33 ＋ CH7-2 p.62–68', ref='q17',
  slides='ch7b_s017 ch7b_s018 ch7b_s019 ch7b_s022 ch7b_s023', t='磁場怎麼選質量，雙聚焦又多做了什麼',
  en='Derive m/z = B²r²e/(2V) for a magnetic sector analyzer. Explain how an electrostatic analyzer (ESA) enables double focusing and compare the four mass analyzers.',
  zh='推導磁扇形分析器的質荷比公式，說明靜電分析器如何達成雙聚焦，並比較四種分析器。',
@@ -149,4 +149,46 @@ dict(id='g18', ch='ch7', tag='star', src='CH7-1 紅框 p.3、33 ＋ CH7-2 p.62�
        'A magnetic sector gives only {{directional focusing}}.',
        'Adding an {{ESA}} enables {{double focusing}}.',
        'A {{quadrupole}} scans fast, and {{TOF}} has a nearly unlimited mass range.']),
+
+dict(id='g19', ch='ch7', tag='past', src='考古題 (9) 10%・CH7-1 p.43、CH7-2 p.48–53', ref='q14',
+ slides='ch7b_s003 ch7b_s005 ch7b_s008 ch7a_s043 ch7a_s026', t='質譜選擇題：六個選項一次判斷',
+ en='[Multiple choice] Please select the correct item: (a) Electrospray ionization is easy to induce serious sample degradations. (b) Field ionization belongs to hard source. (c) The resolution of quadrupole mass analyzer is higher than that of time-of-flight mass analyzer. (d) Atmospheric pressure photoionization (APPI) uses low energy electrons to ionize samples. (e) MALDI is easy to obtain multiple-charged ions. (f) Field desorption method is easy to obtain multiple-charged ions.',
+ zh='選出正確的項目：(a) 電灑游離容易造成樣品嚴重降解 (b) 場游離屬於硬游離 (c) 四極柱的解析度比飛行時間高 (d) APPI 用低能電子游離樣品 (e) MALDI 容易得到多價離子 (f) 場脫附容易得到多價離子',
+ body='''<p>裡面有兩個前面沒教過的方法：ESI 和 APPI。先認識它們，再判斷六個選項。</p>
+<h4>① ESI：很溫和，帶很多電荷</h4>
+<p>電灑游離（electrospray ionization）把樣品溶液從帶高電壓的針尖噴出來，變成帶正電的液滴。溶劑蒸發，液滴變小，正電擠到撐不住就裂開。最後只剩分子，身上帶著好幾個正電，叫<b>多價離子</b>（multiply charged ion），而且幾乎不會碎。</p>
+[[anim:esi]]
+<p>電荷多有什麼好處？質荷比會變小，很重的蛋白質也能用四極柱量。</p>
+[[anim:mzsplit]]
+<h4>② APPI：用紫外光，不是電子</h4>
+<p>大氣壓光游離（atmospheric pressure photoionization）用<b>紫外光</b>打掉氣體分子的一個電子。photo 就是光。</p>
+[[anim:appi]]
+<h4>③ 解析度：四極柱比 TOF 好</h4>
+<p>講義 CH7-1 第 43 張寫 TOF 的解析度比四極柱和磁場分析器差。</p>
+[[anim:restof]]''',
+ ans=['Answer: <b>(c)</b>','(a) <b>ESI</b> is a soft method. It gives <b>little fragmentation</b> and <b>multiply charged</b> ions. (b) <b>FI</b> is a <b>soft</b> source.','(c) <b>TOF</b> has <b>lower resolution</b> than a quadrupole.','(d) <b>APPI</b> uses <b>ultraviolet light</b>, not low-energy electrons. (e)(f) <b>MALDI</b> and <b>FD</b> give mainly <b>singly charged</b> ions.'],
+ mem='ESI 帶很多電、APPI 用光、FI 是軟的、TOF 解析度較差',
+ mc=dict(en='Please select the correct item:',zh='先自己選，再看原因。',items=[
+  ['(a) Electrospray ionization is easy to induce serious sample degradations.',0,'ESI 很溫和，碎片很少。'],
+  ['(b) Field ionization belongs to hard source.',0,'場游離是軟游離，硬的是 EI。'],
+  ['(c) The resolution of quadrupole mass analyzer is higher than that of time-of-flight mass analyzer.',1,'講義寫 TOF 的解析度比四極柱差。'],
+  ['(d) Atmospheric pressure photoionization (APPI) uses low energy electrons to ionize samples.',0,'APPI 用紫外光。'],
+  ['(e) MALDI is easy to obtain multiple-charged ions.',0,'容易得到多價離子的是 ESI。MALDI 最高的是單價峰。'],
+  ['(f) Field desorption method is easy to obtain multiple-charged ions.',0,'FD 主要是單價的 (M+H)⁺。']]),
+ fill=['ESI gives {{little fragmentation}} and {{multiply charged}} ions.','APPI uses {{ultraviolet light}}, not low-energy electrons.','TOF has {{lower resolution}} than a quadrupole.','MALDI and FD give mainly {{singly charged}} ions.']),
+dict(id='g20', ch='ch7', tag='past', src='考古題 (3) 10%・CH7-2 p.66–68', ref='q17',
+ slides='ch7b_s021 ch7b_s022 ch7b_s023', t='畫出雙聚焦質量分析器',
+ en='Please draw and carefully describe the mechanism for double focusing mass analyzer.', zh='請畫出雙聚焦質量分析器，並仔細說明它的機制。',
+ body='''<p>同一種離子離開離子源時，方向有點不同，動能也有點不同，峰就會變寬。雙聚焦把這兩個問題一次解決。</p>
+[[anim:dfm]]
+<p>拖動拉桿，一筆一筆跟著畫。</p>
+<h4>① 靜電分析器（ESA）</h4>
+<p>兩片彎曲的極板，外側正、內側負。動能太高的離子撞上狹縫上緣，太低的撞下緣，只有<b>動能相近</b>的能通過 ESA 狹縫。</p>
+<h4>② 磁場（magnetic analyzer）</h4>
+<p>離子再轉一次彎，依<b>質荷比 m/z</b> 分開。</p>
+<h4>③ 雙聚焦點（point of double focus）</h4>
+<p>能量焦面和方向焦面在同一點交叉。離子收集器放在這裡，峰窄，解析度就高。</p>''',
+ ans=['Ions leave the source with different <b>directions</b> and <b>kinetic energies</b>, so the peaks become broad.','① The <b>ESA</b> has two curved plates with a DC voltage. It passes only ions in a <b>narrow kinetic energy range</b>. Other ions hit the <b>ESA slit</b> and are removed.','② The <b>magnetic analyzer</b> separates the ions by <b>m/z</b>.','③ <b>Energy focusing</b> and <b>directional focusing</b> meet at the same point, so the <b>resolution is high</b>.'],
+ mem='作圖順序：離子源 → ESA → ESA 狹縫 → 磁場 → 離子路徑 → 兩條焦面交叉 → 收集器',
+ fill=['The {{ESA}} passes only ions in a {{narrow kinetic energy range}}.','The {{magnetic analyzer}} separates the ions by m/z.','{{Energy focusing}} and {{directional focusing}} meet at the same point.']),
 ]

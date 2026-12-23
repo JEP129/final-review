@@ -343,4 +343,54 @@ GA.add('sector',{label:'固定出口，改變磁場或加速電壓選質量，�
   }
   return o;
  }});
+
+// ---- 考古題 (9)、(3) 用的動畫
+{const S=Math.sin,PI=Math.PI,F=(o,x)=>`<g opacity="${Math.max(0,Math.min(1,o)).toFixed(2)}">${x}</g>`;
+const plus=(h,x,y,r,n,k='r')=>Array.from({length:n},(_,i)=>{const a=2*PI*i/n-PI/2;return h.text(x+r*Math.cos(a),y+r*S(a)+5,'+',k,15)}).join('');
+GA.add('esi',{label:'帶電液滴蒸發變小、裂開，最後剩下帶很多正電的離子',vb:[480,300],dur:10,still:.97,
+ steps:[[0,'樣品溶液從帶高電壓的針尖噴出，變成帶正電的液滴。'],[.2,'溶劑一直蒸發，液滴變小，正電擠在一起。'],[.45,'擠到撐不住，液滴就裂開（Coulombic explosion）。'],[.72,'最後剩下分子，身上帶著<b>好幾個正電</b>，幾乎沒有碎掉。']],
+ draw(p,s,h){let o='';const a=h.seg(p,0,.2),e=h.seg(p,.2,.45),b=h.seg(p,.45,.68),z=h.seg(p,.72,.92);
+  o+=h.rect(8,128,70,16,'k','m',2)+h.path('M78 128L96 136L78 144Z','k',2)+h.text(44,166,'針，數千伏特','m',15);
+  const x=h.lerp(100,200,a)+45*e,r=h.lerp(12,46,a)-22*e;
+  if(b<=0)o+=h.circ(x,136,r,'b','b')+h.ball(x,136,'M','g',Math.min(14,r*.7))+(a>.5?plus(h,x,136,r-9*(r>30?1:.75),8):'')+(e>.05?Array.from({length:6},(_,i)=>{const q=2*PI*i/6+.4,d=r+8+16*((e*3+i*.17)%1);return h.dot(x+d*Math.cos(q),136+d*S(q),2.2,'b')}).join('')+h.text(x,82,'溶劑蒸發','b',16):'');
+  else{const w=b;for(let i=0;i<5;i++){const q=2*PI*i/5+.3;o+=F(1-z,h.circ(245+(22+34*w)*Math.cos(q),136+(22+34*w)*S(q),9,'b','b')+h.text(245+(22+34*w)*Math.cos(q),141+(22+34*w)*S(q),'+','r',15))}
+   o+=F(1-z,h.text(245,52,'裂開','r',18))}
+  if(z>0){const X=h.lerp(262,392,z);o+=F(z,h.ell(X,136,46,28,'g')+h.text(X,142,'M','g',20)+plus(h,X,136,0,0)+[-34,-17,0,17,34].map((d,i)=>h.text(X+d,i%2?104:176,'+','r',20)).join('')+h.text(X,222,'一個分子帶很多正電','r',17)+h.text(X,246,'multiply charged','r',16))}
+  return o}});
+GA.add('mzsplit',{label:'電荷越多，質荷比越小',vb:[480,290],dur:8,still:.97,
+ steps:[[0,'蛋白質很重。只帶一個正電時，m/z 太大，超出四極柱的範圍。'],[.5,'ESI 讓它帶 14 個正電，m/z 除以 14，就量得到了。']],
+ draw(p,s,h){const a=h.seg(p,.05,.3),b=h.seg(p,.5,.85),X=v=>50+v/16500*390;
+  let o=h.text(240,28,'蛋白質，質量約 15,500','k',19)+h.arrow(50,190,462,190)+h.text(462,214,'m/z','m',16,'end')+h.rect(50,120,X(1500)-50,70,'g','g',2)+h.text(56,108,'四極柱量得到：1500 以下','g',16,'start');
+  o+=F(a,h.line(X(15500),190,X(15500),110,'r',5)+h.text(X(15500)-8,100,'1 個正電','r',16));
+  if(b>0){const x=h.lerp(X(15500),X(1108),b);o+=h.line(x,190,x,130,'b',5)+(b>.95?h.text(X(1108)+16,150,'14 個正電','b',16,'start')+h.text(240,250,'15,500 ÷ 14 ≈ 1,100','b',20):'')}
+  return o}});
+GA.add('appi',{label:'紫外光照射氣體分子，打出電子形成正離子',vb:[480,290],dur:7,still:.9,
+ steps:[[0,'樣品先變成氣體，飛過紫外光燈下面。'],[.4,'<b>紫外光</b>（光子）直接打掉分子的一個電子。'],[.7,'分子變成正離子。全程用的是光，不是電子束。']],
+ draw(p,s,h){let o=h.rect(190,14,100,28,'k','a',5)+h.text(240,34,'UV 燈','k',17)+h.area('M200 44L280 44L330 210L150 210Z','b');
+  for(let i=0;i<4;i++){const q=(p*4+i*.25)%1;o+=h.wave(205+i*24,48+q*96,205+i*24-6+i*4,84+q*96,5,11,p*20,'b',2.2)}
+  const x=h.lerp(30,440,p),hit=x>240,u=h.clamp((x-240)/70);
+  o+=h.line(14,172,466,172,'l',1.5,'5 5')+h.ball(x,172,hit?'M⁺':'M',hit?'r':'k',19);
+  if(hit)o+=F(1.2-u,h.ball(240+34*u,172-70*u,'e⁻','b',12));
+  return o+h.text(60,250,'氣體分子','m',16)+h.text(420,250,'正離子','r',16)+h.text(240,250,'紫外光打掉一個電子','b',17)}});
+GA.add('restof',{label:'比較四極柱與直線式 TOF 的峰寬',vb:[480,280],dur:6,still:.97,
+ steps:[[0,'同樣兩個很靠近的峰。四極柱分得開。'],[.5,'直線式 TOF 的峰比較寬，疊在一起。講義說 TOF 的解析度比四極柱差。']],
+ draw(p,s,h){const f=(x0,w)=>X=>210-110*Math.min(1.25,h.gauss(X,x0-19,w)+h.gauss(X,x0+19,w)),a=h.clamp(p/.45),b=h.clamp((p-.5)/.42);
+  return h.text(120,34,'四極柱','b',20)+h.text(360,34,'TOF（直線式）','r',20)+h.line(240,20,240,250,'l',1.5)+h.arrow(20,210,222,210)+h.arrow(258,210,462,210)+h.curve(f(120,7),24,216,a,'b',3,200)+h.curve(f(360,17),262,456,b,'r',3,200)+(a>=1?h.text(120,248,'分得開','b',18):'')+(b>=1?h.text(360,248,'疊在一起','r',18):'')}});
+// 雙聚焦：照 CH7-2 第 67 張的圖，p 每 1/8 多畫一樣
+GA.add('dfm',{label:'一步一步畫出雙聚焦質量分析器',vb:[480,338],dur:16,still:.999,
+ steps:[[0,'① 左下角：離子源（ion source）和出口狹縫。'],[.125,'② 兩片彎曲的極板，就是 ESA。外側正、內側負。'],[.25,'③ ESA 狹縫（ESA slit），擋掉動能太高和太低的離子。'],[.375,'④ 磁場（magnetic analyzer），讓離子再轉一次彎。'],[.5,'⑤ 畫兩條離子的路。在 ESA 狹縫聚一次，在出口再聚一次。'],[.625,'⑥ 能量焦面和方向焦面，在同一點交叉。'],[.75,'⑦ 交叉點就是雙聚焦點，下面放離子收集器。'],[.875,'完成。照這個順序自己畫一次。']],
+ draw(p,s,h){const k=i=>h.seg(p,i/8,i/8+.09),hi=i=>p<(i+1)/8&&p>=i/8?'r':'k',T=(x,y,t,i,a='middle')=>s.nolab?'':F(k(i),h.text(x,y,t,hi(i),15,a)),arc=(cx,cy,r,a0,a1,u)=>Array.from({length:41},(_,i)=>{const q=a0+(a1-a0)*u*i/40;return [cx+r*Math.cos(q),cy+r*Math.sin(q)]});
+  let o=F(k(0),h.line(36,262,54,262,hi(0),4)+h.line(66,262,84,262,hi(0),4)+h.dot(60,302,6,'g'))+T(60,328,'ion source',0)+T(92,254,'source exit slit',0,'start');
+  if(k(1)>0){o+=h.poly(arc(170,210,130,PI,1.5*PI,k(1)),hi(1),4)+h.poly(arc(170,210,90,PI,1.5*PI,k(1)),hi(1),4);o+=F(k(1),[1.08,1.25,1.42].map(q=>h.text(170+145*Math.cos(q*PI),216+145*Math.sin(q*PI),'+','r',18)+h.text(170+76*Math.cos(q*PI),216+76*Math.sin(q*PI),'−','b',18)).join(''))}
+  o+=T(14,40,'electrostatic analyzer (ESA)',1,'start');
+  o+=F(k(2),h.line(232,64,232,92,hi(2),4)+h.line(232,108,232,136,hi(2),4))+T(232,156,'ESA slit',2);
+  o+=F(k(3),h.path('M285 70A105 105 0 0 1 390 175L330 175A45 45 0 0 0 285 130Z',hi(3),3)+h.area('M285 70A105 105 0 0 1 390 175L330 175A45 45 0 0 0 285 130Z','b'))+T(352,52,'magnetic analyzer',3);
+  if(k(4)>0){const L=[92,172.8,115,117.8,80],W=L.reduce((a,b)=>a+b),pt=(d,q)=>{const amp=d<92?8*d/92:d<264.8?8:d<326.8?8*(1-(d-264.8)/62):d<379.8?-9*(d-326.8)/53:d<497.6?-9:-9*(1-(d-497.6)/80);const w=amp*q;
+     if(d<92)return [60+w,302-d];d-=92;if(d<172.8){const a=PI+d/110;return [170+(110-w)*Math.cos(a),210+(110-w)*Math.sin(a)]}d-=172.8;if(d<115)return [170+d,100+w];d-=115;if(d<117.8){const a=-PI/2+d/75;return [285+(75-w)*Math.cos(a),175+(75-w)*Math.sin(a)]}d-=117.8;return [360-w,175+Math.min(80,d)]},u=h.seg(p,.5,.61);
+    for(const q of [-1,1])o+=h.poly(Array.from({length:161},(_,i)=>pt(577.6*u*i/160,q)),'g',2.4);
+    if(u>=1){const d=577.6*((p*2.2)%1);o+=h.dot(...pt(d,1),4.5,'g')+h.dot(...pt(d,-1),4.5,'g')}}
+  o+=F(k(5),h.line(318,232,402,278,hi(5)==='r'?'r':'a',2.6)+h.line(318,278,402,232,hi(5)==='r'?'r':'b',2.6))+T(312,234,'energy focal plane',5,'end')+T(312,290,'direction focal plane',5,'end');
+  o+=F(k(6),h.circ(360,255,9,'r','r')+h.rect(346,276,28,12,'k','g'))+T(360,310,'ion collector',6)+T(386,251,'point of',6,'start')+T(386,267,'double focus',6,'start');
+  return o}});
+}
 })();

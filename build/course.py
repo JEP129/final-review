@@ -53,7 +53,7 @@ def page(bar,barcss,padcss,padjs,site):
 {bar}
 <main>
 <h1 class="top">有機分析教學</h1>
-<p class="lead">每課從題目開始，看動畫、讀解說，最後用英文寫一次。時間不夠就先讀<a href="#g01">五課考古題</a>，再讀<a href="#g09">三顆星的熱分析圖</a>。</p>
+<p class="lead">每課從題目開始，看動畫、讀解說，最後用英文寫一次。時間不夠就先讀標「考古」的九課，再讀打星號的。</p>
 <nav class="toc" aria-label="課程目錄">{toc}</nav>
 {main}
 </main>

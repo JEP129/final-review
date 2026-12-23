@@ -89,7 +89,7 @@ dict(id='g06',ch='ch5',tag='star',src='課堂筆記打星號（*Different）',re
  mem='理想：等距、不斷。真實：越高越密、會斷。',
  fill=['In a harmonic oscillator, the energy levels are {{equally spaced}}.','In an anharmonic oscillator, the spacing becomes {{smaller}} at higher energy, and the bond can {{dissociate}}.','Linear: {{3N − 5}}. Nonlinear: {{3N − 6}}.']),
 ]
-MDSC=dict(id='g12',ch='ch6',tag='past',src='考古卷一（六）10%',ref='q11',slides='ch6_s031 ch6_s033 ch6_s034 ch6_s035',t='MDSC 比 DSC 多了什麼',
+MDSC=dict(id='g12',ch='ch6',tag='past',src='考古卷一（六）、另一份 (5) 各 10%',ref='q11',slides='ch6_s031 ch6_s033 ch6_s034 ch6_s035',t='MDSC 比 DSC 多了什麼',
  en='Please write the mechanism of modulated DSC (MDSC) and explain the difference in MDSC signal compared to that of traditional DSC.',
  zh='請寫出調變式 DSC（MDSC）的機制，並說明它的訊號和傳統 DSC 有什麼不同。',
  body='''<p>DSC 量到的<b>熱流</b>（heat flow）其實是兩件事加在一起：</p>
@@ -102,7 +102,9 @@ MDSC=dict(id='g12',ch='ch6',tag='past',src='考古卷一（六）10%',ref='q11',
 <p>跟著起伏的叫 <b>reversing</b>（熱容），剩下的叫 <b>nonreversing</b>（動力學）。</p>
 <h4>③ 訊號差在哪：一條變三條</h4>
 <p>傳統 DSC 只有 total 一條，兩件事同時發生就很難分開。MDSC 看得出 T<sub>g</sub> 通常只在 reversing。</p>
+<h4>④ 結晶高分子的訊號怎麼分</h4>
+<p>另一份考卷問：結晶高分子（crystalline polymer）的訊號，哪些屬於 reversing，哪些屬於 nonreversing？<b>T<sub>g</sub>、T<sub>m</sub></b> 主要在 reversing，<b>T<sub>c</sub></b>（結晶）在 nonreversing。</p>
 <p class="nt">放熱峰在講義的圖上約 135 °C，內文寫 150 °C，以圖為準。</p>''',
- ans=['① MDSC <b>adds a sine wave to the linear temperature ramp</b>. This produces small heating and cooling cycles.','② A <b>Fourier transform</b> separates the total heat flow into two signals: <b>reversing</b> (heat capacity) and <b>nonreversing</b> (kinetic processes).','③ Traditional DSC gives only the <b>total heat flow</b>, so overlapping transitions are hard to separate. In MDSC, <b>T<sub>g</sub></b> usually appears only in the reversing signal. <b>Exothermic or endothermic</b> events may appear in either or both signals.'],
+ ans=['① MDSC <b>adds a sine wave to the linear temperature ramp</b>. This produces small heating and cooling cycles.','② A <b>Fourier transform</b> separates the total heat flow into two signals: <b>reversing</b> (heat capacity) and <b>nonreversing</b> (kinetic processes).','③ Traditional DSC gives only the <b>total heat flow</b>, so overlapping transitions are hard to separate. In MDSC, <b>T<sub>g</sub></b> usually appears only in the reversing signal. <b>Exothermic or endothermic</b> events may appear in either or both signals.','④ For a crystalline polymer, <b>T<sub>g</sub> and T<sub>m</sub></b> appear mainly in the <b>reversing</b> signal. <b>Crystallization (T<sub>c</sub>)</b> appears in the <b>nonreversing</b> signal.'],
  mem='add（加正弦波）→ separate（拆兩條）→ compare（一條對三條）',
- fill=['MDSC adds a {{sine wave}} to the linear temperature ramp.','A {{Fourier transform}} separates the total heat flow into {{reversing}} (heat capacity) and {{nonreversing}} (kinetic processes) signals.','T<sub>g</sub> usually appears only in the {{reversing}} signal.'])
+ fill=['MDSC adds a {{sine wave}} to the linear temperature ramp.','A {{Fourier transform}} separates the total heat flow into {{reversing}} (heat capacity) and {{nonreversing}} (kinetic processes) signals.','T<sub>g</sub> and T<sub>m</sub> appear mainly in the {{reversing}} signal. Crystallization appears in the {{nonreversing}} signal.'])
