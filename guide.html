@@ -344,7 +344,7 @@ article h2{font-size:clamp(23px,5vw,29px);margin:6px 0 12px}
 <div class="teach"><p>這兩種方法都把少量分析物（analyte）分散在大量基質（matrix）裡，讓分子從表面離開並帶電。看圖時先找 M，再看打到基質的是光還是原子。</p>
 <div class="ga" data-anim="maldi"></div>
 <h4>① MALDI 用光打基質</h4>
-<p>基質輔助雷射脫附游離（matrix-assisted laser desorption/ionization）先讓樣品和吸光的菸鹼酸（nicotinic acid）在金屬板上共結晶。脈衝雷射（如 337 nm 氮氣雷射）打到基質，基質吸光後帶著分析物一起脫附。</p>
+<p>基質輔助雷射脫附游離（matrix-assisted laser desorption/ionization）先讓樣品和吸光的菸鹼酸（nicotinic acid）在金屬板上共結晶。脈衝雷射（pulsed laser）打到基質，基質吸光後帶著分析物一起脫附。</p>
 <p>在表面上方的離子羽流（ion plume）裡，帶質子的基質可把 H⁺ 交給 M。離子進入飛行時間（time-of-flight，TOF）分析器，能測到像 IgG 抗體這樣的大分子，講義的單價峰在 149,190。</p>
 <h4>② FAB 用中性原子撞液面</h4>
 <p>快速原子撞擊（fast atom bombardment）把樣品溶在黏稠的甘油（glycerol）裡。氬或氙先游離，加速到數 keV 再中和。高速原子撞上液面，濺射（sputter）出正、負離子。液體還能填回撞出的凹洞。</p>
@@ -993,7 +993,7 @@ GA.add('maldi',{label:'比較脈衝雷射激發共結晶與高速中性原子撞
   }
   o+=h.text(240,27,'TOF','k',19)+h.path('M179 10 V72 H214 M301 10 V72 H266','k',3)
     +h.line(135,90,214,90,'m',3,'5 5')+h.line(266,90,345,90,'m',3,'5 5')+h.text(359,96,'引出電極','m',16,'start')
-    +h.text(70,33,'脈衝雷射','r',17)+h.text(74,56,'337 nm','r')
+    +h.text(70,33,'脈衝雷射','r',17)
     +h.dot(345,160,7,'g')+h.text(365,166,'基質','g',16,'start')
     +h.ball(345,200,'M','b',14)+h.text(365,206,'分析物','b',16,'start');
   const set=h.seg(p,0,.2),up=h.seg(p,.36,.6),out=h.seg(p,.75,.96);

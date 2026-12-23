@@ -57,7 +57,7 @@ dict(id='g15', ch='ch7', tag='star', src='CH7-1 星號 p.27–31、33 ＋ 筆記
  body='''<p>這兩種方法都把少量分析物（analyte）分散在大量基質（matrix）裡，讓分子從表面離開並帶電。看圖時先找 M，再看打到基質的是光還是原子。</p>
 [[anim:maldi]]
 <h4>① MALDI 用光打基質</h4>
-<p>基質輔助雷射脫附游離（matrix-assisted laser desorption/ionization）先讓樣品和吸光的菸鹼酸（nicotinic acid）在金屬板上共結晶。脈衝雷射（如 337 nm 氮氣雷射）打到基質，基質吸光後帶著分析物一起脫附。</p>
+<p>基質輔助雷射脫附游離（matrix-assisted laser desorption/ionization）先讓樣品和吸光的菸鹼酸（nicotinic acid）在金屬板上共結晶。脈衝雷射（pulsed laser）打到基質，基質吸光後帶著分析物一起脫附。</p>
 <p>在表面上方的離子羽流（ion plume）裡，帶質子的基質可把 H⁺ 交給 M。離子進入飛行時間（time-of-flight，TOF）分析器，能測到像 IgG 抗體這樣的大分子，講義的單價峰在 149,190。</p>
 <h4>② FAB 用中性原子撞液面</h4>
 <p>快速原子撞擊（fast atom bombardment）把樣品溶在黏稠的甘油（glycerol）裡。氬或氙先游離，加速到數 keV 再中和。高速原子撞上液面，濺射（sputter）出正、負離子。液體還能填回撞出的凹洞。</p>
